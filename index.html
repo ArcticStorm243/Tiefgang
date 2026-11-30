@@ -157,6 +157,43 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
 .codemsg{min-height:1.5em;margin:4px 0 0;font-weight:600}
 .codemsg.ok{color:#9ff6ff;text-shadow:0 0 14px rgba(159,246,255,.6)}.codemsg.bad{color:var(--coral)}
 .toast.arctic{border-left-color:#9ff6ff}.toast.arctic b{color:#9ff6ff}
+.row.menu2{margin-top:10px}
+.pearlbadge{margin-left:auto;margin-right:10px;color:#ffb3d9;font-weight:700}
+.card.relic{border-color:rgba(255,207,122,.5);background:rgba(255,207,122,.07)}.card.relic em{color:var(--gold)}
+.card.curse{border-color:rgba(255,107,139,.55);background:rgba(255,107,139,.08)}.card.curse strong{color:#ffb3c2}.card.curse em{color:var(--coral)}
+#levelup.relic h2{color:var(--gold)}
+.card:disabled{opacity:.45;cursor:default;transform:none}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin:16px 0 18px}
+.shopc em{color:#ffb3d9}
+.modegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
+.mode{display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(191,247,255,.04)}
+.mode strong{font-size:20px}.mode span{font-size:14px;line-height:1.45;color:var(--muted)}.mode .best{color:var(--gold);font-weight:600;font-size:13px}
+.mode .btn{align-self:flex-start;font-size:15px;padding:10px 22px;margin-top:auto}
+.talgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.talcol h3{margin:0 0 8px;font-size:15px;color:var(--glow);text-transform:uppercase;letter-spacing:.08em}
+.tal{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:rgba(191,247,255,.04);display:flex;flex-direction:column;gap:6px}
+.tal strong{font-size:15px}.tal span{font-size:13px;color:var(--muted);line-height:1.4}.tal.max{border-color:rgba(255,207,122,.5)}
+.dots{display:flex;gap:4px}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}.dots i.on{background:var(--gold);border-color:var(--gold);box-shadow:0 0 6px var(--gold)}
+.statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(191,247,255,.04)}
+.stat strong{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em}.stat span{font-size:13px;color:var(--muted)}
+.setlist{display:grid;gap:14px;margin-top:8px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.setrow b{font-weight:600}.seg{display:flex;gap:6px}.seg .btn2.on{border-color:var(--glow);background:rgba(191,247,255,.16)}
+.setrow input[type=range]{width:180px;accent-color:#bff7ff}
+.summary{display:grid;gap:12px;margin:0 0 20px}
+.sumsec b{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span,.muts span{font-size:12px;line-height:1;padding:5px 10px;border-radius:999px;background:rgba(4,26,38,.6);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.chips span b{color:var(--ink);margin-left:5px;font-weight:700}
+.chips span.relic,.muts span.relic{border-color:rgba(255,207,122,.55);color:var(--gold)}
+.chips span.curse,.muts span.curse{border-color:rgba(255,107,139,.55);color:#ffb3c2}
+.chips span.dmg{border-color:rgba(255,107,139,.35)}
+.setcard .sw{display:flex;gap:6px;margin:4px 0}.setcard.done{border-color:rgba(255,207,122,.5)}
+.petc canvas{width:110px;height:80px;align-self:center}
+.dashbtn{position:absolute;right:calc(22px + env(safe-area-inset-right));bottom:calc(64px + env(safe-area-inset-bottom));width:80px;height:80px;border-radius:50%;border:2px solid rgba(201,164,255,.65);background:conic-gradient(rgba(201,164,255,.6) calc(var(--p,1) * 360deg),rgba(4,26,38,.6) 0);color:#fff;font:inherit;font-weight:700;font-size:14px;pointer-events:auto;touch-action:none;box-shadow:0 0 18px rgba(201,164,255,.35);-webkit-user-select:none;user-select:none}
+.dashbtn.ready{box-shadow:0 0 26px rgba(201,164,255,.8)}
+@media (max-width:760px){.talgrid{grid-template-columns:1fr}}
 @media (max-width:640px){#cards,#cards.four{grid-template-columns:1fr}.card{min-height:0}.bars{width:140px}.tr{font-size:13px}.panel{padding:24px 22px}}
 @media (prefers-reduced-motion:reduce){#banner.show{animation-duration:2.4s}.toast{animation:none}}
 </style>
@@ -165,7 +202,7 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
 <canvas id="c"></canvas>
 
 <div id="hud" hidden>
-  <div class="depth"><span id="dval">0</span><small>m</small></div>
+  <div class="depth"><span id="dval">0</span><small id="dunit">m</small></div>
   <div class="zone" id="zname"></div>
   <div class="nextz" id="nextRow"><div class="bar nz"><i id="nextb"></i></div><span id="nextTxt"></span></div>
   <div class="bars"><div class="bar hp"><i id="hpb"></i></div><div class="dashrow specrow" id="specRow" hidden><i id="specDot"></i><span id="specTxt"></span></div><div class="dashrow" id="dashRow"><div class="bar dash"><i id="dashb"></i></div><span id="dashTxt"></span></div></div>
@@ -179,6 +216,7 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
   <div id="bossbox" hidden><div id="bossName"></div><div class="bar boss"><i id="bossb"></i></div></div>
   <div class="muts" id="mutHud"></div>
   <div class="xp"><i id="xpb"></i></div>
+  <button class="dashbtn" id="dashBtn" type="button" hidden>Sprint</button>
   <div class="ctrl"><button id="muteBtn" type="button">Ton aus</button><button id="pauseBtn" type="button">Pause</button></div>
 </div>
 
@@ -199,7 +237,8 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
       <div><strong id="menuPearls">0</strong>Perlen</div>
     </div>
     <p class="muted small" id="menuSkin"></p>
-    <div class="row"><button class="btn" id="startBtn" type="button">Abtauchen</button><button class="btn2" id="tutBtn" type="button">Tutorial</button><button class="btn2" id="boxBtn" type="button">Luckybox</button><button class="btn2" id="logBtn" type="button">Logbuch & Skins</button><button class="btn2" id="keysBtn" type="button">Steuerung</button><button class="btn2" id="codeBtn" type="button">Code einlösen</button><button class="btn2" id="worldBtn" type="button" hidden></button></div>
+    <div class="row"><button class="btn" id="startBtn" type="button">Abtauchen</button><button class="btn2" id="modesBtn" type="button">Spielmodi</button><button class="btn2" id="boxBtn" type="button">Luckybox</button><button class="btn2" id="talentBtn" type="button">Talente</button><button class="btn2" id="petBtn" type="button">Haustier</button></div>
+    <div class="row menu2"><button class="btn2 sm" id="logBtn" type="button">Logbuch & Skins</button><button class="btn2 sm" id="statsBtn" type="button">Statistik</button><button class="btn2 sm" id="tutBtn" type="button">Tutorial</button><button class="btn2 sm" id="keysBtn" type="button">Steuerung</button><button class="btn2 sm" id="setBtn" type="button">Einstellungen</button><button class="btn2 sm" id="codeBtn" type="button">Code einlösen</button><button class="btn2 sm" id="worldBtn" type="button" hidden></button><button class="btn2 sm" id="prestBtn" type="button" hidden></button></div>
     <div class="langrow"><button class="btn2 sm" id="langBtn" type="button" aria-label="Sprache wechseln / Change language"></button></div>
   </div>
 </div>
@@ -216,7 +255,7 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
   <div class="panel">
     <h2>Pausiert</h2>
     <p class="lead">Die Tiefe wartet.</p>
-    <div class="row"><button class="btn" id="resumeBtn" type="button">Weiter tauchen</button><button class="btn2" id="pLogBtn" type="button">Logbuch</button><button class="btn2" id="pKeysBtn" type="button">Steuerung</button><button class="btn2 danger" id="endBtn" type="button">Tauchgang beenden</button></div>
+    <div class="row"><button class="btn" id="resumeBtn" type="button">Weiter tauchen</button><button class="btn2" id="pLogBtn" type="button">Logbuch</button><button class="btn2" id="pKeysBtn" type="button">Steuerung</button><button class="btn2" id="pSetBtn" type="button">Einstellungen</button><button class="btn2 danger" id="endBtn" type="button">Tauchgang beenden</button></div>
   </div>
 </div>
 
@@ -226,6 +265,7 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
     <div class="record" id="deadRecord" hidden>Neuer Rekord!</div>
     <div class="record" id="deadKillRecord" hidden>Neuer Kill-Rekord!</div>
     <div class="stats" id="deadStats"></div>
+    <div class="summary" id="deadSummary"></div>
     <div class="row"><button class="btn" id="againBtn" type="button">Nochmal abtauchen</button><button class="btn2" id="dBoxBtn" type="button">Luckybox</button><button class="btn2" id="dLogBtn" type="button">Logbuch & Skins</button><button class="btn2" id="dMenuBtn" type="button">Hauptmenü</button></div>
   </div>
 </div>
@@ -263,6 +303,54 @@ h2{margin:0 0 6px;font-size:32px;font-weight:800;letter-spacing:-.03em;line-heig
     <div class="boxstage"><div class="reel" id="reel" hidden><div class="reelTrack" id="reelTrack"></div><div class="reelMark"></div></div><div class="orb" id="orb"></div><div id="reveal" hidden><div id="revRar"></div><div id="revName"></div><div id="revInfo"></div></div></div>
     <div class="row boxrow"><button class="btn" id="openBtn" type="button">Box öffnen</button><button class="btn2" id="skipBtn" type="button" hidden>Überspringen</button><button class="btn2" id="toSkinsBtn" type="button">Zu den Skins</button><span class="muted" id="boxPearls"></span></div>
     <div class="odds" id="odds"></div>
+  </div>
+</div>
+
+
+<div class="screen" id="shop" hidden>
+  <div class="panel wide">
+    <div class="phead"><h2>Händler der Tiefe</h2><span class="pearlbadge" id="shopPearls"></span></div>
+    <p class="muted small">Tausche Perlen gegen Hilfe für diesen Tauchgang. Jedes Angebot gibt es einmal pro Besuch.</p>
+    <div class="shopgrid" id="shopItems"></div>
+    <div class="row"><button class="btn" id="shopGo" type="button">Weiter tauchen</button></div>
+  </div>
+</div>
+
+<div class="screen" id="modes" hidden>
+  <div class="panel wide">
+    <div class="phead"><h2>Spielmodi</h2><button class="btn2" id="modesBack" type="button">Zurück</button></div>
+    <div class="modegrid" id="modeGrid"></div>
+  </div>
+</div>
+
+<div class="screen" id="talents" hidden>
+  <div class="panel wide">
+    <div class="phead"><h2>Talente</h2><span class="pearlbadge" id="talPearls"></span><button class="btn2" id="talBack" type="button">Zurück</button></div>
+    <p class="muted small">Talente gelten dauerhaft für alle Tauchgänge (ausser in der täglichen Herausforderung). Zurücksetzen gibt alle Perlen zurück.</p>
+    <div class="talgrid" id="talGrid"></div>
+    <div class="row"><button class="btn2 danger" id="talReset" type="button">Talente zurücksetzen</button></div>
+  </div>
+</div>
+
+<div class="screen" id="pets" hidden>
+  <div class="panel wide">
+    <div class="phead"><h2>Haustier</h2><span class="pearlbadge" id="petPearls"></span><button class="btn2" id="petBack" type="button">Zurück</button></div>
+    <p class="muted small">Ein Haustier begleitet dich und hilft im Kampf. Seine Angriffe werden mit deinem Pulsschaden stärker.</p>
+    <div class="grid" id="petGrid"></div>
+  </div>
+</div>
+
+<div class="screen" id="stats" hidden>
+  <div class="panel wide">
+    <div class="phead"><h2>Statistik</h2><button class="btn2" id="statsBack" type="button">Zurück</button></div>
+    <div class="statgrid" id="statGrid"></div>
+  </div>
+</div>
+
+<div class="screen" id="settings" hidden>
+  <div class="panel">
+    <div class="phead"><h2>Einstellungen</h2><button class="btn2" id="setBack" type="button">Zurück</button></div>
+    <div class="setlist" id="setList"></div>
   </div>
 </div>
 
@@ -315,7 +403,7 @@ const store = {
 
 /* ---------- Sprache ---------- */
 const lang = store.get('lang', (navigator.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en');
-const EN = {"Korallenfriedhof": "Coral Graveyard", "Lavaschlund": "Lava Maw", "Eisabgrund": "Ice Abyss", "Leerenmeer": "Void Sea", "Glitzernde Kristallwände werfen dein Licht zurück.": "Glittering crystal walls reflect your light.", "Jedes Geräusch hallt endlos wider. Etwas lauscht.": "Every sound echoes endlessly. Something is listening.", "Ausgebleichte Riesenkorallen, zwischen denen neues Leben wuchert.": "Bleached giant corals with new life growing between them.", "Glühende Magma-Adern und kochendes Wasser.": "Glowing magma veins and boiling water.", "Gefrorene Strömungen. Hier wird selbst die Zeit langsam.": "Frozen currents. Even time slows down here.", "Das Ende der bekannten Tiefe. Das Licht verschwindet einfach.": "The end of the known deep. Light simply vanishes.", "Korallenpolyp": "Coral Polyp", "Abyssspinne": "Abyss Spider", "Feuerfisch": "Firefish", "Eisrochen": "Ice Ray", "Leerenauge": "Void Eye", "Wurzelt fast an Ort und Stelle und schiesst gezielte Dreiersalven.": "Barely moves and fires aimed three-shot volleys.", "Springt dich aus der Distanz an. Der rote Kreis zeigt, wo sie landet.": "Leaps at you from a distance. The red circle shows where it lands.", "Schnell und heiss: explodiert kurz nach dem Tod. Halte Abstand!": "Fast and hot: explodes shortly after death. Keep your distance!", "Gleitet in Wellen und schiesst Eissplitter, die dich verlangsamen.": "Glides in waves and fires ice shards that slow you down.", "Teleportiert sich neben dich und feuert sofort.": "Teleports next to you and fires right away.", "Korallenhydra": "Coral Hydra", "Magmawal": "Magma Whale", "Frostwyrm": "Frost Wyrm", "Weltenfresser": "World Devourer", "Mehrere Köpfe feuern abwechselnd auf dich. Lässt Korallenspitzen aus dem Boden schiessen und ruft Polypen. Jedes Mal, wenn sie die Hälfte ihrer Leben verliert, wächst ein Kopf nach.": "Several heads take turns firing at you. Makes coral spikes burst from the ground and summons polyps. A new head grows when she drops to half health.", "Rammt quer durch die Arena und hinterlässt brennende Lavapfützen. Dazwischen regnet es Meteore.": "Rams across the arena and leaves burning lava pools behind. Meteors rain down in between.", "Eisiger Drache mit gefährlichem Körper. Frostatem verlangsamt dich, dazu Eisspitzen und Eiszapfenregen.": "Icy dragon with a dangerous body. Frost breath slows you, plus ice spikes and icicle rain.", "Der letzte Wächter. Öffnet Schwerkraftbrunnen, teleportiert sich, ruft Leerenaugen und feuert Spiralen. Unter halben Leben wird er rasend.": "The last guardian. Opens gravity wells, teleports, summons void eyes and fires spirals. Below half health he goes berserk.", "Ein neuer Kopf wächst nach!": "A new head grows back!", "Der Weltenfresser wird rasend!": "The World Devourer goes berserk!", "Schwerkraftbrunnen": "Gravity well", "Schwimm aus dem Sog!": "Swim out of the pull!", "Seegras": "Seagrass", "Koralle": "Coral", "Magmaqualle": "Magma Jelly", "Raureif": "Hoarfrost", "Sternschnuppe": "Shooting Star", "Supernova": "Supernova", "Tarnung": "Camouflage", "7 % weniger Schaden": "7% less damage taken", "14 % weniger Schaden": "14% less damage taken", "Splitter": "Splinters", "30 % Chance: Besiegte Gegner verschiessen 3 Splitter": "30% chance: defeated enemies burst into 3 splinters", "50 % Chance: Besiegte Gegner verschiessen 3 Splitter": "50% chance: defeated enemies burst into 3 splinters", "Lavaspur": "Lava Trail", "Hinterlässt eine brennende Spur": "Leaves a burning trail", "Hinterlässt eine doppelt so heisse Spur": "Leaves a trail twice as hot", "Frostpuls": "Frost Pulse", "Der Puls friert Gegner mit 10 % Chance ein": "Your pulse freezes enemies with a 10% chance", "Der Puls friert Gegner mit 20 % Chance ein": "Your pulse freezes enemies with a 20% chance", "Kometenhagel": "Comet Shower", "Alle 4 s schlägt ein Komet bei einem Gegner ein": "Every 4 s a comet strikes an enemy", "Alle 2,5 s schlägt ein Komet bei einem Gegner ein": "Every 2.5 s a comet strikes an enemy", "Sternenexplosion": "Stellar Burst", "Alle 10 s eine riesige Explosion um dich": "A huge explosion around you every 10 s", "Alle 7 s eine noch stärkere Explosion um dich": "An even stronger explosion around you every 7 s", "Startwelt: {0}": "Start world: {0}", "Startwelt bis Welt {0} freigeschaltet! Wähle sie im Hauptmenü.": "Start world up to world {0} unlocked! Pick it in the main menu.", "Startwelt freigeschaltet": "Start world unlocked", "Du kannst jetzt bis Welt {0} direkt starten": "You can now start directly up to world {0}", "Am Rand der Leere": "At the Edge of the Void", "Erreiche Welt 11.": "Reach world 11.", "Jenseits der Leere": "Beyond the Void", "Erreiche Welt 12.": "Reach world 12.", "Weltenende": "End of Worlds", "Besiege den Weltenfresser.": "Defeat the World Devourer.", "Kopfjäger": "Head Hunter", "Besiege die Korallenhydra.": "Defeat the Coral Hydra.", "Vulkanausbruch": "Eruption", "Besiege den Magmawal in unter 60 Sekunden Kampfzeit.": "Defeat the Magma Whale in under 60 seconds of fighting.", "Eisbrecher": "Icebreaker", "Besiege den Frostwyrm.": "Defeat the Frost Wyrm.", "Erdkern": "Earth Core", "Erreiche 20 000 m.": "Reach 20,000 m.", "Vernichtung": "Annihilation", "Besiege 2500 Gegner in einem Tauchgang.": "Defeat 2500 enemies in one dive.", "Neue Strömung": "New Current", "Besitze Seegras, Koralle, Magmaqualle, Raureif, Sternschnuppe und Supernova.": "Own Seagrass, Coral, Magma Jelly, Hoarfrost, Shooting Star and Supernova.", "Sternenkind": "Child of the Stars", "Bringe die Supernova auf ★3.": "Bring Supernova to ★3.", "Perlenimperium": "Pearl Empire", "Sammle insgesamt 1000 Perlen.": "Collect 1000 pearls in total.", "Ehrlicher Taucher": "Honest Diver", "Erreiche Welt 9, ohne in einer späteren Welt zu starten.": "Reach world 9 without starting in a later world.", "+{0} Perlen gutgeschrieben!": "+{0} pearls added!", "Du hast jetzt {0} Perlen": "You now have {0} pearls", "+{0} Perlen": "+{0} pearls", " Belohnung: {0} Perlen.": " Reward: {0} pearls.", "Königsmord": "Regicide", "Besiege die Königin der Tiefe.": "Defeat the Queen of the Deep.", "Albtraum": "Nightmare", "Besiege einen erwachten Boss.": "Defeat an awakened boss.", "Makellos": "Flawless", "Besiege einen Boss, ohne während des Kampfes getroffen zu werden.": "Defeat a boss without getting hit during the fight.", "Jenseits der Krone": "Beyond the Crown", "Erreiche Welt 8.": "Reach world 8.", "Marianengraben": "Mariana Trench", "Erreiche 10 000 m.": "Reach 10,000 m.", "Massaker": "Massacre", "Besiege 1000 Gegner in einem Tauchgang.": "Defeat 1000 enemies in one dive.", "Legende der Tiefe": "Legend of the Deep", "Besiege insgesamt 50 000 Gegner.": "Defeat 50,000 enemies in total.", "Übermutant": "Supermutant", "Erreiche Stufe 50 in einem Tauchgang.": "Reach level 50 in one dive.", "Geist der Tiefe": "Ghost of the Deep", "Überlebe 10 Minuten am Stück ohne Treffer.": "Survive 10 minutes in a row without being hit.", "Sturzflug": "Nosedive", "Erreiche 1400 m in unter 15 Minuten.": "Reach 1400 m in under 15 minutes.", "Alleskönner": "Jack of All Trades", "Habe in einem Tauchgang jede Mutation mindestens einmal.": "Have every mutation at least once in one dive.", "Perlenkönig": "Pearl King", "Sammle insgesamt 500 Perlen.": "Collect 500 pearls in total.", "Glücksspieler": "Gambler", "Öffne 50 Luckyboxen.": "Open 50 luckyboxes.", "Sammlerstück": "Collector's Item", "Bringe 5 Skins aus der Luckybox auf ★3.": "Bring 5 luckybox skins to ★3.", "Mythenjäger": "Myth Hunter", "Ziehe einen mythischen Skin aus der Luckybox.": "Pull a mythic skin from the luckybox.", "Goldgräber": "Gold Digger", "Fange insgesamt 25 Goldquallen.": "Catch 25 golden jellies in total.", "Unendliche Tiefe": "Endless Deep", "Überlebe 60 Minuten in einem Tauchgang.": "Survive 60 minutes in one dive.", "Heilerfisch": "Healer Fish", "Begleitet die Königin der Tiefe, heilt sie und hält ihren Schild aufrecht. Töte alle Heiler, um den Schild zu brechen.": "Accompanies the Queen of the Deep, heals her and keeps her shield up. Kill all healers to break the shield.", "Umgeben von Heilerfischen, die sie heilen und mit einem Schild schützen. Erst wenn alle Heiler tot sind, ist sie verwundbar. Lässt Tentakel aus der Tiefe schlagen, zieht dich mit einem Sog an, ruft Elite-Kreaturen und feuert Geschossringe.": "Surrounded by healer fish that heal her and protect her with a shield. She only becomes vulnerable once all healers are dead. Makes tentacles strike from the deep, pulls you in with a vortex, summons elite creatures and fires rings of projectiles.", "Schild gebrochen!": "Shield broken!", "Die Königin ist jetzt verwundbar": "The queen is vulnerable now", "Heilerfische": "Healer fish", "Töte die Heiler, um den Schild der Königin zu brechen": "Kill the healers to break the queen's shield", "{0} – geschützt": "{0} – shielded", "Sog der Königin": "Queen's vortex", "Schwimm dagegen an!": "Swim against it!", "Freigeschaltet, sofort ★3": "Unlocked, instantly ★3", "Freischalten: ?": "Unlock: ?", "+25 % Tempo": "+25% speed", "+3 Leben pro Sekunde": "+3 health per second", "+40 % Schaden": "+40% damage", "+{0} Leben pro Sekunde pro Stufe. Wächst mit jeder Welt: Welt 1 = +1, Welt 2 = +2 usw.": "+{0} health per second per level. Grows with every world: world 1 = +1, world 2 = +2 and so on.", ". Mit ★2: ": ". With ★2: ", "30 % schnellerer Puls": "30% faster pulse", "Abgrundauge": "Abyssal Eye", "Alle Riesen": "All Giants", "Besiege jeden Boss mindestens einmal.": "Defeat every boss at least once.", "Besiege {0}, um in die nächste Welt zu kommen": "Defeat {0} to reach the next world", "Bewacht das Ende von Welt {0} ({1})": "Guards the end of world {0} ({1})", "Blau": "Blue", "Der Weg in die nächste Welt ist frei": "The way to the next world is open", "Doppelte Meter": "Double meters", "Doppelte Meter, +10 % Tempo": "Double meters, +10% speed", "Doppelte Meter, +20 % Tempo, +20 % Erfahrung": "Double meters, +20% speed, +20% experience", "Geheim": "Secret", "Gelb": "Yellow", "Grün": "Green", "Heilt bei jedem Kill 10 % der verlorenen Leben und schiesst zielsuchende gebrochene Herzen, die beim Treffer in zwei Hälften zerspringen": "Heals 10% of missing health on every kill and fires homing broken hearts that split into two halves on impact", "Herzensbrecher": "Heartbreaker", "Hinterlässt eine schädliche Regenbogenspur und wechselt alle 6 s die Farbe: Rot +40 % Schaden, Grün +3 Leben/s, Blau +25 % Tempo, Gelb +50 % Erfahrung, Violett 30 % schnellerer Puls": "Leaves a damaging rainbow trail and changes colour every 6 s: red +40% damage, green +3 health/s, blue +25% speed, yellow +50% experience, violet 30% faster pulse", "Hält Abstand und feuert Salven. Lädt einen Laserstrahl auf: Weiche der roten Linie aus!": "Keeps its distance and fires volleys. Charges a laser beam: dodge the red line!", "Im Tauchgang gesperrt": "Locked during a dive", "Immer: ": "Always: ", "Jede Spore wird zu {0} Sporen, gefächert abgefeuert. Gilt für alle zielsuchenden Geschosse. Nur mit Sporenwerfer.": "Every spore becomes {0} spores, fired in a fan. Applies to all homing projectiles. Requires Spore Launcher.", "Kristallkoloss": "Crystal Colossus", "Königin der Tiefe": "Queen of the Deep", "Lebensraub": "Life Steal", "Mehrfachschuss": "Multishot", "Regenbogen": "Rainbow", "Rot": "Red", "Ruft Elite-Kreaturen herbei und feuert abwechselnd dichte Geschossringe.": "Summons elite creatures and alternates with dense rings of projectiles.", "Sammelt ab sofort alles Plankton, alle Perlen und Blasen auf der ganzen Karte direkt ein. Einmalig, ohne Stufen. Erst ab Welt 5.": "From now on, instantly pulls in all plankton, pearls and bubbles on the whole map. One-time, no levels. From world 5 on.", "Schlängelt sich heran, ihr ganzer Körper ist gefährlich. Spuckt Giftfächer und stürmt immer wieder los.": "Slithers closer and its whole body is dangerous. Spits fans of venom and keeps lunging forward.", "Spektrum": "Spectrum", "Spektrum: {0}, {1} ({2} s)": "Spectrum: {0}, {1} ({2} s)", "Tiefenrausch": "Depth Rush", "Tiefseeschlange": "Sea Serpent", "Umgeben von kreisenden Kristallsplittern. Feuert Spiralen aus Kristallgeschossen.": "Surrounded by orbiting crystal shards. Fires spirals of crystal projectiles.", "Unbesiegbar": "Invincible", "Unendlich Leben, schiesst von Anfang an zielsuchende Schildblitze, besiegt jedes Monster mit einem Treffer und sinkt fünfmal so schnell. Keine Mutationen. Zählt nicht für Rekorde, Erfolge, Statistik und Perlen": "Infinite health, fires homing shield bolts from the start, defeats every monster in one hit and sinks five times as fast. No mutations. Does not count for records, achievements, statistics or pearls", "Violett": "Violet", "Welt {0} · {1}": "World {0} · {1}", "versperrt den Weg in die nächste Welt": "blocks the way to the next world", "{0} (erwacht)": "{0} (awakened)", "Achtung: Dieser Code löscht deinen gesamten Fortschritt (Rekorde, Logbuch, Erfolge, Perlen, Skins). Klick zur Bestätigung innerhalb von 10 Sekunden nochmal auf «Einlösen».": "Warning: this code deletes all your progress (records, logbook, achievements, pearls, skins). Click “Redeem” again within 10 seconds to confirm.", "Fortschritt zurückgesetzt. Das Spiel startet neu …": "Progress reset. The game is restarting …", "Schwarzes Loch": "Black Hole", "Kosmisch": "Cosmic", "Singularität": "Singularity", "Zieht von Anfang an alles ein wie der Magnet und schiesst kleine schwarze Löcher, die Gegner in ihrer Nähe einsaugen und verletzen": "Pulls in everything from the start like Magnet and fires small black holes that suck in and damage nearby enemies", "{0}, nur per Code": "{0}, code only", "Code-Skin: {0}": "Code skin: {0}", "Magnet": "Magnet", "Sammelt ab sofort alles Plankton, alle Perlen und Blasen auf der ganzen Karte direkt ein. Einmalig, ohne Stufen.": "From now on, instantly pulls in all plankton, pearls and bubbles on the whole map. One-time, no levels.", "Kill-Rekord": "Kill record", "Neuer Kill-Rekord!": "New kill record!", "Überspringen": "Skip", "Leuchtgarnele": "Glow Shrimp", "Nesselqualle": "Nettle Jelly", "Nautilus": "Nautilus", "Tarnkrake": "Mimic Octopus", "Seeigel": "Sea Urchin", "Schleimaal": "Hagfish", "Geisterhai": "Ghost Shark", "Klein und flink. Kommt immer im Schwarm und zappelt wild umher.": "Small and quick. Always comes in a swarm and darts around wildly.", "Lädt sich auf, wenn du nah bist, und entlädt dann einen brennenden Ring. Halte Abstand, wenn sie leuchtet.": "Charges up when you get close, then releases a burning ring. Keep your distance while it glows.", "Sein Panzer halbiert jeden Schaden. Langsam, aber kaum zu knacken.": "Its shell halves all damage. Slow, but very hard to crack.", "Fast unsichtbar, bis sie nah genug ist. Dann schnellt sie plötzlich hervor. Achte auf zwei Augen im Dunkeln.": "Nearly invisible until it gets close enough, then it suddenly lunges. Watch for two eyes in the dark.", "Kriecht langsam heran und schiesst regelmässig Stacheln in alle Richtungen.": "Crawls slowly closer and regularly fires spines in every direction.", "Hinterlässt beim Tod eine Schleimpfütze, die dich stark verlangsamt.": "Leaves a slime puddle on death that slows you down a lot.", "Kreist um dich und stösst dann mit brutaler Wucht zu.": "Circles around you, then strikes with brutal force.", "Luftblasen": "Air Bubbles", "Heilende Blasen steigen auf.": "Healing bubbles are rising.", "Stille": "Calm", "Keine neuen Gegner und schnelle Heilung.": "No new enemies and fast healing.", "Sog der Tiefe": "Pull of the Deep", "Du ziehst Plankton und Perlen von weit her an.": "You attract plankton and pearls from far away.", "Elite-Patrouille": "Elite Patrol", "Drei starke Gegner mit Goldring nähern sich.": "Three strong enemies with gold rings approach.", "Perlenregen": "Pearl Rain", "Irgendwo in der Nähe glitzert eine Perle.": "A pearl is glittering somewhere nearby.", "Hydrothermale Schlote": "Hydrothermal Vents", "Weiche den heissen Fontänen aus!": "Dodge the hot eruptions!", "Tiefenbeben": "Deep Quake", "Felsbrocken stürzen herab. Achte auf die Schatten!": "Boulders are falling. Watch the shadows!", "Tiefenriss": "Deep Rift", "Ein Riss öffnet sich und spuckt Elite-Kreaturen aus.": "A rift opens and spits out elite creatures.","Lichtzone": "Sunlight Zone","Dämmerzone": "Twilight Zone","Mitternachtszone": "Midnight Zone","Abyssal": "Abyssal Zone","Hadal": "Hadal Zone","Kristallgraben": "Crystal Trench","Echoschlund": "Echo Gorge","Glimmerriff": "Glimmer Reef","Stille Weite": "Silent Expanse","Nebelschlot": "Mist Vent","Sternenkluft": "Star Chasm","Rauschgrund": "Static Deep","Aschemeer": "Ash Sea","Sonnenstrahlen reichen bis hierher. Ein ruhiger Anfang.": "Sunbeams still reach this far. A calm beginning.","Das letzte Tageslicht verblasst.": "The last daylight fades away.","Ewige Nacht. Nur noch Biolumineszenz.": "Eternal night. Only bioluminescence remains.","Eisige Kälte und seltsame Farben.": "Icy cold and strange colours.","Heisse Quellen in den tiefsten Gräben der Welt.": "Hot springs in the deepest trenches on earth.","Treibling": "Drifter","Pfeilfisch": "Dartfish","Kugelfisch": "Pufferfish","Anglerfisch": "Anglerfish","Schattenaal": "Shadow Eel","Tintenkalmar": "Ink Squid","Glasgeist": "Glass Ghost","Glutkrabbe": "Ember Crab","Treibt langsam auf dich zu. Allein harmlos, in Massen gefährlich.": "Slowly drifts towards you. Harmless alone, dangerous in numbers.","Lauert kurz und schiesst dann blitzschnell auf dich zu.": "Lurks for a moment, then darts at you lightning-fast.","Platzt beim Tod und verschiesst Stacheln in alle Richtungen.": "Bursts on death and fires spikes in every direction.","Zäh und träge. Sein Köder leuchtet hell in der Dunkelheit.": "Tough and sluggish. Its lure glows brightly in the dark.","Schlängelt sich schnell und unberechenbar heran.": "Slithers in quickly and unpredictably.","Hält Abstand und spuckt Tintenkugeln nach dir.": "Keeps its distance and spits ink balls at you.","Wird regelmässig unsichtbar. Dann kannst du ihn nicht treffen.": "Turns invisible regularly. You cannot hit it then.","Sehr zäh. Zerfällt beim Tod in zwei kleine, schnelle Krabben.": "Very tough. Splits into two small, fast crabs on death.","Mutterqualle": "Mother Jelly","Riesenkalmar": "Giant Squid","Leviathan": "Leviathan","Ruft ständig neue Treiblinge herbei.": "Keeps summoning new drifters.","Feuert Tintenringe in alle Richtungen.": "Fires rings of ink in every direction.","Zielt kurz, dann rammt er mit voller Wucht. Achte auf den Leuchtstreifen.": "Takes aim briefly, then rams at full force. Watch for the glowing streak.","Planktonblüte": "Plankton Bloom","Das Wasser leuchtet. Sammeln!": "The water is glowing. Collect it!","Starke Strömung": "Strong Current","Alles treibt ab.": "Everything drifts away.","Fischschwarm": "Fish School","Schnapp dir so viele wie möglich.": "Catch as many as you can.","Angriffswelle": "Attack Wave","Sie kommen von allen Seiten.": "They come from all sides.","Goldqualle gesichtet": "Golden Jelly Spotted","Fang sie für eine doppelte Mutation.": "Catch it for a double mutation.","Fressrausch": "Feeding Frenzy","Gegner schneller, doppelte Erfahrung.": "Faster enemies, double experience.","Schwarzes Wasser": "Black Water","Nur dein eigenes Licht bleibt.": "Only your own light remains.","Stärkerer Puls": "Stronger Pulse","+30 % Schaden für Puls, Funken, Sporen, Blitze und alle Skin-Fähigkeiten mit Schaden.": "+30% damage for pulse, sparks, spores, lightning and every skin ability that deals damage.","Weiter Puls": "Wider Pulse","Dein Lichtpuls reicht 18 % weiter. Vergrössert auch Skin-Fähigkeiten mit Reichweite.": "Your light pulse reaches 18% further. Also enlarges skin abilities that have a range.","Schneller Puls": "Faster Pulse","Du pulsierst 15 % häufiger. Beschleunigt auch Skin-Fähigkeiten, die regelmässig auslösen.": "You pulse 15% more often. Also speeds up skin abilities that trigger regularly.","Flossenschlag": "Fin Stroke","+12 % Schwimmtempo.": "+12% swim speed.","Anziehung": "Attraction","Plankton und Perlen fliegen dir aus 50 % grösserer Distanz zu.": "Plankton and pearls fly to you from 50% further away.","Dicke Glocke": "Thick Bell","+25 maximales Leben und 40 Heilung.": "+25 max health and 40 healing.","Selbstheilung": "Self-Healing","+1 Leben pro Sekunde.": "+1 health per second.","Leuchtfunke": "Glow Spark","Ein weiterer Funke kreist um dich.": "Another spark circles around you.","Ein Funke kreist um dich und verbrennt alles, was er trifft.": "A spark circles around you and burns everything it touches.","Sporenwerfer": "Spore Launcher","Eine Spore mehr pro Salve. Verstärkt auch Skin-Fähigkeiten, die Geschosse abfeuern.": "One more spore per volley. Also strengthens skin abilities that fire projectiles.","Schiesst zielsuchende Sporen auf nahe Gegner. Verstärkt auch Skin-Fähigkeiten, die Geschosse abfeuern.": "Fires homing spores at nearby enemies. Also strengthens skin abilities that fire projectiles.","Zitteraal": "Electric Eel","Der Blitz springt auf einen Gegner mehr.": "The lightning jumps to one more enemy.","Ein Blitz springt zwischen zwei nahen Gegnern.": "Lightning jumps between two nearby enemies.","Rückstoss": "Recoil","Dein Sprint ist 20 % schneller wieder bereit. Lädt auch Schild-Fähigkeiten von Skins schneller.": "Your sprint recharges 20% faster. Also recharges skin shield abilities faster.","Klassisch": "Classic","Perle": "Pearl","Dämmerlicht": "Dusklight","Mitternacht": "Midnight","Tiefseerose": "Deep-Sea Rose","Glut": "Ember","Minze": "Mint","Giftgrün": "Toxic Green","Sonnenfunke": "Sunspark","Schattenqualle": "Shadow Jelly","Kristall": "Crystal","Goldqualle": "Golden Jelly","Sternenstaub": "Stardust","Polarlicht": "Aurora","Prisma": "Prism","Nebelschleier": "Nebula Veil","Donnerqualle": "Thunder Jelly","Leere": "Void","Phönix": "Phoenix","Sensenqualle": "Reaper Jelly","Tiefenwanderer": "Deep Wanderer","Titanenqualle": "Titan Jelly","Kopfgeldjägerin": "Bounty Huntress","Perlentaucherin": "Pearl Diver","Veteranin": "Veteran","Ewige Qualle": "Eternal Jelly","Mutantenkönigin": "Mutant Queen","Abgrundherz": "Abyss Heart","Arktisqualle": "Arctic Jelly","Gewöhnlich": "Common","Selten": "Rare","Episch": "Epic","Legendär": "Legendary","Mythisch": "Mythic","Meilenstein": "Milestone","Arctic": "Arctic","Robust": "Sturdy","+15 max. Leben": "+15 max health","+30 max. Leben": "+30 max health","Perlenglück": "Pearl Luck","+50 % Perlenchance": "+50% pearl chance","+100 % Perlenchance": "+100% pearl chance","Stromlinie": "Streamline","+8 % Tempo": "+8% speed","+16 % Tempo": "+16% speed","Frische": "Freshness","+0,7 Leben pro Sekunde": "+0.7 health per second","+1,4 Leben pro Sekunde": "+1.4 health per second","Dornen": "Thorns","Wer dich trifft, bekommt Pulsschaden zurück": "Whoever hits you takes pulse damage back","Wer dich trifft, bekommt doppelten Pulsschaden zurück": "Whoever hits you takes double pulse damage back","Weites Licht": "Wide Light","+10 % Pulsreichweite": "+10% pulse range","+20 % Pulsreichweite": "+20% pulse range","Glutpuls": "Ember Pulse","+12 % Schaden": "+12% damage","+24 % Schaden": "+24% damage","Giftsporen": "Toxic Spores","Start mit 1 Sporenwerfer": "Start with 1 Spore Launcher","Start mit 2 Sporenwerfern": "Start with 2 Spore Launchers","Sonnenkranz": "Sun Wreath","Start mit 1 Leuchtfunken": "Start with 1 Glow Spark","Start mit 2 Leuchtfunken": "Start with 2 Glow Sparks","Phasensprung": "Phase Leap","Sprint 18 % schneller bereit": "Sprint recharges 18% faster","Sprint 36 % schneller bereit": "Sprint recharges 36% faster","Schattenblitz": "Shadow Bolt","Start mit Zitteraal": "Start with Electric Eel","Start mit Zitteraal Stufe 2": "Start with Electric Eel level 2","Kristallschild": "Crystal Shield","Ein Schild blockt alle 20 s einen Treffer": "A shield blocks one hit every 20 s","Ein Schild blockt alle 12 s einen Treffer": "A shield blocks one hit every 12 s","Sternensog": "Star Pull","+40 % Anziehung": "+40% attraction","+80 % Anziehung": "+80% attraction","Goldrausch": "Gold Rush","+25 % Erfahrung": "+25% experience","+50 % Erfahrung": "+50% experience","Polarwind": "Polar Wind","Puls 10 % häufiger": "Pulse 10% more often","Puls 20 % häufiger": "Pulse 20% more often","Prismakraft": "Prism Power","+10 % Schaden, +5 % Tempo, +10 % Erfahrung": "+10% damage, +5% speed, +10% experience","+20 % Schaden, +10 % Tempo, +20 % Erfahrung": "+20% damage, +10% speed, +20% experience","Nebelhülle": "Mist Shroud","10 % Chance, Treffern auszuweichen": "10% chance to dodge hits","20 % Chance, Treffern auszuweichen": "20% chance to dodge hits","Gewitter": "Thunderstorm","Zitteraal mit 1 Ziel mehr, 25 % häufiger": "Electric Eel hits 1 more target, 25% more often","Zitteraal mit 2 Zielen mehr, 50 % häufiger": "Electric Eel hits 2 more targets, 50% more often","Ereignishorizont": "Event Horizon","Gegner in Pulsreichweite 25 % langsamer, +10 % Schaden": "Enemies in pulse range 25% slower, +10% damage","Gegner in Pulsreichweite 40 % langsamer, +20 % Schaden": "Enemies in pulse range 40% slower, +20% damage","Wiedergeburt": "Rebirth","Einmal pro Tauchgang Wiederbelebung mit 40 % Leben und Feuerwelle": "Once per dive, revive with 40% health and a wave of fire","Wiederbelebung mit 70 % Leben, doppelt starke Feuerwelle": "Revive with 70% health, fire wave twice as strong","Vollstrecker": "Executioner","+20 % Schaden, normale Gegner unter 15 % Leben sterben sofort": "+20% damage, normal enemies below 15% health die instantly","Druckausgleich": "Pressure Balance","Du nimmst 20 % weniger Schaden": "You take 20% less damage","Riesenfluch": "Giant's Bane","+60 % Schaden gegen Bosse": "+60% damage against bosses","Kopfgeld": "Bounty","Elite-Gegner nehmen +50 % Schaden und lassen doppelt so oft Perlen fallen": "Elite enemies take +50% damage and drop pearls twice as often","Perlensog": "Pearl Pull","Perlen fliegen dir aus grosser Distanz zu, +25 % Perlenchance": "Pearls fly to you from far away, +25% pearl chance","Routine": "Routine","Start mit «Stärkerer Puls» und «Schneller Puls»": "Start with “Stronger Pulse” and “Faster Pulse”","Zeitlos": "Timeless","+2 % Schaden pro Minute im Tauchgang, maximal +60 %": "+2% damage per minute in the dive, up to +60%","Genmutation": "Gene Mutation","Bei jedem Level-up 4 statt 3 Mutationen zur Wahl": "Choose from 4 instead of 3 mutations on every level-up","Tiefendruck": "Deep Pressure","+1 % Schaden pro 100 m Tiefe, maximal +50 %": "+1% damage per 100 m of depth, up to +50%","Permafrost": "Permafrost","Friert alle 6 s Gegner um dich 2 s lang ein und schiesst ständig durchbohrende Eiszapfen": "Freezes enemies around you for 2 s every 6 s and constantly fires piercing icicles","Erster Tauchgang": "First Dive","Beende deinen ersten Tauchgang.": "Finish your first dive.","Gut vorbereitet": "Well Prepared","Schliess das Tutorial ab.": "Complete the tutorial.","Dämmerung": "Dusk","Erreiche 150 m.": "Reach 150 m.","Erreiche 400 m.": "Reach 400 m.","Abgrund": "Abyss","Erreiche 800 m.": "Reach 800 m.","Erreiche 1400 m.": "Reach 1400 m.","Ins Unbekannte": "Into the Unknown","Erreiche 2200 m.": "Reach 2200 m.","Lichtbringer": "Lightbringer","Besiege 100 Gegner in einem Tauchgang.": "Defeat 100 enemies in one dive.","Tausend Funken": "A Thousand Sparks","Besiege insgesamt 1000 Gegner.": "Defeat 1000 enemies in total.","Riesentöter": "Giant Slayer","Besiege einen Boss.": "Defeat a boss.","Alle drei Riesen": "All Three Giants","Besiege jeden der drei Bosse mindestens einmal.": "Defeat each of the three bosses at least once.","Goldfinger": "Goldfinger","Fang eine Goldqualle.": "Catch a golden jelly.","Mutant": "Mutant","Erreiche Stufe 10 in einem Tauchgang.": "Reach level 10 in one dive.","Unberührbar": "Untouchable","Überlebe 3 Minuten am Stück ohne Treffer.": "Survive 3 minutes in a row without being hit.","Funkenkranz": "Spark Wreath","Habe 8 Leuchtfunken gleichzeitig.": "Have 8 glow sparks at once.","Stammgast": "Regular","Tauche 10-mal ab.": "Dive 10 times.","Glückspilz": "Lucky Duck","Öffne deine erste Luckybox.": "Open your first luckybox.","Verschmolzen": "Fused","Merge einen Skin auf ★2.": "Merge a skin to ★2.","Meisterform": "Master Form","Merge einen Skin auf ★3.": "Merge a skin to ★3.","Sensenmann": "Grim Reaper","Besiege insgesamt 10 000 Gegner.": "Defeat 10,000 enemies in total.","Tauche insgesamt 50 000 m.": "Dive 50,000 m in total.","Titanenfall": "Titanfall","Besiege insgesamt 25 Bosse.": "Defeat 25 bosses in total.","Kopfgeldjagd": "Bounty Hunt","Besiege insgesamt 250 Elite-Gegner.": "Defeat 250 elite enemies in total.","Perlenfischer": "Pearl Fisher","Sammle insgesamt 100 Perlen.": "Collect 100 pearls in total.","Veteran": "Veteran","Tauche 100-mal ab.": "Dive 100 times.","Ewigkeit": "Eternity","Überlebe 30 Minuten in einem Tauchgang.": "Survive 30 minutes in one dive.","Hochmutiert": "Highly Mutated","Erreiche Stufe 30 in einem Tauchgang.": "Reach level 30 in one dive.","Herz des Abgrunds": "Heart of the Abyss","Erreiche 5000 m.": "Reach 5000 m.","Forschungsdrang": "Thirst for Knowledge","Fülle das Logbuch zur Hälfte.": "Fill half of the logbook.","Vollständiges Logbuch": "Complete Logbook","Entdecke alles im Logbuch.": "Discover everything in the logbook.","Nach oben": "Up","Nach unten": "Down","Nach links": "Left","Nach rechts": "Right","Sprint": "Sprint","Pause": "Pause","Ton an/aus": "Sound on/off","Leertaste": "Space","Shift links": "Left Shift","Shift rechts": "Right Shift","Strg links": "Left Ctrl","Strg rechts": "Right Ctrl","Alt Gr": "Alt Gr","Feststell": "Caps Lock","Taste drücken …": "Press a key …","Taste ist fest belegt": "Key is reserved","{0} wird für die Menüs gebraucht": "{0} is needed for the menus","Ton an": "Sound on","Ton aus": "Sound off","Neu im Logbuch": "New in logbook","Skin: {0} ★★★, Fähigkeit «{1}» aktiv": "Skin: {0} ★★★, ability “{1}” active","Skin: {0}, Fähigkeit «{1}» aktiv: {2}": "Skin: {0}, ability “{1}” active: {2}","Skin: {0} {1}, Fähigkeit «{2}» aktiv: {3}": "Skin: {0} {1}, ability “{2}” active: {3}","Skin: {0} {1}, ab ★2 mit Fähigkeit «{2}»": "Skin: {0} {1}, ability “{2}” from ★2","Maus oder Finger": "Mouse or finger","Qualle schwimmt dorthin": "The jellyfish swims there","Alternativ mit der Tastatur schwimmen": "Or swim with the keyboard","Sprint (auch Rechtsklick oder Doppeltipp)": "Sprint (also right-click or double-tap)","Pause / Ton": "Pause / sound","taucht aus der Tiefe auf": "rises from the deep","Stufe {0}": "Level {0}","Neu": "New"," · doppelt": " · double","Goldene Mutation: wirkt doppelt": "Golden mutation: counts twice","Stufe {0}: wähle eine Mutation": "Level {0}: choose a mutation","{0} besiegt": "{0} defeated","Du wurdest teilweise geheilt": "You were partially healed","Der Phönix erhebt sich aus der Asche": "The phoenix rises from the ashes","Getaucht bis {0} m": "Dived to {0} m","Zone": "Zone","Zeit": "Time","Stufe": "Level","Besiegt": "Defeated","Perlen": "Pearls","Tutorial beenden": "End tutorial","Tauchgang beenden": "End dive","Wirklich beenden? Nochmal klicken": "Really end? Click again","Tauchgang beendet bei {0} m": "Dive ended at {0} m","Erfolg: {0}": "Achievement: {0}","Neuer Skin freigeschaltet: {0}": "New skin unlocked: {0}","Luckybox bereit": "Luckybox ready","Du hast {0} Perlen. Öffne die Box im Menü oder nach dem Tauchgang.": "You have {0} pearls. Open the box in the menu or after the dive.","Perle gefunden": "Pearl found","{0} Perlen, noch {1} bis zur nächsten Luckybox": "{0} pearls, {1} more until the next luckybox","Luckybox": "Luckybox","Luckybox ({0} bereit)": "Luckybox ({0} ready)","{0} Perlen": "{0} pearls","Noch {0} Perlen nötig": "{0} more pearls needed","Box öffnen ({0} Perlen)": "Open box ({0} pearls)","Duplikat! Kopien: {0}/{1} für ★{2}.": "Duplicate! Copies: {0}/{1} for ★{2}.","Duplikat! Du hast jetzt {0}.": "Duplicate! You now have {0}.","Neu freigeschaltet!": "Newly unlocked!","Fähigkeit «{0}»: {1}": "Ability “{0}”: {1}","Gib zuerst einen Code ein.": "Enter a code first.","Dieser Code ist ungültig.": "This code is invalid.","Diesen Code hast du schon eingelöst.": "You have already redeemed this code.","{0} freigeschaltet und angelegt. Sofort ★3!": "{0} unlocked and equipped. Instantly ★3!","Arctic-Skin: {0}": "Arctic skin: {0}","Fähigkeit «{0}» ist aktiv": "Ability “{0}” is active","Kreaturen": "Creatures","Zonen": "Zones","Bosse": "Bosses","Ereignisse": "Events","Erfolge": "Achievements","Skins": "Skins","Taucht ab {0} m auf": "Appears from {0} m"," Ab {0} m.": " From {0} m.","Ab {0} m": "From {0} m","Unerforschtes Gebiet jenseits der bekannten Zonen. Ab {0} m.": "Uncharted territory beyond the known zones. From {0} m."," Schon besiegt.": " Already defeated."," Noch nicht besiegt.": " Not defeated yet.","Erscheint erstmals beim Eintritt in die {0}": "First appears when entering the {0}","Möglich ab {0} m": "Possible from {0} m","Jederzeit möglich": "Possible at any time"," Belohnung: Skin «{0}».": " Reward: skin “{0}”.","{0} von {1} Skins freigeschaltet. Meilenstein-Skins verdienst du durch Spielen, ihre Fähigkeit ist sofort aktiv. Ab ★2 hat ein Skin eine Spezialfähigkeit, solange du ihn trägst. Duplikate aus der Luckybox mergst du hier (3× ★1 = ★2, 3× ★2 = ★3). Perlen: {2}.": "{0} of {1} skins unlocked. Milestone skins are earned by playing, their ability is active right away. From ★2 a skin has a special ability while you wear it. Merge luckybox duplicates here (3× ★1 = ★2, 3× ★2 = ★3). Pearls: {2}.","Arctic, nur per Code": "Arctic, code only","Meilenstein, nicht in der Luckybox": "Milestone, not in the luckybox","{0} pro Box": "{0} per box","Immer aktiv: ": "Always active: ","Nach Freischaltung immer aktiv: ": "Always active once unlocked: ","Aktiv: ": "Active: ",". Mit ★3: ": ". With ★3: ","Ab ★2: ": "From ★2: ","Fähigkeit «{0}». {1}.": "Ability “{0}”. {1}.","Mit Code eingelöst, sofort ★3": "Redeemed with a code, instantly ★3","Nur mit einem geheimen Code unter «Code einlösen»": "Only with a secret code under “Redeem code”","Verdient durch «{0}»": "Earned through “{0}”","Erfolg «{0}»: {1}": "Achievement “{0}”: {1}","{0} Duplikate": "{0} duplicates","{0} Duplikat": "{0} duplicate","Keine Duplikate": "No duplicates","Erfolg «{0}» oder Luckybox": "Achievement “{0}” or luckybox","Nur aus der Luckybox": "Luckybox only","Getragen": "Equipped","Tragen": "Equip","Mergen zu ★{0} ({1}/{2} Kopien)": "Merge to ★{0} ({1}/{2} copies)","{0} von {1} erreicht.": "{0} of {1} achieved.","{0} von {1} entdeckt.": "{0} of {1} discovered.","Insgesamt {0} / {1} Einträge und {2} / {3} Erfolge.": "In total {0} / {1} entries and {2} / {3} achievements.","Schwimmen": "Swimming","Beweg die Maus oder zieh mit dem Finger, die Qualle folgt dir. Mit der Tastatur geht es mit {0}. Schwimm ein bisschen herum.": "Move the mouse or drag your finger, the jellyfish follows you. On the keyboard use {0}. Swim around a little.","Drück {0}, mach einen Rechtsklick oder tippe doppelt. Beim Sprint bist du kurz unverwundbar. Der violette Balken oben links zeigt, wann er wieder bereit ist.": "Press {0}, right-click or double-tap. While sprinting you are briefly invulnerable. The violet bar at the top left shows when it is ready again.","Lichtpuls": "Light Pulse","Du pulsierst automatisch und triffst alles in deinem Umkreis. Schwimm zu den vier Treiblingen und besiege sie.": "You pulse automatically and hit everything around you. Swim to the four drifters and defeat them.","Plankton": "Plankton","Besiegte Gegner hinterlassen leuchtendes Plankton. Sammle alles ein. Es füllt den Erfahrungsbalken ganz unten.": "Defeated enemies leave glowing plankton behind. Collect it all. It fills the experience bar at the very bottom.","Mutationen": "Mutations","Ist der Balken voll, steigst du eine Stufe auf und wählst eine Mutation. Klick eine Karte oder drück 1, 2 oder 3.": "When the bar is full you level up and choose a mutation. Click a card or press 1, 2 or 3.","Ab in die Tiefe": "Into the Deep","Im echten Spiel sinkst du ständig tiefer. Neue Zonen bringen neue Kreaturen, Ereignisse und Bosse. Alles landet im Logbuch, und Erfolge schalten neue Skins frei. Viel Glück!": "In the real game you keep sinking deeper. New zones bring new creatures, events and bosses. Everything goes into the logbook, and achievements unlock new skins. Good luck!","Schritt {0} von {1}: {2}": "Step {0} of {1}: {2}","Du tauchst ab": "You dive down","{0} m unter der Oberfläche": "{0} m below the surface","Goldqualle gefangen": "Golden jelly caught","Deine nächste Mutation wirkt doppelt": "Your next mutation counts twice","Die Goldqualle ist entkommen": "The golden jelly escaped","Sprint bereit ({0})": "Sprint ready ({0})","Sprint in {0} s": "Sprint in {0} s","Noch {0} m bis {1}": "{0} m to {1}","Rekord": "Record","m": "m","Tutorial überspringen": "Skip tutorial","Los geht's": "Let's go","Du bist eine kleine Leuchtqualle. Tauch so tief du kannst. Jede Zone bringt neue Kreaturen, seltsame Ereignisse und einen Riesen, der dich aufhalten will.": "You are a small glowing jellyfish. Dive as deep as you can. Every zone brings new creatures, strange events and a giant that wants to stop you.","Rekordtiefe": "Record depth","Logbuch-Einträge": "Logbook entries","Abtauchen": "Dive","Tutorial": "Tutorial","Logbuch & Skins": "Logbook & skins","Steuerung": "Controls","Code einlösen": "Redeem code","Klick eine Karte oder drück die Zahl auf der Karte.": "Click a card or press the number shown on it.","Pausiert": "Paused","Die Tiefe wartet.": "The deep is waiting.","Weiter tauchen": "Keep diving","Logbuch": "Logbook","Neuer Rekord!": "New record!","Nochmal abtauchen": "Dive again","Hauptmenü": "Main menu","Zum ersten Mal hier?": "First time here?","Ein kurzes Tutorial zeigt dir in etwa einer Minute, wie alles funktioniert. Du kannst es jederzeit überspringen.": "A short tutorial shows you how everything works in about a minute. You can skip it at any time.","Tutorial starten": "Start tutorial","Direkt abtauchen": "Dive right in","Zurück": "Back","Manche Skins gibt es nur mit einem geheimen Code. Gross- und Kleinschreibung zählt.": "Some skins are only available with a secret code. Codes are case-sensitive.","Code eingeben": "Enter code","Einlösen": "Redeem","Perlen findest du beim Tauchen: selten bei normalen Gegnern, öfter bei Elites (Goldring), sicher bei Bossen. Für 5 Perlen öffnest du eine Box und bekommst einen zufälligen Skin. Doppelte Skins mergst du unter Skins: 3× ★1 ergeben ★2, 3× ★2 ergeben ★3. Das schaltet Spezialfähigkeiten frei.": "You find pearls while diving: rarely from normal enemies, more often from elites (gold ring), always from bosses. For 5 pearls you open a box and get a random skin. Merge duplicate skins under Skins: 3× ★1 make ★2, 3× ★2 make ★3. This unlocks special abilities.","Box öffnen": "Open box","Zu den Skins": "Go to skins","Klick auf eine Taste und drück danach die neue. Esc bricht ab, Entf löscht die Belegung. Jede Aktion kann zwei Tasten haben.": "Click a key, then press the new one. Esc cancels, Delete clears the binding. Each action can have two keys.","Standard wiederherstellen": "Restore defaults","Fest belegt: 1, 2, 3 für Mutationen und Enter zum Starten. Maus: schwimmen, Rechtsklick: Sprint. Touch: Finger ziehen zum Schwimmen, Doppeltipp für Sprint.": "Reserved: 1, 2, 3 for mutations and Enter to start. Mouse: swim, right-click: sprint. Touch: drag to swim, double-tap to sprint."};
+const EN = {"Seepferdchen": "Seahorse", "Glaskanone": "Glass Cannon", "Doppelter Schaden, aber nur halbe maximale Leben.": "Double damage, but only half your max health.", "Vampirzahn": "Vampire Fang", "Jeder besiegte Gegner heilt dich um 2 Leben.": "Every defeated enemy heals you for 2 health.", "Stachelpanzer": "Spike Armor", "Wer dich berührt, nimmt dreifachen Pulsschaden.": "Anything that touches you takes triple pulse damage.", "Uhrwerk": "Clockwork", "Sprint lädt doppelt so schnell und löst eine Schockwelle aus.": "Sprint recharges twice as fast and releases a shockwave.", "Gierige Perle": "Greedy Pearl", "Doppelte Perlenchance, aber Gegner verursachen 25 % mehr Schaden.": "Double pearl chance, but enemies deal 25% more damage.", "Zweites Herz": "Second Heart", "Einmal wiederbeleben mit 50 % Leben.": "Revive once with 50% health.", "Kettenreaktion": "Chain Reaction", "Besiegte Gegner explodieren und verletzen Gegner in der Nähe.": "Defeated enemies explode and damage enemies nearby.", "Sturmauge": "Eye of the Storm", "Jeder Puls verschiesst 4 Sporen in alle Richtungen.": "Every pulse fires 4 spores in all directions.", "Bleiglocke": "Lead Bell", "+60 % maximale Leben, aber 15 % langsamer.": "+60% max health, but 15% slower.", "Zeitkristall": "Time Crystal", "Alle Gegner sind 20 % langsamer.": "All enemies are 20% slower.", "Donnerglocke": "Thunder Bell", "Pulsreichweite +50 %, aber der Puls kommt 25 % seltener.": "Pulse range +50%, but you pulse 25% less often.", "Goldener Kompass": "Golden Compass", "+50 % Erfahrung.": "+50% experience.", "Blutmond": "Blood Moon", "+60 % Schaden, aber du verlierst 1 Leben pro Sekunde.": "+60% damage, but you lose 1 health per second.", "Echoglocke": "Echo Bell", "Jeder dritte Puls wird sofort wiederholt.": "Every third pulse is repeated instantly.", "Fluch: Zerbrechlich": "Curse: Fragile", "−30 maximale Leben.": "−30 max health.", "+4 Perlen": "+4 pearls", "Fluch: Träge": "Curse: Sluggish", "−15 % Tempo.": "−15% speed.", "Ein Relikt nach Wahl": "A relic of your choice", "Fluch: Blind": "Curse: Blind", "Dunkelheit für den Rest des Tauchgangs.": "Darkness for the rest of the dive.", "+60 % Erfahrung": "+60% experience", "Fluch: Gejagt": "Curse: Hunted", "40 % mehr Gegner.": "40% more enemies.", "+35 % Schaden": "+35% damage", "Fluch: Verletzlich": "Curse: Vulnerable", "Du nimmst 30 % mehr Schaden.": "You take 30% more damage.", "Nächste Mutation wirkt doppelt": "Next mutation counts twice", "Fluch: Gebrandmarkt": "Curse: Branded", "Der Händler verlangt doppelte Preise.": "The merchant charges double prices.", "+6 Perlen": "+6 pearls", "Finsternis": "Darkness", "Nur dein eigenes Licht bleibt sichtbar.": "Only your own light remains visible.", "Dauerströmung": "Constant Current", "Eine starke Strömung zieht alles in eine Richtung.": "A strong current drags everything in one direction.", "Elitejagd": "Elite Hunt", "Doppelt so viele Elite-Gegner, doppelte Perlenchance bei Elites.": "Twice as many elite enemies, double pearl chance from elites.", "Schwarmzeit": "Swarm Season", "Mehr, aber schwächere Gegner.": "More enemies, but weaker ones.", "Riesenwuchs": "Gigantism", "Grössere, zähere Gegner mit mehr Erfahrung.": "Bigger, tougher enemies that give more experience.", "Hektik": "Frenzy Waters", "Gegner 25 % schneller, dafür +25 % Erfahrung.": "Enemies 25% faster, but +25% experience.", "Perlenbank": "Pearl Bank", "Doppelte Perlenchance und +20 % Erfahrung.": "Double pearl chance and +20% experience.", "Unwetter": "Stormy Deep", "Ereignisse und Wetter treten doppelt so oft auf.": "Events and weather happen twice as often.", "Heiltrank": "Healing Potion", "Heilt 50 % deiner Leben.": "Heals 50% of your health.", "Mutation": "Mutation", "Wähle sofort eine Mutation.": "Pick a mutation right away.", "Relikt": "Relic", "Wähle eines von drei Relikten.": "Pick one of three relics.", "Lebenskristall": "Life Crystal", "+20 maximale Leben.": "+20 max health.", "Reinigung": "Cleanse", "Entfernt deinen neuesten Fluch (die Belohnung bleibt).": "Removes your newest curse (you keep the reward).", "Vitalität": "Vitality", "+10 max. Leben pro Stufe": "+10 max health per level", "Panzerung": "Armor Plating", "3 % weniger Schaden pro Stufe": "3% less damage per level", "Zweiter Atem": "Second Wind", "Sprint lädt 8 % schneller pro Stufe": "Sprint recharges 8% faster per level", "Zweite Chance": "Second Chance", "Einmal pro Tauchgang mit 30 % Leben wiederbeleben": "Revive once per dive with 30% health", "Kraft": "Strength", "+5 % Schaden pro Stufe": "+5% damage per level", "Rhythmus": "Rhythm", "Puls 3 % häufiger pro Stufe": "Pulse 3% more often per level", "Reichweite": "Reach", "+4 % Pulsreichweite pro Stufe": "+4% pulse range per level", "Frühstart": "Head Start", "Start mit einer zusätzlichen Mutationswahl pro Stufe": "Start with one extra mutation pick per level", "Flinkheit": "Agility", "+4 % Tempo pro Stufe": "+4% speed per level", "Magnetismus": "Magnetism", "+12 % Anziehung pro Stufe": "+12% attraction per level", "Weisheit": "Wisdom", "+6 % Erfahrung pro Stufe": "+6% experience per level", "Glück": "Luck", "+10 % Perlenchance pro Stufe": "+10% pearl chance per level", "Feilschen": "Haggling", "Händler 1 Perle billiger pro Stufe (mind. 1)": "Merchant 1 pearl cheaper per level (min. 1)", "Verteidigung": "Defense", "Angriff": "Attack", "Nutzen": "Utility", "Eiszeit": "Ice Age", "+5 % Tempo": "+5% speed", "Feuer": "Fire", "+6 % Schaden": "+6% damage", "Sternenhimmel": "Starry Sky", "+8 % Erfahrung": "+8% experience", "Meeresgrund": "Seabed", "+10 % Perlenchance": "+10% pearl chance", "Natur": "Nature", "+15 max. Leben": "+15 max health", "Kosmos": "Cosmos", "+6 % Pulsreichweite": "+6% pulse range", "Goldrausch": "Gold Fever", "+0,5 Leben pro Sekunde": "+0.5 health per second", "Schiesst Lichtblitze auf den nächsten Gegner.": "Fires light bolts at the nearest enemy.", "Feuert drei Stacheln gefächert.": "Fires three spikes in a fan.", "Zwickt Gegner in der Nähe, +40 % Anziehung.": "Pinches nearby enemies, +40% attraction.", "Heilt dich alle 3 Sekunden um 2 Leben.": "Heals you for 2 health every 3 seconds.", "Spritzt Tinte, die Gegner verlangsamt.": "Squirts ink that slows enemies.", "Kreist um dich und verbrennt alles, was es berührt.": "Circles around you and burns everything it touches.", "Normal": "Normal", "Der klassische Tauchgang: Welt für Welt tiefer, am Ende jeder Welt ein Boss.": "The classic dive: world after world, with a boss at the end of each one.", "Tägliche Herausforderung": "Daily Challenge", "Jeden Tag gleiche Bedingungen für alle: fester Skin, festes Start-Relikt und feste Weltmodifikatoren. Talente, Sets und Haustiere zählen nicht. Besiege den Boss von Welt 3 für 15 Perlen.": "Same conditions for everyone each day: fixed skin, fixed starting relic and fixed world modifiers. Talents, sets and pets do not count. Defeat the world 3 boss for 15 pearls.", "Boss-Rush": "Boss Rush", "Alle Bosse hintereinander, mit Zeitmessung. Nach jedem Boss kommt der Händler.": "All bosses back to back, against the clock. The merchant appears after every boss.", "Überleben": "Survival", "Keine Tiefe, nur Wellen, die immer härter werden. Alle 5 Wellen ein Mini-Boss, alle 10 Wellen ein Boss.": "No depth, only waves that keep getting harder. A mini-boss every 5 waves, a boss every 10 waves.", "Hardcore": "Hardcore", "Keinerlei Heilung, dafür doppelte Perlen. Eigener Rekord.": "No healing at all, but double pearls. Separate record.", "+{0} Perlen": "+{0} pearls", "Du hast jetzt {0} Perlen": "You now have {0} pearls", "Relikt: {0}": "Relic: {0}", "{0} entfernt": "{0} removed", "Der Nachteil bleibt bestehen, aber der Fluch zählt nicht mehr.": "The downside stays, but the curse no longer counts.", "Umgebung": "Environment", "Weltmodifikator: {0}": "World modifier: {0}", "Anführer: {0}": "Leader: {0}", "Mini-Boss": "Mini-boss", "Welle {0}": "Wave {0}", "Ein Boss erscheint!": "A boss appears!", "Ein Mini-Boss erscheint!": "A mini-boss appears!", "Halte durch!": "Hold on!", "Geheimer Raum": "Secret Room", "Sammle so viel du kannst!": "Grab as much as you can!", "Zurück in der Tiefe": "Back in the deep", "Der geheime Raum hat sich geschlossen.": "The secret room has closed.", "Boss {0} von {1}": "Boss {0} of {1}", "Strudel": "Whirlpool", "Wetter: Zwei Strudel ziehen alles an. Gegner in der Mitte werden zermalmt.": "Weather: Two whirlpools pull everything in. Enemies in the middle get crushed.", "Blasensturm": "Bubble Storm", "Wetter: Eine Strömung nach oben und viele heilende Blasen.": "Weather: An upward current and lots of healing bubbles.", "Lichtgewitter": "Light Storm", "Wetter: Grelle Blitze lähmen alle Gegner auf dem Bildschirm.": "Weather: Bright flashes stun every enemy on screen.", "Belohnung: {0}": "Reward: {0}", "Relikt gefunden: wähle eins": "Relic found: pick one", "Prestige {0} freigeschaltet!": "Prestige {0} unlocked!", "Wähle die Stufe im Hauptmenü: härter, aber mehr Perlen und Erfahrung.": "Pick the level in the main menu: harder, but more pearls and experience.", "Tägliche Herausforderung geschafft!": "Daily challenge complete!", "Komm morgen wieder für eine neue.": "Come back tomorrow for a new one.", "Er hat eine Truhe fallen lassen!": "It dropped a chest!", "Boss-Rush geschafft in {0}!": "Boss rush cleared in {0}!", "{0} Wellen überlebt": "Survived {0} waves", "Boss-Rush: {0} von {1} Bossen": "Boss rush: {0} of {1} bosses", "Neuer Rekord im Modus {0}!": "New record in {0} mode!", "Modus": "Mode", "Mutationen, Relikte und Flüche": "Mutations, relics and curses", "Am meisten Schaden durch": "Most damage taken from", "Eine Truhe ist aufgetaucht": "A chest has appeared", "Schwimm hin, um ein Relikt zu wählen.": "Swim to it to pick a relic.", "Ein seltsames Portal": "A strange portal", "Wohin es wohl führt?": "Where might it lead?", "Gekauft": "Bought", "Nicht verfügbar": "Not available", "{0} Perlen": "{0} pearls", "Welle": "Wave", "Geheimer Raum: noch {0} s": "Secret room: {0} s left", "Nächste Welle in {0} s": "Next wave in {0} s", "Spielmodi": "Game modes", "Talente": "Talents", "Haustier": "Pet", "Statistik": "Statistics", "Einstellungen": "Settings", "Händler der Tiefe": "Merchant of the Deep", "Tausche Perlen gegen Hilfe für diesen Tauchgang. Jedes Angebot gibt es einmal pro Besuch.": "Trade pearls for help on this dive. Each offer is available once per visit.", "Weiter tauchen": "Keep diving", "Zurück": "Back", "Talente gelten dauerhaft für alle Tauchgänge (ausser in der täglichen Herausforderung). Zurücksetzen gibt alle Perlen zurück.": "Talents apply permanently to every dive (except the daily challenge). Resetting refunds all pearls.", "Talente zurücksetzen": "Reset talents", "Ein Haustier begleitet dich und hilft im Kampf. Seine Angriffe werden mit deinem Pulsschaden stärker.": "A pet follows you and helps in combat. Its attacks get stronger with your pulse damage.", "Sprint": "Sprint", "Prestige: ★{0}": "Prestige: ★{0}", "Prestige: aus": "Prestige: off", "Rekord: {0} m": "Record: {0} m", "Bestzeit: {0}": "Best time: {0}", "Noch nicht geschafft": "Not cleared yet", "Beste Welle: {0}": "Best wave: {0}", "Heute: Skin {0} (★2), Start-Relikt {1}. Welt 2 bis 4: {2}.": "Today: skin {0} (★2), starting relic {1}. Worlds 2 to 4: {2}.", "Heute bestes Ergebnis: {0} m": "Today's best: {0} m", "Belohnung abgeholt": "Reward claimed", "Belohnung offen: 15 Perlen": "Reward open: 15 pearls", "Starten": "Start", "Maximal": "Maxed", "Kaufen ({0} Perlen)": "Buy ({0} pearls)", "Talente zurückgesetzt": "Talents reset", "{0} Perlen zurückerhalten": "{0} pearls refunded", "Ohne Haustier": "No pet", "Allein tauchen.": "Dive alone.", "Aktiv": "Active", "Auswählen": "Select", "Neues Haustier: {0}": "New pet: {0}", "Gesamtspielzeit": "Total play time", "Tauchgänge": "Dives", "Besiegte Gegner": "Enemies defeated", "Besiegte Bosse": "Bosses defeated", "Besiegte Mini-Bosse": "Mini-bosses defeated", "Rekordtiefe": "Record depth", "Kill-Rekord": "Kill record", "Getauchte Meter insgesamt": "Total meters dived", "Gesammelte Perlen": "Pearls collected", "Geöffnete Luckyboxen": "Luckyboxes opened", "Gefundene Relikte": "Relics found", "Geöffnete Truhen": "Chests opened", "Geheime Räume": "Secret rooms", "Käufe beim Händler": "Merchant purchases", "Meistgespielter Skin": "Most played skin", "Tödlichster Gegner": "Deadliest enemy", "Lieblingsmutation": "Favorite mutation", "Boss-Rush Bestzeit": "Boss rush best time", "Überleben: beste Welle": "Survival: best wave", "Hardcore-Rekord": "Hardcore record", "Geschaffte Tagesaufgaben": "Daily challenges completed", "Prestige": "Prestige", "Erfolge": "Achievements", "Logbuch-Einträge": "Logbook entries", "Bildschirmwackeln": "Screen shake", "An": "On", "Aus": "Off", "Partikel": "Particles", "Viel": "Many", "Wenig": "Few", "Lautstärke": "Volume", "Sprint-Knopf (Touch)": "Sprint button (touch)", "Automatisch": "Automatic", "Skin-Sets": "Skin sets", "{0} von {1} Sets vollständig. Ein vollständiges Set gibt einen dauerhaften Bonus, egal welchen Skin du trägst.": "{0} of {1} sets complete. A complete set gives a permanent bonus, no matter which skin you wear.", "Bonus: {0}": "Bonus: {0}", "Schatzsucher": "Treasure Hunter", "Öffne deine erste Truhe.": "Open your first chest.", "Reliktsammler": "Relic Collector", "Habe 5 Relikte in einem Tauchgang.": "Have 5 relics in one dive.", "Verflucht": "Cursed", "Nimm 3 Flüche in einem Tauchgang an.": "Accept 3 curses in one dive.", "Stammkunde": "Regular Customer", "Kaufe 10 Mal beim Händler ein.": "Buy from the merchant 10 times.", "Anführerjäger": "Leader Hunter", "Besiege 10 Mini-Bosse.": "Defeat 10 mini-bosses.", "Geheimgang": "Secret Passage", "Betritt einen geheimen Raum.": "Enter a secret room.", "Tagesaufgabe": "Daily Duty", "Schaffe eine tägliche Herausforderung.": "Complete a daily challenge.", "Wochenwerk": "Week of Work", "Schaffe 7 tägliche Herausforderungen.": "Complete 7 daily challenges.", "Bossmarathon": "Boss Marathon", "Schaffe den Boss-Rush.": "Clear the boss rush.", "Unermüdlich": "Relentless", "Erreiche Welle 20 im Überleben-Modus.": "Reach wave 20 in survival mode.", "Eiserner Wille": "Iron Will", "Erreiche Welt 5 im Hardcore-Modus.": "Reach world 5 in hardcore mode.", "Neuer Stern": "New Star", "Schalte Prestige 1 frei.": "Unlock prestige 1.", "Sternenträger": "Star Bearer", "Schalte Prestige 3 frei.": "Unlock prestige 3.", "Meister der Tiefe": "Master of the Deep", "Bringe alle Talente auf die höchste Stufe.": "Max out every talent.", "Tierfreund": "Animal Friend", "Besitze alle Haustiere.": "Own every pet.", "Set-Sammler": "Set Collector", "Vervollständige 3 Skin-Sets.": "Complete 3 skin sets.", "Korallenfriedhof": "Coral Graveyard", "Lavaschlund": "Lava Maw", "Eisabgrund": "Ice Abyss", "Leerenmeer": "Void Sea", "Glitzernde Kristallwände werfen dein Licht zurück.": "Glittering crystal walls reflect your light.", "Jedes Geräusch hallt endlos wider. Etwas lauscht.": "Every sound echoes endlessly. Something is listening.", "Ausgebleichte Riesenkorallen, zwischen denen neues Leben wuchert.": "Bleached giant corals with new life growing between them.", "Glühende Magma-Adern und kochendes Wasser.": "Glowing magma veins and boiling water.", "Gefrorene Strömungen. Hier wird selbst die Zeit langsam.": "Frozen currents. Even time slows down here.", "Das Ende der bekannten Tiefe. Das Licht verschwindet einfach.": "The end of the known deep. Light simply vanishes.", "Korallenpolyp": "Coral Polyp", "Abyssspinne": "Abyss Spider", "Feuerfisch": "Firefish", "Eisrochen": "Ice Ray", "Leerenauge": "Void Eye", "Wurzelt fast an Ort und Stelle und schiesst gezielte Dreiersalven.": "Barely moves and fires aimed three-shot volleys.", "Springt dich aus der Distanz an. Der rote Kreis zeigt, wo sie landet.": "Leaps at you from a distance. The red circle shows where it lands.", "Schnell und heiss: explodiert kurz nach dem Tod. Halte Abstand!": "Fast and hot: explodes shortly after death. Keep your distance!", "Gleitet in Wellen und schiesst Eissplitter, die dich verlangsamen.": "Glides in waves and fires ice shards that slow you down.", "Teleportiert sich neben dich und feuert sofort.": "Teleports next to you and fires right away.", "Korallenhydra": "Coral Hydra", "Magmawal": "Magma Whale", "Frostwyrm": "Frost Wyrm", "Weltenfresser": "World Devourer", "Mehrere Köpfe feuern abwechselnd auf dich. Lässt Korallenspitzen aus dem Boden schiessen und ruft Polypen. Jedes Mal, wenn sie die Hälfte ihrer Leben verliert, wächst ein Kopf nach.": "Several heads take turns firing at you. Makes coral spikes burst from the ground and summons polyps. A new head grows when she drops to half health.", "Rammt quer durch die Arena und hinterlässt brennende Lavapfützen. Dazwischen regnet es Meteore.": "Rams across the arena and leaves burning lava pools behind. Meteors rain down in between.", "Eisiger Drache mit gefährlichem Körper. Frostatem verlangsamt dich, dazu Eisspitzen und Eiszapfenregen.": "Icy dragon with a dangerous body. Frost breath slows you, plus ice spikes and icicle rain.", "Der letzte Wächter. Öffnet Schwerkraftbrunnen, teleportiert sich, ruft Leerenaugen und feuert Spiralen. Unter halben Leben wird er rasend.": "The last guardian. Opens gravity wells, teleports, summons void eyes and fires spirals. Below half health he goes berserk.", "Ein neuer Kopf wächst nach!": "A new head grows back!", "Der Weltenfresser wird rasend!": "The World Devourer goes berserk!", "Schwerkraftbrunnen": "Gravity well", "Schwimm aus dem Sog!": "Swim out of the pull!", "Seegras": "Seagrass", "Koralle": "Coral", "Magmaqualle": "Magma Jelly", "Raureif": "Hoarfrost", "Sternschnuppe": "Shooting Star", "Supernova": "Supernova", "Tarnung": "Camouflage", "7 % weniger Schaden": "7% less damage taken", "14 % weniger Schaden": "14% less damage taken", "Splitter": "Splinters", "30 % Chance: Besiegte Gegner verschiessen 3 Splitter": "30% chance: defeated enemies burst into 3 splinters", "50 % Chance: Besiegte Gegner verschiessen 3 Splitter": "50% chance: defeated enemies burst into 3 splinters", "Lavaspur": "Lava Trail", "Hinterlässt eine brennende Spur": "Leaves a burning trail", "Hinterlässt eine doppelt so heisse Spur": "Leaves a trail twice as hot", "Frostpuls": "Frost Pulse", "Der Puls friert Gegner mit 10 % Chance ein": "Your pulse freezes enemies with a 10% chance", "Der Puls friert Gegner mit 20 % Chance ein": "Your pulse freezes enemies with a 20% chance", "Kometenhagel": "Comet Shower", "Alle 4 s schlägt ein Komet bei einem Gegner ein": "Every 4 s a comet strikes an enemy", "Alle 2,5 s schlägt ein Komet bei einem Gegner ein": "Every 2.5 s a comet strikes an enemy", "Sternenexplosion": "Stellar Burst", "Alle 10 s eine riesige Explosion um dich": "A huge explosion around you every 10 s", "Alle 7 s eine noch stärkere Explosion um dich": "An even stronger explosion around you every 7 s", "Startwelt: {0}": "Start world: {0}", "Startwelt bis Welt {0} freigeschaltet! Wähle sie im Hauptmenü.": "Start world up to world {0} unlocked! Pick it in the main menu.", "Startwelt freigeschaltet": "Start world unlocked", "Du kannst jetzt bis Welt {0} direkt starten": "You can now start directly up to world {0}", "Am Rand der Leere": "At the Edge of the Void", "Erreiche Welt 11.": "Reach world 11.", "Jenseits der Leere": "Beyond the Void", "Erreiche Welt 12.": "Reach world 12.", "Weltenende": "End of Worlds", "Besiege den Weltenfresser.": "Defeat the World Devourer.", "Kopfjäger": "Head Hunter", "Besiege die Korallenhydra.": "Defeat the Coral Hydra.", "Vulkanausbruch": "Eruption", "Besiege den Magmawal in unter 60 Sekunden Kampfzeit.": "Defeat the Magma Whale in under 60 seconds of fighting.", "Eisbrecher": "Icebreaker", "Besiege den Frostwyrm.": "Defeat the Frost Wyrm.", "Erdkern": "Earth Core", "Erreiche 20 000 m.": "Reach 20,000 m.", "Vernichtung": "Annihilation", "Besiege 2500 Gegner in einem Tauchgang.": "Defeat 2500 enemies in one dive.", "Neue Strömung": "New Current", "Besitze Seegras, Koralle, Magmaqualle, Raureif, Sternschnuppe und Supernova.": "Own Seagrass, Coral, Magma Jelly, Hoarfrost, Shooting Star and Supernova.", "Sternenkind": "Child of the Stars", "Bringe die Supernova auf ★3.": "Bring Supernova to ★3.", "Perlenimperium": "Pearl Empire", "Sammle insgesamt 1000 Perlen.": "Collect 1000 pearls in total.", "Ehrlicher Taucher": "Honest Diver", "Erreiche Welt 9, ohne in einer späteren Welt zu starten.": "Reach world 9 without starting in a later world.", "+{0} Perlen gutgeschrieben!": "+{0} pearls added!", "Du hast jetzt {0} Perlen": "You now have {0} pearls", "+{0} Perlen": "+{0} pearls", " Belohnung: {0} Perlen.": " Reward: {0} pearls.", "Königsmord": "Regicide", "Besiege die Königin der Tiefe.": "Defeat the Queen of the Deep.", "Albtraum": "Nightmare", "Besiege einen erwachten Boss.": "Defeat an awakened boss.", "Makellos": "Flawless", "Besiege einen Boss, ohne während des Kampfes getroffen zu werden.": "Defeat a boss without getting hit during the fight.", "Jenseits der Krone": "Beyond the Crown", "Erreiche Welt 8.": "Reach world 8.", "Marianengraben": "Mariana Trench", "Erreiche 10 000 m.": "Reach 10,000 m.", "Massaker": "Massacre", "Besiege 1000 Gegner in einem Tauchgang.": "Defeat 1000 enemies in one dive.", "Legende der Tiefe": "Legend of the Deep", "Besiege insgesamt 50 000 Gegner.": "Defeat 50,000 enemies in total.", "Übermutant": "Supermutant", "Erreiche Stufe 50 in einem Tauchgang.": "Reach level 50 in one dive.", "Geist der Tiefe": "Ghost of the Deep", "Überlebe 10 Minuten am Stück ohne Treffer.": "Survive 10 minutes in a row without being hit.", "Sturzflug": "Nosedive", "Erreiche 1400 m in unter 15 Minuten.": "Reach 1400 m in under 15 minutes.", "Alleskönner": "Jack of All Trades", "Habe in einem Tauchgang jede Mutation mindestens einmal.": "Have every mutation at least once in one dive.", "Perlenkönig": "Pearl King", "Sammle insgesamt 500 Perlen.": "Collect 500 pearls in total.", "Glücksspieler": "Gambler", "Öffne 50 Luckyboxen.": "Open 50 luckyboxes.", "Sammlerstück": "Collector's Item", "Bringe 5 Skins aus der Luckybox auf ★3.": "Bring 5 luckybox skins to ★3.", "Mythenjäger": "Myth Hunter", "Ziehe einen mythischen Skin aus der Luckybox.": "Pull a mythic skin from the luckybox.", "Goldgräber": "Gold Digger", "Fange insgesamt 25 Goldquallen.": "Catch 25 golden jellies in total.", "Unendliche Tiefe": "Endless Deep", "Überlebe 60 Minuten in einem Tauchgang.": "Survive 60 minutes in one dive.", "Heilerfisch": "Healer Fish", "Begleitet die Königin der Tiefe, heilt sie und hält ihren Schild aufrecht. Töte alle Heiler, um den Schild zu brechen.": "Accompanies the Queen of the Deep, heals her and keeps her shield up. Kill all healers to break the shield.", "Umgeben von Heilerfischen, die sie heilen und mit einem Schild schützen. Erst wenn alle Heiler tot sind, ist sie verwundbar. Lässt Tentakel aus der Tiefe schlagen, zieht dich mit einem Sog an, ruft Elite-Kreaturen und feuert Geschossringe.": "Surrounded by healer fish that heal her and protect her with a shield. She only becomes vulnerable once all healers are dead. Makes tentacles strike from the deep, pulls you in with a vortex, summons elite creatures and fires rings of projectiles.", "Schild gebrochen!": "Shield broken!", "Die Königin ist jetzt verwundbar": "The queen is vulnerable now", "Heilerfische": "Healer fish", "Töte die Heiler, um den Schild der Königin zu brechen": "Kill the healers to break the queen's shield", "{0} – geschützt": "{0} – shielded", "Sog der Königin": "Queen's vortex", "Schwimm dagegen an!": "Swim against it!", "Freigeschaltet, sofort ★3": "Unlocked, instantly ★3", "Freischalten: ?": "Unlock: ?", "+25 % Tempo": "+25% speed", "+3 Leben pro Sekunde": "+3 health per second", "+40 % Schaden": "+40% damage", "+{0} Leben pro Sekunde pro Stufe. Wächst mit jeder Welt: Welt 1 = +1, Welt 2 = +2 usw.": "+{0} health per second per level. Grows with every world: world 1 = +1, world 2 = +2 and so on.", ". Mit ★2: ": ". With ★2: ", "30 % schnellerer Puls": "30% faster pulse", "Abgrundauge": "Abyssal Eye", "Alle Riesen": "All Giants", "Besiege jeden Boss mindestens einmal.": "Defeat every boss at least once.", "Besiege {0}, um in die nächste Welt zu kommen": "Defeat {0} to reach the next world", "Bewacht das Ende von Welt {0} ({1})": "Guards the end of world {0} ({1})", "Blau": "Blue", "Der Weg in die nächste Welt ist frei": "The way to the next world is open", "Doppelte Meter": "Double meters", "Doppelte Meter, +10 % Tempo": "Double meters, +10% speed", "Doppelte Meter, +20 % Tempo, +20 % Erfahrung": "Double meters, +20% speed, +20% experience", "Geheim": "Secret", "Gelb": "Yellow", "Grün": "Green", "Heilt bei jedem Kill 10 % der verlorenen Leben und schiesst zielsuchende gebrochene Herzen, die beim Treffer in zwei Hälften zerspringen": "Heals 10% of missing health on every kill and fires homing broken hearts that split into two halves on impact", "Herzensbrecher": "Heartbreaker", "Hinterlässt eine schädliche Regenbogenspur und wechselt alle 6 s die Farbe: Rot +40 % Schaden, Grün +3 Leben/s, Blau +25 % Tempo, Gelb +50 % Erfahrung, Violett 30 % schnellerer Puls": "Leaves a damaging rainbow trail and changes colour every 6 s: red +40% damage, green +3 health/s, blue +25% speed, yellow +50% experience, violet 30% faster pulse", "Hält Abstand und feuert Salven. Lädt einen Laserstrahl auf: Weiche der roten Linie aus!": "Keeps its distance and fires volleys. Charges a laser beam: dodge the red line!", "Im Tauchgang gesperrt": "Locked during a dive", "Immer: ": "Always: ", "Jede Spore wird zu {0} Sporen, gefächert abgefeuert. Gilt für alle zielsuchenden Geschosse. Nur mit Sporenwerfer.": "Every spore becomes {0} spores, fired in a fan. Applies to all homing projectiles. Requires Spore Launcher.", "Kristallkoloss": "Crystal Colossus", "Königin der Tiefe": "Queen of the Deep", "Lebensraub": "Life Steal", "Mehrfachschuss": "Multishot", "Regenbogen": "Rainbow", "Rot": "Red", "Ruft Elite-Kreaturen herbei und feuert abwechselnd dichte Geschossringe.": "Summons elite creatures and alternates with dense rings of projectiles.", "Sammelt ab sofort alles Plankton, alle Perlen und Blasen auf der ganzen Karte direkt ein. Einmalig, ohne Stufen. Erst ab Welt 5.": "From now on, instantly pulls in all plankton, pearls and bubbles on the whole map. One-time, no levels. From world 5 on.", "Schlängelt sich heran, ihr ganzer Körper ist gefährlich. Spuckt Giftfächer und stürmt immer wieder los.": "Slithers closer and its whole body is dangerous. Spits fans of venom and keeps lunging forward.", "Spektrum": "Spectrum", "Spektrum: {0}, {1} ({2} s)": "Spectrum: {0}, {1} ({2} s)", "Tiefenrausch": "Depth Rush", "Tiefseeschlange": "Sea Serpent", "Umgeben von kreisenden Kristallsplittern. Feuert Spiralen aus Kristallgeschossen.": "Surrounded by orbiting crystal shards. Fires spirals of crystal projectiles.", "Unbesiegbar": "Invincible", "Unendlich Leben, schiesst von Anfang an zielsuchende Schildblitze, besiegt jedes Monster mit einem Treffer und sinkt fünfmal so schnell. Keine Mutationen. Zählt nicht für Rekorde, Erfolge, Statistik und Perlen": "Infinite health, fires homing shield bolts from the start, defeats every monster in one hit and sinks five times as fast. No mutations. Does not count for records, achievements, statistics or pearls", "Violett": "Violet", "Welt {0} · {1}": "World {0} · {1}", "versperrt den Weg in die nächste Welt": "blocks the way to the next world", "{0} (erwacht)": "{0} (awakened)", "Achtung: Dieser Code löscht deinen gesamten Fortschritt (Rekorde, Logbuch, Erfolge, Perlen, Skins). Klick zur Bestätigung innerhalb von 10 Sekunden nochmal auf «Einlösen».": "Warning: this code deletes all your progress (records, logbook, achievements, pearls, skins). Click “Redeem” again within 10 seconds to confirm.", "Fortschritt zurückgesetzt. Das Spiel startet neu …": "Progress reset. The game is restarting …", "Schwarzes Loch": "Black Hole", "Kosmisch": "Cosmic", "Singularität": "Singularity", "Zieht von Anfang an alles ein wie der Magnet und schiesst kleine schwarze Löcher, die Gegner in ihrer Nähe einsaugen und verletzen": "Pulls in everything from the start like Magnet and fires small black holes that suck in and damage nearby enemies", "{0}, nur per Code": "{0}, code only", "Code-Skin: {0}": "Code skin: {0}", "Magnet": "Magnet", "Sammelt ab sofort alles Plankton, alle Perlen und Blasen auf der ganzen Karte direkt ein. Einmalig, ohne Stufen.": "From now on, instantly pulls in all plankton, pearls and bubbles on the whole map. One-time, no levels.", "Kill-Rekord": "Kill record", "Neuer Kill-Rekord!": "New kill record!", "Überspringen": "Skip", "Leuchtgarnele": "Glow Shrimp", "Nesselqualle": "Nettle Jelly", "Nautilus": "Nautilus", "Tarnkrake": "Mimic Octopus", "Seeigel": "Sea Urchin", "Schleimaal": "Hagfish", "Geisterhai": "Ghost Shark", "Klein und flink. Kommt immer im Schwarm und zappelt wild umher.": "Small and quick. Always comes in a swarm and darts around wildly.", "Lädt sich auf, wenn du nah bist, und entlädt dann einen brennenden Ring. Halte Abstand, wenn sie leuchtet.": "Charges up when you get close, then releases a burning ring. Keep your distance while it glows.", "Sein Panzer halbiert jeden Schaden. Langsam, aber kaum zu knacken.": "Its shell halves all damage. Slow, but very hard to crack.", "Fast unsichtbar, bis sie nah genug ist. Dann schnellt sie plötzlich hervor. Achte auf zwei Augen im Dunkeln.": "Nearly invisible until it gets close enough, then it suddenly lunges. Watch for two eyes in the dark.", "Kriecht langsam heran und schiesst regelmässig Stacheln in alle Richtungen.": "Crawls slowly closer and regularly fires spines in every direction.", "Hinterlässt beim Tod eine Schleimpfütze, die dich stark verlangsamt.": "Leaves a slime puddle on death that slows you down a lot.", "Kreist um dich und stösst dann mit brutaler Wucht zu.": "Circles around you, then strikes with brutal force.", "Luftblasen": "Air Bubbles", "Heilende Blasen steigen auf.": "Healing bubbles are rising.", "Stille": "Calm", "Keine neuen Gegner und schnelle Heilung.": "No new enemies and fast healing.", "Sog der Tiefe": "Pull of the Deep", "Du ziehst Plankton und Perlen von weit her an.": "You attract plankton and pearls from far away.", "Elite-Patrouille": "Elite Patrol", "Drei starke Gegner mit Goldring nähern sich.": "Three strong enemies with gold rings approach.", "Perlenregen": "Pearl Rain", "Irgendwo in der Nähe glitzert eine Perle.": "A pearl is glittering somewhere nearby.", "Hydrothermale Schlote": "Hydrothermal Vents", "Weiche den heissen Fontänen aus!": "Dodge the hot eruptions!", "Tiefenbeben": "Deep Quake", "Felsbrocken stürzen herab. Achte auf die Schatten!": "Boulders are falling. Watch the shadows!", "Tiefenriss": "Deep Rift", "Ein Riss öffnet sich und spuckt Elite-Kreaturen aus.": "A rift opens and spits out elite creatures.","Lichtzone": "Sunlight Zone","Dämmerzone": "Twilight Zone","Mitternachtszone": "Midnight Zone","Abyssal": "Abyssal Zone","Hadal": "Hadal Zone","Kristallgraben": "Crystal Trench","Echoschlund": "Echo Gorge","Glimmerriff": "Glimmer Reef","Stille Weite": "Silent Expanse","Nebelschlot": "Mist Vent","Sternenkluft": "Star Chasm","Rauschgrund": "Static Deep","Aschemeer": "Ash Sea","Sonnenstrahlen reichen bis hierher. Ein ruhiger Anfang.": "Sunbeams still reach this far. A calm beginning.","Das letzte Tageslicht verblasst.": "The last daylight fades away.","Ewige Nacht. Nur noch Biolumineszenz.": "Eternal night. Only bioluminescence remains.","Eisige Kälte und seltsame Farben.": "Icy cold and strange colours.","Heisse Quellen in den tiefsten Gräben der Welt.": "Hot springs in the deepest trenches on earth.","Treibling": "Drifter","Pfeilfisch": "Dartfish","Kugelfisch": "Pufferfish","Anglerfisch": "Anglerfish","Schattenaal": "Shadow Eel","Tintenkalmar": "Ink Squid","Glasgeist": "Glass Ghost","Glutkrabbe": "Ember Crab","Treibt langsam auf dich zu. Allein harmlos, in Massen gefährlich.": "Slowly drifts towards you. Harmless alone, dangerous in numbers.","Lauert kurz und schiesst dann blitzschnell auf dich zu.": "Lurks for a moment, then darts at you lightning-fast.","Platzt beim Tod und verschiesst Stacheln in alle Richtungen.": "Bursts on death and fires spikes in every direction.","Zäh und träge. Sein Köder leuchtet hell in der Dunkelheit.": "Tough and sluggish. Its lure glows brightly in the dark.","Schlängelt sich schnell und unberechenbar heran.": "Slithers in quickly and unpredictably.","Hält Abstand und spuckt Tintenkugeln nach dir.": "Keeps its distance and spits ink balls at you.","Wird regelmässig unsichtbar. Dann kannst du ihn nicht treffen.": "Turns invisible regularly. You cannot hit it then.","Sehr zäh. Zerfällt beim Tod in zwei kleine, schnelle Krabben.": "Very tough. Splits into two small, fast crabs on death.","Mutterqualle": "Mother Jelly","Riesenkalmar": "Giant Squid","Leviathan": "Leviathan","Ruft ständig neue Treiblinge herbei.": "Keeps summoning new drifters.","Feuert Tintenringe in alle Richtungen.": "Fires rings of ink in every direction.","Zielt kurz, dann rammt er mit voller Wucht. Achte auf den Leuchtstreifen.": "Takes aim briefly, then rams at full force. Watch for the glowing streak.","Planktonblüte": "Plankton Bloom","Das Wasser leuchtet. Sammeln!": "The water is glowing. Collect it!","Starke Strömung": "Strong Current","Alles treibt ab.": "Everything drifts away.","Fischschwarm": "Fish School","Schnapp dir so viele wie möglich.": "Catch as many as you can.","Angriffswelle": "Attack Wave","Sie kommen von allen Seiten.": "They come from all sides.","Goldqualle gesichtet": "Golden Jelly Spotted","Fang sie für eine doppelte Mutation.": "Catch it for a double mutation.","Fressrausch": "Feeding Frenzy","Gegner schneller, doppelte Erfahrung.": "Faster enemies, double experience.","Schwarzes Wasser": "Black Water","Nur dein eigenes Licht bleibt.": "Only your own light remains.","Stärkerer Puls": "Stronger Pulse","+30 % Schaden für Puls, Funken, Sporen, Blitze und alle Skin-Fähigkeiten mit Schaden.": "+30% damage for pulse, sparks, spores, lightning and every skin ability that deals damage.","Weiter Puls": "Wider Pulse","Dein Lichtpuls reicht 18 % weiter. Vergrössert auch Skin-Fähigkeiten mit Reichweite.": "Your light pulse reaches 18% further. Also enlarges skin abilities that have a range.","Schneller Puls": "Faster Pulse","Du pulsierst 15 % häufiger. Beschleunigt auch Skin-Fähigkeiten, die regelmässig auslösen.": "You pulse 15% more often. Also speeds up skin abilities that trigger regularly.","Flossenschlag": "Fin Stroke","+12 % Schwimmtempo.": "+12% swim speed.","Anziehung": "Attraction","Plankton und Perlen fliegen dir aus 50 % grösserer Distanz zu.": "Plankton and pearls fly to you from 50% further away.","Dicke Glocke": "Thick Bell","+25 maximales Leben und 40 Heilung.": "+25 max health and 40 healing.","Selbstheilung": "Self-Healing","+1 Leben pro Sekunde.": "+1 health per second.","Leuchtfunke": "Glow Spark","Ein weiterer Funke kreist um dich.": "Another spark circles around you.","Ein Funke kreist um dich und verbrennt alles, was er trifft.": "A spark circles around you and burns everything it touches.","Sporenwerfer": "Spore Launcher","Eine Spore mehr pro Salve. Verstärkt auch Skin-Fähigkeiten, die Geschosse abfeuern.": "One more spore per volley. Also strengthens skin abilities that fire projectiles.","Schiesst zielsuchende Sporen auf nahe Gegner. Verstärkt auch Skin-Fähigkeiten, die Geschosse abfeuern.": "Fires homing spores at nearby enemies. Also strengthens skin abilities that fire projectiles.","Zitteraal": "Electric Eel","Der Blitz springt auf einen Gegner mehr.": "The lightning jumps to one more enemy.","Ein Blitz springt zwischen zwei nahen Gegnern.": "Lightning jumps between two nearby enemies.","Rückstoss": "Recoil","Dein Sprint ist 20 % schneller wieder bereit. Lädt auch Schild-Fähigkeiten von Skins schneller.": "Your sprint recharges 20% faster. Also recharges skin shield abilities faster.","Klassisch": "Classic","Perle": "Pearl","Dämmerlicht": "Dusklight","Mitternacht": "Midnight","Tiefseerose": "Deep-Sea Rose","Glut": "Ember","Minze": "Mint","Giftgrün": "Toxic Green","Sonnenfunke": "Sunspark","Schattenqualle": "Shadow Jelly","Kristall": "Crystal","Goldqualle": "Golden Jelly","Sternenstaub": "Stardust","Polarlicht": "Aurora","Prisma": "Prism","Nebelschleier": "Nebula Veil","Donnerqualle": "Thunder Jelly","Leere": "Void","Phönix": "Phoenix","Sensenqualle": "Reaper Jelly","Tiefenwanderer": "Deep Wanderer","Titanenqualle": "Titan Jelly","Kopfgeldjägerin": "Bounty Huntress","Perlentaucherin": "Pearl Diver","Veteranin": "Veteran","Ewige Qualle": "Eternal Jelly","Mutantenkönigin": "Mutant Queen","Abgrundherz": "Abyss Heart","Arktisqualle": "Arctic Jelly","Gewöhnlich": "Common","Selten": "Rare","Episch": "Epic","Legendär": "Legendary","Mythisch": "Mythic","Meilenstein": "Milestone","Arctic": "Arctic","Robust": "Sturdy","+15 max. Leben": "+15 max health","+30 max. Leben": "+30 max health","Perlenglück": "Pearl Luck","+50 % Perlenchance": "+50% pearl chance","+100 % Perlenchance": "+100% pearl chance","Stromlinie": "Streamline","+8 % Tempo": "+8% speed","+16 % Tempo": "+16% speed","Frische": "Freshness","+0,7 Leben pro Sekunde": "+0.7 health per second","+1,4 Leben pro Sekunde": "+1.4 health per second","Dornen": "Thorns","Wer dich trifft, bekommt Pulsschaden zurück": "Whoever hits you takes pulse damage back","Wer dich trifft, bekommt doppelten Pulsschaden zurück": "Whoever hits you takes double pulse damage back","Weites Licht": "Wide Light","+10 % Pulsreichweite": "+10% pulse range","+20 % Pulsreichweite": "+20% pulse range","Glutpuls": "Ember Pulse","+12 % Schaden": "+12% damage","+24 % Schaden": "+24% damage","Giftsporen": "Toxic Spores","Start mit 1 Sporenwerfer": "Start with 1 Spore Launcher","Start mit 2 Sporenwerfern": "Start with 2 Spore Launchers","Sonnenkranz": "Sun Wreath","Start mit 1 Leuchtfunken": "Start with 1 Glow Spark","Start mit 2 Leuchtfunken": "Start with 2 Glow Sparks","Phasensprung": "Phase Leap","Sprint 18 % schneller bereit": "Sprint recharges 18% faster","Sprint 36 % schneller bereit": "Sprint recharges 36% faster","Schattenblitz": "Shadow Bolt","Start mit Zitteraal": "Start with Electric Eel","Start mit Zitteraal Stufe 2": "Start with Electric Eel level 2","Kristallschild": "Crystal Shield","Ein Schild blockt alle 20 s einen Treffer": "A shield blocks one hit every 20 s","Ein Schild blockt alle 12 s einen Treffer": "A shield blocks one hit every 12 s","Sternensog": "Star Pull","+40 % Anziehung": "+40% attraction","+80 % Anziehung": "+80% attraction","Goldrausch": "Gold Rush","+25 % Erfahrung": "+25% experience","+50 % Erfahrung": "+50% experience","Polarwind": "Polar Wind","Puls 10 % häufiger": "Pulse 10% more often","Puls 20 % häufiger": "Pulse 20% more often","Prismakraft": "Prism Power","+10 % Schaden, +5 % Tempo, +10 % Erfahrung": "+10% damage, +5% speed, +10% experience","+20 % Schaden, +10 % Tempo, +20 % Erfahrung": "+20% damage, +10% speed, +20% experience","Nebelhülle": "Mist Shroud","10 % Chance, Treffern auszuweichen": "10% chance to dodge hits","20 % Chance, Treffern auszuweichen": "20% chance to dodge hits","Gewitter": "Thunderstorm","Zitteraal mit 1 Ziel mehr, 25 % häufiger": "Electric Eel hits 1 more target, 25% more often","Zitteraal mit 2 Zielen mehr, 50 % häufiger": "Electric Eel hits 2 more targets, 50% more often","Ereignishorizont": "Event Horizon","Gegner in Pulsreichweite 25 % langsamer, +10 % Schaden": "Enemies in pulse range 25% slower, +10% damage","Gegner in Pulsreichweite 40 % langsamer, +20 % Schaden": "Enemies in pulse range 40% slower, +20% damage","Wiedergeburt": "Rebirth","Einmal pro Tauchgang Wiederbelebung mit 40 % Leben und Feuerwelle": "Once per dive, revive with 40% health and a wave of fire","Wiederbelebung mit 70 % Leben, doppelt starke Feuerwelle": "Revive with 70% health, fire wave twice as strong","Vollstrecker": "Executioner","+20 % Schaden, normale Gegner unter 15 % Leben sterben sofort": "+20% damage, normal enemies below 15% health die instantly","Druckausgleich": "Pressure Balance","Du nimmst 20 % weniger Schaden": "You take 20% less damage","Riesenfluch": "Giant's Bane","+60 % Schaden gegen Bosse": "+60% damage against bosses","Kopfgeld": "Bounty","Elite-Gegner nehmen +50 % Schaden und lassen doppelt so oft Perlen fallen": "Elite enemies take +50% damage and drop pearls twice as often","Perlensog": "Pearl Pull","Perlen fliegen dir aus grosser Distanz zu, +25 % Perlenchance": "Pearls fly to you from far away, +25% pearl chance","Routine": "Routine","Start mit «Stärkerer Puls» und «Schneller Puls»": "Start with “Stronger Pulse” and “Faster Pulse”","Zeitlos": "Timeless","+2 % Schaden pro Minute im Tauchgang, maximal +60 %": "+2% damage per minute in the dive, up to +60%","Genmutation": "Gene Mutation","Bei jedem Level-up 4 statt 3 Mutationen zur Wahl": "Choose from 4 instead of 3 mutations on every level-up","Tiefendruck": "Deep Pressure","+1 % Schaden pro 100 m Tiefe, maximal +50 %": "+1% damage per 100 m of depth, up to +50%","Permafrost": "Permafrost","Friert alle 6 s Gegner um dich 2 s lang ein und schiesst ständig durchbohrende Eiszapfen": "Freezes enemies around you for 2 s every 6 s and constantly fires piercing icicles","Erster Tauchgang": "First Dive","Beende deinen ersten Tauchgang.": "Finish your first dive.","Gut vorbereitet": "Well Prepared","Schliess das Tutorial ab.": "Complete the tutorial.","Dämmerung": "Dusk","Erreiche 150 m.": "Reach 150 m.","Erreiche 400 m.": "Reach 400 m.","Abgrund": "Abyss","Erreiche 800 m.": "Reach 800 m.","Erreiche 1400 m.": "Reach 1400 m.","Ins Unbekannte": "Into the Unknown","Erreiche 2200 m.": "Reach 2200 m.","Lichtbringer": "Lightbringer","Besiege 100 Gegner in einem Tauchgang.": "Defeat 100 enemies in one dive.","Tausend Funken": "A Thousand Sparks","Besiege insgesamt 1000 Gegner.": "Defeat 1000 enemies in total.","Riesentöter": "Giant Slayer","Besiege einen Boss.": "Defeat a boss.","Alle drei Riesen": "All Three Giants","Besiege jeden der drei Bosse mindestens einmal.": "Defeat each of the three bosses at least once.","Goldfinger": "Goldfinger","Fang eine Goldqualle.": "Catch a golden jelly.","Mutant": "Mutant","Erreiche Stufe 10 in einem Tauchgang.": "Reach level 10 in one dive.","Unberührbar": "Untouchable","Überlebe 3 Minuten am Stück ohne Treffer.": "Survive 3 minutes in a row without being hit.","Funkenkranz": "Spark Wreath","Habe 8 Leuchtfunken gleichzeitig.": "Have 8 glow sparks at once.","Stammgast": "Regular","Tauche 10-mal ab.": "Dive 10 times.","Glückspilz": "Lucky Duck","Öffne deine erste Luckybox.": "Open your first luckybox.","Verschmolzen": "Fused","Merge einen Skin auf ★2.": "Merge a skin to ★2.","Meisterform": "Master Form","Merge einen Skin auf ★3.": "Merge a skin to ★3.","Sensenmann": "Grim Reaper","Besiege insgesamt 10 000 Gegner.": "Defeat 10,000 enemies in total.","Tauche insgesamt 50 000 m.": "Dive 50,000 m in total.","Titanenfall": "Titanfall","Besiege insgesamt 25 Bosse.": "Defeat 25 bosses in total.","Kopfgeldjagd": "Bounty Hunt","Besiege insgesamt 250 Elite-Gegner.": "Defeat 250 elite enemies in total.","Perlenfischer": "Pearl Fisher","Sammle insgesamt 100 Perlen.": "Collect 100 pearls in total.","Veteran": "Veteran","Tauche 100-mal ab.": "Dive 100 times.","Ewigkeit": "Eternity","Überlebe 30 Minuten in einem Tauchgang.": "Survive 30 minutes in one dive.","Hochmutiert": "Highly Mutated","Erreiche Stufe 30 in einem Tauchgang.": "Reach level 30 in one dive.","Herz des Abgrunds": "Heart of the Abyss","Erreiche 5000 m.": "Reach 5000 m.","Forschungsdrang": "Thirst for Knowledge","Fülle das Logbuch zur Hälfte.": "Fill half of the logbook.","Vollständiges Logbuch": "Complete Logbook","Entdecke alles im Logbuch.": "Discover everything in the logbook.","Nach oben": "Up","Nach unten": "Down","Nach links": "Left","Nach rechts": "Right","Sprint": "Sprint","Pause": "Pause","Ton an/aus": "Sound on/off","Leertaste": "Space","Shift links": "Left Shift","Shift rechts": "Right Shift","Strg links": "Left Ctrl","Strg rechts": "Right Ctrl","Alt Gr": "Alt Gr","Feststell": "Caps Lock","Taste drücken …": "Press a key …","Taste ist fest belegt": "Key is reserved","{0} wird für die Menüs gebraucht": "{0} is needed for the menus","Ton an": "Sound on","Ton aus": "Sound off","Neu im Logbuch": "New in logbook","Skin: {0} ★★★, Fähigkeit «{1}» aktiv": "Skin: {0} ★★★, ability “{1}” active","Skin: {0}, Fähigkeit «{1}» aktiv: {2}": "Skin: {0}, ability “{1}” active: {2}","Skin: {0} {1}, Fähigkeit «{2}» aktiv: {3}": "Skin: {0} {1}, ability “{2}” active: {3}","Skin: {0} {1}, ab ★2 mit Fähigkeit «{2}»": "Skin: {0} {1}, ability “{2}” from ★2","Maus oder Finger": "Mouse or finger","Qualle schwimmt dorthin": "The jellyfish swims there","Alternativ mit der Tastatur schwimmen": "Or swim with the keyboard","Sprint (auch Rechtsklick oder Doppeltipp)": "Sprint (also right-click or double-tap)","Pause / Ton": "Pause / sound","taucht aus der Tiefe auf": "rises from the deep","Stufe {0}": "Level {0}","Neu": "New"," · doppelt": " · double","Goldene Mutation: wirkt doppelt": "Golden mutation: counts twice","Stufe {0}: wähle eine Mutation": "Level {0}: choose a mutation","{0} besiegt": "{0} defeated","Du wurdest teilweise geheilt": "You were partially healed","Der Phönix erhebt sich aus der Asche": "The phoenix rises from the ashes","Getaucht bis {0} m": "Dived to {0} m","Zone": "Zone","Zeit": "Time","Stufe": "Level","Besiegt": "Defeated","Perlen": "Pearls","Tutorial beenden": "End tutorial","Tauchgang beenden": "End dive","Wirklich beenden? Nochmal klicken": "Really end? Click again","Tauchgang beendet bei {0} m": "Dive ended at {0} m","Erfolg: {0}": "Achievement: {0}","Neuer Skin freigeschaltet: {0}": "New skin unlocked: {0}","Luckybox bereit": "Luckybox ready","Du hast {0} Perlen. Öffne die Box im Menü oder nach dem Tauchgang.": "You have {0} pearls. Open the box in the menu or after the dive.","Perle gefunden": "Pearl found","{0} Perlen, noch {1} bis zur nächsten Luckybox": "{0} pearls, {1} more until the next luckybox","Luckybox": "Luckybox","Luckybox ({0} bereit)": "Luckybox ({0} ready)","{0} Perlen": "{0} pearls","Noch {0} Perlen nötig": "{0} more pearls needed","Box öffnen ({0} Perlen)": "Open box ({0} pearls)","Duplikat! Kopien: {0}/{1} für ★{2}.": "Duplicate! Copies: {0}/{1} for ★{2}.","Duplikat! Du hast jetzt {0}.": "Duplicate! You now have {0}.","Neu freigeschaltet!": "Newly unlocked!","Fähigkeit «{0}»: {1}": "Ability “{0}”: {1}","Gib zuerst einen Code ein.": "Enter a code first.","Dieser Code ist ungültig.": "This code is invalid.","Diesen Code hast du schon eingelöst.": "You have already redeemed this code.","{0} freigeschaltet und angelegt. Sofort ★3!": "{0} unlocked and equipped. Instantly ★3!","Arctic-Skin: {0}": "Arctic skin: {0}","Fähigkeit «{0}» ist aktiv": "Ability “{0}” is active","Kreaturen": "Creatures","Zonen": "Zones","Bosse": "Bosses","Ereignisse": "Events","Erfolge": "Achievements","Skins": "Skins","Taucht ab {0} m auf": "Appears from {0} m"," Ab {0} m.": " From {0} m.","Ab {0} m": "From {0} m","Unerforschtes Gebiet jenseits der bekannten Zonen. Ab {0} m.": "Uncharted territory beyond the known zones. From {0} m."," Schon besiegt.": " Already defeated."," Noch nicht besiegt.": " Not defeated yet.","Erscheint erstmals beim Eintritt in die {0}": "First appears when entering the {0}","Möglich ab {0} m": "Possible from {0} m","Jederzeit möglich": "Possible at any time"," Belohnung: Skin «{0}».": " Reward: skin “{0}”.","{0} von {1} Skins freigeschaltet. Meilenstein-Skins verdienst du durch Spielen, ihre Fähigkeit ist sofort aktiv. Ab ★2 hat ein Skin eine Spezialfähigkeit, solange du ihn trägst. Duplikate aus der Luckybox mergst du hier (3× ★1 = ★2, 3× ★2 = ★3). Perlen: {2}.": "{0} of {1} skins unlocked. Milestone skins are earned by playing, their ability is active right away. From ★2 a skin has a special ability while you wear it. Merge luckybox duplicates here (3× ★1 = ★2, 3× ★2 = ★3). Pearls: {2}.","Arctic, nur per Code": "Arctic, code only","Meilenstein, nicht in der Luckybox": "Milestone, not in the luckybox","{0} pro Box": "{0} per box","Immer aktiv: ": "Always active: ","Nach Freischaltung immer aktiv: ": "Always active once unlocked: ","Aktiv: ": "Active: ",". Mit ★3: ": ". With ★3: ","Ab ★2: ": "From ★2: ","Fähigkeit «{0}». {1}.": "Ability “{0}”. {1}.","Mit Code eingelöst, sofort ★3": "Redeemed with a code, instantly ★3","Nur mit einem geheimen Code unter «Code einlösen»": "Only with a secret code under “Redeem code”","Verdient durch «{0}»": "Earned through “{0}”","Erfolg «{0}»: {1}": "Achievement “{0}”: {1}","{0} Duplikate": "{0} duplicates","{0} Duplikat": "{0} duplicate","Keine Duplikate": "No duplicates","Erfolg «{0}» oder Luckybox": "Achievement “{0}” or luckybox","Nur aus der Luckybox": "Luckybox only","Getragen": "Equipped","Tragen": "Equip","Mergen zu ★{0} ({1}/{2} Kopien)": "Merge to ★{0} ({1}/{2} copies)","{0} von {1} erreicht.": "{0} of {1} achieved.","{0} von {1} entdeckt.": "{0} of {1} discovered.","Insgesamt {0} / {1} Einträge und {2} / {3} Erfolge.": "In total {0} / {1} entries and {2} / {3} achievements.","Schwimmen": "Swimming","Beweg die Maus oder zieh mit dem Finger, die Qualle folgt dir. Mit der Tastatur geht es mit {0}. Schwimm ein bisschen herum.": "Move the mouse or drag your finger, the jellyfish follows you. On the keyboard use {0}. Swim around a little.","Drück {0}, mach einen Rechtsklick oder tippe doppelt. Beim Sprint bist du kurz unverwundbar. Der violette Balken oben links zeigt, wann er wieder bereit ist.": "Press {0}, right-click or double-tap. While sprinting you are briefly invulnerable. The violet bar at the top left shows when it is ready again.","Lichtpuls": "Light Pulse","Du pulsierst automatisch und triffst alles in deinem Umkreis. Schwimm zu den vier Treiblingen und besiege sie.": "You pulse automatically and hit everything around you. Swim to the four drifters and defeat them.","Plankton": "Plankton","Besiegte Gegner hinterlassen leuchtendes Plankton. Sammle alles ein. Es füllt den Erfahrungsbalken ganz unten.": "Defeated enemies leave glowing plankton behind. Collect it all. It fills the experience bar at the very bottom.","Mutationen": "Mutations","Ist der Balken voll, steigst du eine Stufe auf und wählst eine Mutation. Klick eine Karte oder drück 1, 2 oder 3.": "When the bar is full you level up and choose a mutation. Click a card or press 1, 2 or 3.","Ab in die Tiefe": "Into the Deep","Im echten Spiel sinkst du ständig tiefer. Neue Zonen bringen neue Kreaturen, Ereignisse und Bosse. Alles landet im Logbuch, und Erfolge schalten neue Skins frei. Viel Glück!": "In the real game you keep sinking deeper. New zones bring new creatures, events and bosses. Everything goes into the logbook, and achievements unlock new skins. Good luck!","Schritt {0} von {1}: {2}": "Step {0} of {1}: {2}","Du tauchst ab": "You dive down","{0} m unter der Oberfläche": "{0} m below the surface","Goldqualle gefangen": "Golden jelly caught","Deine nächste Mutation wirkt doppelt": "Your next mutation counts twice","Die Goldqualle ist entkommen": "The golden jelly escaped","Sprint bereit ({0})": "Sprint ready ({0})","Sprint in {0} s": "Sprint in {0} s","Noch {0} m bis {1}": "{0} m to {1}","Rekord": "Record","m": "m","Tutorial überspringen": "Skip tutorial","Los geht's": "Let's go","Du bist eine kleine Leuchtqualle. Tauch so tief du kannst. Jede Zone bringt neue Kreaturen, seltsame Ereignisse und einen Riesen, der dich aufhalten will.": "You are a small glowing jellyfish. Dive as deep as you can. Every zone brings new creatures, strange events and a giant that wants to stop you.","Rekordtiefe": "Record depth","Logbuch-Einträge": "Logbook entries","Abtauchen": "Dive","Tutorial": "Tutorial","Logbuch & Skins": "Logbook & skins","Steuerung": "Controls","Code einlösen": "Redeem code","Klick eine Karte oder drück die Zahl auf der Karte.": "Click a card or press the number shown on it.","Pausiert": "Paused","Die Tiefe wartet.": "The deep is waiting.","Weiter tauchen": "Keep diving","Logbuch": "Logbook","Neuer Rekord!": "New record!","Nochmal abtauchen": "Dive again","Hauptmenü": "Main menu","Zum ersten Mal hier?": "First time here?","Ein kurzes Tutorial zeigt dir in etwa einer Minute, wie alles funktioniert. Du kannst es jederzeit überspringen.": "A short tutorial shows you how everything works in about a minute. You can skip it at any time.","Tutorial starten": "Start tutorial","Direkt abtauchen": "Dive right in","Zurück": "Back","Manche Skins gibt es nur mit einem geheimen Code. Gross- und Kleinschreibung zählt.": "Some skins are only available with a secret code. Codes are case-sensitive.","Code eingeben": "Enter code","Einlösen": "Redeem","Perlen findest du beim Tauchen: selten bei normalen Gegnern, öfter bei Elites (Goldring), sicher bei Bossen. Für 5 Perlen öffnest du eine Box und bekommst einen zufälligen Skin. Doppelte Skins mergst du unter Skins: 3× ★1 ergeben ★2, 3× ★2 ergeben ★3. Das schaltet Spezialfähigkeiten frei.": "You find pearls while diving: rarely from normal enemies, more often from elites (gold ring), always from bosses. For 5 pearls you open a box and get a random skin. Merge duplicate skins under Skins: 3× ★1 make ★2, 3× ★2 make ★3. This unlocks special abilities.","Box öffnen": "Open box","Zu den Skins": "Go to skins","Klick auf eine Taste und drück danach die neue. Esc bricht ab, Entf löscht die Belegung. Jede Aktion kann zwei Tasten haben.": "Click a key, then press the new one. Esc cancels, Delete clears the binding. Each action can have two keys.","Standard wiederherstellen": "Restore defaults","Fest belegt: 1, 2, 3 für Mutationen und Enter zum Starten. Maus: schwimmen, Rechtsklick: Sprint. Touch: Finger ziehen zum Schwimmen, Doppeltipp für Sprint.": "Reserved: 1, 2, 3 for mutations and Enter to start. Mouse: swim, right-click: sprint. Touch: drag to swim, double-tap to sprint."};
 const T = str => (lang === 'en' && Object.prototype.hasOwnProperty.call(EN, str)) ? EN[str] : str;
 const F = (tpl, ...a) => T(tpl).replace(/\{(\d)\}/g, (m, i) => a[+i]);
 function applyStaticLang() {
@@ -434,7 +522,10 @@ const EVENTS = [
   { id: 'pearls',  name: T('Perlenregen'),          desc: T('Irgendwo in der Nähe glitzert eine Perle.'), at: 350 },
   { id: 'vents',   name: T('Hydrothermale Schlote'), desc: T('Weiche den heissen Fontänen aus!'), at: 1000, dur: 16 },
   { id: 'quake',   name: T('Tiefenbeben'),          desc: T('Felsbrocken stürzen herab. Achte auf die Schatten!'), at: 1400, dur: 12 },
-  { id: 'rift',    name: T('Tiefenriss'),           desc: T('Ein Riss öffnet sich und spuckt Elite-Kreaturen aus.'), at: 2200 }
+  { id: 'rift',    name: T('Tiefenriss'),           desc: T('Ein Riss öffnet sich und spuckt Elite-Kreaturen aus.'), at: 2200 },
+  { id: 'vortex',  name: T('Strudel'), desc: T('Wetter: Zwei Strudel ziehen alles an. Gegner in der Mitte werden zermalmt.'), at: 0, dur: 12, w: true },
+  { id: 'bubblestorm', name: T('Blasensturm'), desc: T('Wetter: Eine Strömung nach oben und viele heilende Blasen.'), at: 0, dur: 10, w: true },
+  { id: 'flash',   name: T('Lichtgewitter'), desc: T('Wetter: Grelle Blitze lähmen alle Gegner auf dem Bildschirm.'), at: 300, dur: 12, w: true }
 ];
 const UPG = [
   { id: 'pdmg',  name: T('Stärkerer Puls'),  max: 99, desc: () => T('+30 % Schaden für Puls, Funken, Sporen, Blitze und alle Skin-Fähigkeiten mit Schaden.'), apply: p => { p.pulseDmg *= 1.3; } },
@@ -662,7 +753,23 @@ const ACH = [
   { id: 'newbox', name: T('Neue Strömung'), desc: T('Besitze Seegras, Koralle, Magmaqualle, Raureif, Sternschnuppe und Supernova.'), pearls: 15, hard: true },
   { id: 'nova3', name: T('Sternenkind'), desc: T('Bringe die Supernova auf ★3.'), pearls: 20, hard: true },
   { id: 'pearl1000', name: T('Perlenimperium'), desc: T('Sammle insgesamt 1000 Perlen.'), pearls: 15, hard: true },
-  { id: 'noskip', name: T('Ehrlicher Taucher'), desc: T('Erreiche Welt 9, ohne in einer späteren Welt zu starten.'), pearls: 20, hard: true }
+  { id: 'noskip', name: T('Ehrlicher Taucher'), desc: T('Erreiche Welt 9, ohne in einer späteren Welt zu starten.'), pearls: 20, hard: true },
+  { id: 'relic1', name: T('Schatzsucher'), desc: T('Öffne deine erste Truhe.'), pearls: 5, hard: true },
+  { id: 'relic5', name: T('Reliktsammler'), desc: T('Habe 5 Relikte in einem Tauchgang.'), pearls: 15, hard: true },
+  { id: 'curse3', name: T('Verflucht'), desc: T('Nimm 3 Flüche in einem Tauchgang an.'), pearls: 10, hard: true },
+  { id: 'shop10', name: T('Stammkunde'), desc: T('Kaufe 10 Mal beim Händler ein.'), pearls: 10, hard: true },
+  { id: 'mini10', name: T('Anführerjäger'), desc: T('Besiege 10 Mini-Bosse.'), pearls: 10, hard: true },
+  { id: 'secret', name: T('Geheimgang'), desc: T('Betritt einen geheimen Raum.'), pearls: 10, hard: true },
+  { id: 'daily1', name: T('Tagesaufgabe'), desc: T('Schaffe eine tägliche Herausforderung.'), pearls: 10, hard: true },
+  { id: 'daily7', name: T('Wochenwerk'), desc: T('Schaffe 7 tägliche Herausforderungen.'), pearls: 25, hard: true },
+  { id: 'rush', name: T('Bossmarathon'), desc: T('Schaffe den Boss-Rush.'), pearls: 30, hard: true },
+  { id: 'surv20', name: T('Unermüdlich'), desc: T('Erreiche Welle 20 im Überleben-Modus.'), pearls: 20, hard: true },
+  { id: 'hard5', name: T('Eiserner Wille'), desc: T('Erreiche Welt 5 im Hardcore-Modus.'), pearls: 20, hard: true },
+  { id: 'prest1', name: T('Neuer Stern'), desc: T('Schalte Prestige 1 frei.'), pearls: 20, hard: true },
+  { id: 'prest3', name: T('Sternenträger'), desc: T('Schalte Prestige 3 frei.'), pearls: 30, hard: true },
+  { id: 'talent', name: T('Meister der Tiefe'), desc: T('Bringe alle Talente auf die höchste Stufe.'), pearls: 30, hard: true },
+  { id: 'pets', name: T('Tierfreund'), desc: T('Besitze alle Haustiere.'), pearls: 15, hard: true },
+  { id: 'sets3', name: T('Set-Sammler'), desc: T('Vervollständige 3 Skin-Sets.'), pearls: 15, hard: true }
 ];
 const ACTIONS = [
   { id: 'up', name: T('Nach oben') }, { id: 'down', name: T('Nach unten') }, { id: 'left', name: T('Nach links') }, { id: 'right', name: T('Nach rechts') },
@@ -681,7 +788,7 @@ function initAudio() {
   if (AC) { if (AC.state === 'suspended') AC.resume(); return; }
   try {
     AC = new (window.AudioContext || window.webkitAudioContext)();
-    master = AC.createGain(); master.gain.value = muted ? 0 : .5; master.connect(AC.destination);
+    master = AC.createGain(); master.gain.value = muted ? 0 : .5 * settings.vol / 100; master.connect(AC.destination);
     const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 320;
     const dg = AC.createGain(); dg.gain.value = .06; lp.connect(dg); dg.connect(master);
     [55, 55.6, 82.4].forEach(f => { const o = AC.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(lp); o.start(); droneOsc.push(o); });
@@ -698,12 +805,237 @@ function tone(freq, dur, type, vol, slide) {
 function arp(notes, step, type, vol) { notes.forEach((n, i) => setTimeout(() => tone(n, .3, type, vol), i * step)); }
 function setMuted(m) {
   muted = m; store.set('muted', m);
-  if (master) master.gain.value = m ? 0 : .5;
+  if (master) master.gain.value = m ? 0 : .5 * settings.vol / 100;
   $('muteBtn').textContent = m ? T('Ton an') : T('Ton aus');
+}
+
+/* ---------- Run-Systeme: Relikte, Flüche, Weltmodifikatoren, Händler ---------- */
+const RELICS = [
+  { id: 'glass', name: T('Glaskanone'), desc: T('Doppelter Schaden, aber nur halbe maximale Leben.'), apply: p => { p.dmgMul *= 2; p.maxHp = Math.max(20, Math.round(p.maxHp / 2)); p.hp = Math.min(p.hp, p.maxHp); } },
+  { id: 'fang', name: T('Vampirzahn'), desc: T('Jeder besiegte Gegner heilt dich um 2 Leben.'), apply: p => { p.fang = (p.fang || 0) + 2; } },
+  { id: 'spikes', name: T('Stachelpanzer'), desc: T('Wer dich berührt, nimmt dreifachen Pulsschaden.'), apply: p => { p.thorns += 3; } },
+  { id: 'clock', name: T('Uhrwerk'), desc: T('Sprint lädt doppelt so schnell und löst eine Schockwelle aus.'), apply: p => { p.dashCd /= 2; p.dashWave = true; } },
+  { id: 'greed', name: T('Gierige Perle'), desc: T('Doppelte Perlenchance, aber Gegner verursachen 25 % mehr Schaden.'), apply: p => { p.pearlMul *= 2; p.dmgTaken = (p.dmgTaken || 1) * 1.25; } },
+  { id: 'heart2', name: T('Zweites Herz'), desc: T('Einmal wiederbeleben mit 50 % Leben.'), apply: p => { p.revive += 1; p.reviveHp = Math.max(p.reviveHp, .5); p.novaMul = Math.max(p.novaMul, 3); } },
+  { id: 'chain', name: T('Kettenreaktion'), desc: T('Besiegte Gegner explodieren und verletzen Gegner in der Nähe.'), apply: p => { p.chainBoom = true; } },
+  { id: 'storm', name: T('Sturmauge'), desc: T('Jeder Puls verschiesst 4 Sporen in alle Richtungen.'), apply: p => { p.pulseSpores = (p.pulseSpores || 0) + 4; } },
+  { id: 'lead', name: T('Bleiglocke'), desc: T('+60 % maximale Leben, aber 15 % langsamer.'), apply: p => { p.maxHp = Math.round(p.maxHp * 1.6); p.hp = Math.min(p.maxHp, p.hp * 1.6); p.spd *= .85; } },
+  { id: 'crystal', name: T('Zeitkristall'), desc: T('Alle Gegner sind 20 % langsamer.'), apply: p => { p.timeSlow = (p.timeSlow || 1) * .8; } },
+  { id: 'bigpulse', name: T('Donnerglocke'), desc: T('Pulsreichweite +50 %, aber der Puls kommt 25 % seltener.'), apply: p => { p.pulseR *= 1.5; p.pulseInt *= 1.25; } },
+  { id: 'compass', name: T('Goldener Kompass'), desc: T('+50 % Erfahrung.'), apply: p => { p.xpMul *= 1.5; } },
+  { id: 'bloodmoon', name: T('Blutmond'), desc: T('+60 % Schaden, aber du verlierst 1 Leben pro Sekunde.'), apply: p => { p.dmgMul *= 1.6; p.bleed = (p.bleed || 0) + 1; } },
+  { id: 'echo', name: T('Echoglocke'), desc: T('Jeder dritte Puls wird sofort wiederholt.'), apply: p => { p.echo = true; } }
+];
+const CURSES = [
+  { id: 'fragile', curse: true, name: T('Fluch: Zerbrechlich'), desc: T('−30 maximale Leben.'), reward: T('+4 Perlen'), apply: p => { p.maxHp = Math.max(30, p.maxHp - 30); p.hp = Math.min(p.hp, p.maxHp); }, give: () => { addPearls(4); } },
+  { id: 'slow', curse: true, name: T('Fluch: Träge'), desc: T('−15 % Tempo.'), reward: T('Ein Relikt nach Wahl'), apply: p => { p.spd *= .85; }, give: () => { chainAfter(() => openRelicPick()); } },
+  { id: 'blind', curse: true, name: T('Fluch: Blind'), desc: T('Dunkelheit für den Rest des Tauchgangs.'), reward: T('+60 % Erfahrung'), apply: p => { p.blind = true; p.xpMul *= 1.6; }, give: () => {  } },
+  { id: 'hunted', curse: true, name: T('Fluch: Gejagt'), desc: T('40 % mehr Gegner.'), reward: T('+35 % Schaden'), apply: p => { p.hunted = true; p.dmgMul *= 1.35; }, give: () => {  } },
+  { id: 'weak', curse: true, name: T('Fluch: Verletzlich'), desc: T('Du nimmst 30 % mehr Schaden.'), reward: T('Nächste Mutation wirkt doppelt'), apply: p => { p.dmgTaken = (p.dmgTaken || 1) * 1.3; }, give: () => { chainAfter(() => openLevelUp(true)); } },
+  { id: 'poor', curse: true, name: T('Fluch: Gebrandmarkt'), desc: T('Der Händler verlangt doppelte Preise.'), reward: T('+6 Perlen'), apply: p => { p.shopMul = (p.shopMul || 1) * 2; }, give: () => { addPearls(6); } }
+];
+const MODS = [
+  { id: 'dark', name: T('Finsternis'), desc: T('Nur dein eigenes Licht bleibt sichtbar.') },
+  { id: 'current', name: T('Dauerströmung'), desc: T('Eine starke Strömung zieht alles in eine Richtung.') },
+  { id: 'elite', name: T('Elitejagd'), desc: T('Doppelt so viele Elite-Gegner, doppelte Perlenchance bei Elites.') },
+  { id: 'swarm', name: T('Schwarmzeit'), desc: T('Mehr, aber schwächere Gegner.') },
+  { id: 'giants', name: T('Riesenwuchs'), desc: T('Grössere, zähere Gegner mit mehr Erfahrung.') },
+  { id: 'fast', name: T('Hektik'), desc: T('Gegner 25 % schneller, dafür +25 % Erfahrung.') },
+  { id: 'rich', name: T('Perlenbank'), desc: T('Doppelte Perlenchance und +20 % Erfahrung.') },
+  { id: 'storm', name: T('Unwetter'), desc: T('Ereignisse und Wetter treten doppelt so oft auf.') }
+];
+const SHOP = [
+  { id: 'heal', name: T('Heiltrank'), desc: T('Heilt 50 % deiner Leben.'), cost: 2, ok: () => !P.noHeal && P.hp < P.maxHp, buy: () => { P.hp = Math.min(P.maxHp, P.hp + P.maxHp * .5); }, pick: false },
+  { id: 'mut', name: T('Mutation'), desc: T('Wähle sofort eine Mutation.'), cost: 3, ok: () => !P.god, buy: () => { openLevelUp(false); }, pick: true },
+  { id: 'relic', name: T('Relikt'), desc: T('Wähle eines von drei Relikten.'), cost: 5, ok: () => relicBag().length > 0, buy: () => { openRelicPick(); }, pick: true },
+  { id: 'hp', name: T('Lebenskristall'), desc: T('+20 maximale Leben.'), cost: 3, ok: () => true, buy: () => { P.maxHp += 20; P.hp += 20; }, pick: false },
+  { id: 'cleanse', name: T('Reinigung'), desc: T('Entfernt deinen neuesten Fluch (die Belohnung bleibt).'), cost: 4, ok: () => P.curses.length > 0, buy: () => { removeCurse(); }, pick: false }
+];
+const TALENTS = [
+  { id: 'vit', br: 0, name: T('Vitalität'), desc: T('+10 max. Leben pro Stufe'), max: 5, cost: [3, 5, 8, 12, 16], apply: (p, l) => { p.maxHp += 10 * l; p.hp = p.maxHp; } },
+  { id: 'shell', br: 0, name: T('Panzerung'), desc: T('3 % weniger Schaden pro Stufe'), max: 5, cost: [4, 6, 9, 13, 18], apply: (p, l) => { p.armor *= 1 - .03 * l; } },
+  { id: 'breath', br: 0, name: T('Zweiter Atem'), desc: T('Sprint lädt 8 % schneller pro Stufe'), max: 3, cost: [4, 8, 12], apply: (p, l) => { p.dashCd *= 1 - .08 * l; } },
+  { id: 'second', br: 0, name: T('Zweite Chance'), desc: T('Einmal pro Tauchgang mit 30 % Leben wiederbeleben'), max: 1, cost: [40], apply: (p, l) => { p.revive += 1; p.reviveHp = Math.max(p.reviveHp, .3); p.novaMul = Math.max(p.novaMul, 2); } },
+  { id: 'str', br: 1, name: T('Kraft'), desc: T('+5 % Schaden pro Stufe'), max: 5, cost: [3, 5, 8, 12, 16], apply: (p, l) => { p.dmgMul *= 1 + .05 * l; } },
+  { id: 'rhythm', br: 1, name: T('Rhythmus'), desc: T('Puls 3 % häufiger pro Stufe'), max: 5, cost: [4, 6, 9, 13, 18], apply: (p, l) => { p.pulseInt *= 1 - .03 * l; } },
+  { id: 'reach', br: 1, name: T('Reichweite'), desc: T('+4 % Pulsreichweite pro Stufe'), max: 3, cost: [4, 8, 12], apply: (p, l) => { p.pulseR *= 1 + .04 * l; } },
+  { id: 'startmut', br: 1, name: T('Frühstart'), desc: T('Start mit einer zusätzlichen Mutationswahl pro Stufe'), max: 2, cost: [15, 30], apply: (p, l) => { p.startPicks = l; } },
+  { id: 'swift', br: 2, name: T('Flinkheit'), desc: T('+4 % Tempo pro Stufe'), max: 5, cost: [3, 5, 8, 12, 16], apply: (p, l) => { p.spd *= 1 + .04 * l; } },
+  { id: 'mag', br: 2, name: T('Magnetismus'), desc: T('+12 % Anziehung pro Stufe'), max: 3, cost: [3, 6, 9], apply: (p, l) => { p.magnet *= 1 + .12 * l; } },
+  { id: 'wis', br: 2, name: T('Weisheit'), desc: T('+6 % Erfahrung pro Stufe'), max: 5, cost: [3, 5, 8, 12, 16], apply: (p, l) => { p.xpMul *= 1 + .06 * l; } },
+  { id: 'luck', br: 2, name: T('Glück'), desc: T('+10 % Perlenchance pro Stufe'), max: 3, cost: [5, 10, 15], apply: (p, l) => { p.pearlMul *= 1 + .1 * l; } },
+  { id: 'trade', br: 2, name: T('Feilschen'), desc: T('Händler 1 Perle billiger pro Stufe (mind. 1)'), max: 2, cost: [8, 16], apply: (p, l) => {  } }
+];
+const TAL_BRANCH = [T('Verteidigung'), T('Angriff'), T('Nutzen')];
+const SETS = [
+  { id: 'ice', name: T('Eiszeit'), skins: ["rime", "crystal", "ghost"], desc: T('+5 % Tempo'), apply: p => { p.spd *= 1.05; } },
+  { id: 'fire', name: T('Feuer'), skins: ["ember", "lava", "phoenix"], desc: T('+6 % Schaden'), apply: p => { p.dmgMul *= 1.06; } },
+  { id: 'sky', name: T('Sternenhimmel'), skins: ["violet", "star", "comet"], desc: T('+8 % Erfahrung'), apply: p => { p.xpMul *= 1.08; } },
+  { id: 'sea', name: T('Meeresgrund'), skins: ["pearl", "kelp", "coralskin"], desc: T('+10 % Perlenchance'), apply: p => { p.pearlMul *= 1.1; } },
+  { id: 'nature', name: T('Natur'), skins: ["mint", "toxic", "rose"], desc: T('+15 max. Leben'), apply: p => { p.maxHp += 15; p.hp += 15; } },
+  { id: 'cosmos', name: T('Kosmos'), skins: ["void", "nova", "prism"], desc: T('+6 % Pulsreichweite'), apply: p => { p.pulseR *= 1.06; } },
+  { id: 'goldset', name: T('Goldrausch'), skins: ["gold", "sun", "aurora"], desc: T('+0,5 Leben pro Sekunde'), apply: p => { p.regen += .5; } }
+];
+const PETS = [
+  { id: 'lumi', name: T('Lumi'), cost: 0, col: '#c8fbff', desc: T('Schiesst Lichtblitze auf den nächsten Gegner.') },
+  { id: 'puffi', name: T('Puffi'), cost: 10, col: '#a6ff9e', desc: T('Feuert drei Stacheln gefächert.') },
+  { id: 'krabbi', name: T('Krabbi'), cost: 15, col: '#ff9a6b', desc: T('Zwickt Gegner in der Nähe, +40 % Anziehung.') },
+  { id: 'hippo', name: T('Seepferdchen'), cost: 20, col: '#ffd76a', desc: T('Heilt dich alle 3 Sekunden um 2 Leben.') },
+  { id: 'inky', name: T('Inky'), cost: 25, col: '#c4a0ff', desc: T('Spritzt Tinte, die Gegner verlangsamt.') },
+  { id: 'funki', name: T('Funki'), cost: 30, col: '#ff7ac8', desc: T('Kreist um dich und verbrennt alles, was es berührt.') }
+];
+const MODES = [
+  { id: 'normal',   name: T('Normal'),   desc: T('Der klassische Tauchgang: Welt für Welt tiefer, am Ende jeder Welt ein Boss.') },
+  { id: 'daily',    name: T('Tägliche Herausforderung'), desc: T('Jeden Tag gleiche Bedingungen für alle: fester Skin, festes Start-Relikt und feste Weltmodifikatoren. Talente, Sets und Haustiere zählen nicht. Besiege den Boss von Welt 3 für 15 Perlen.') },
+  { id: 'bossrush', name: T('Boss-Rush'), desc: T('Alle Bosse hintereinander, mit Zeitmessung. Nach jedem Boss kommt der Händler.') },
+  { id: 'survival', name: T('Überleben'), desc: T('Keine Tiefe, nur Wellen, die immer härter werden. Alle 5 Wellen ein Mini-Boss, alle 10 Wellen ein Boss.') },
+  { id: 'hardcore', name: T('Hardcore'), desc: T('Keinerlei Heilung, dafür doppelte Perlen. Eigener Rekord.') }
+];
+const settings = Object.assign({ shake: true, parts: 'normal', vol: 70, touch: 'auto' }, store.get('settings', {}));
+const PF = () => settings.parts === 'many' ? 1.5 : settings.parts === 'few' ? .45 : 1;
+const talents = store.get('talents', {});
+const tl = id => talents[id] || 0;
+const ownedPets = new Set(store.get('pets', ['lumi']));
+let petId = store.get('pet', 'lumi');
+let prestigeMax = store.get('prestigeMax', 0), prestigeSel = Math.min(store.get('prestigeSel', 0), prestigeMax);
+const mbest = Object.assign({ rushTime: 0, wave: 0, hard: 0 }, store.get('mbest', {}));
+let dailyState = store.get('daily', {});
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let q = Math.imul(a ^ a >>> 15, 1 | a); q = q + Math.imul(q ^ q >>> 7, 61 | q) ^ q; return ((q ^ q >>> 14) >>> 0) / 4294967296; }; }
+function todayKey() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+let dailyCache = null;
+function dailyCfg() {
+  const key = todayKey();
+  if (dailyCache && dailyCache.key === key) return dailyCache;
+  let h = 2166136261; for (const c of key) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  const r = mulberry32(h), pool = SKINS.filter(k => RAR[k.rar] && RAR[k.rar].w > 0);
+  const skin = pool[Math.floor(r() * pool.length)].id, relic = RELICS[Math.floor(r() * RELICS.length)].id, mods = [null];
+  for (let i = 1; i < 12; i++) mods.push(MODS[Math.floor(r() * MODS.length)].id);
+  return (dailyCache = { key, skin, relic, mods });
+}
+function dailyToday() { return dailyState.key === todayKey() ? dailyState : { key: todayKey(), best: 0, done: false }; }
+const diving = () => mode === 'normal' || mode === 'hardcore' || mode === 'daily';
+const modHas = id => !!(worldMod && worldMod.id === id);
+function setDone(st) { return st.skins.every(id => skinStar(id) >= 1); }
+function addPearls(n) { pearls += n; store.set('pearls', pearls); refreshBoxLabels(); toast(F('+{0} Perlen', n), F('Du hast jetzt {0} Perlen', pearls), 'gold'); }
+function chainAfter(fn) { const prev = afterPick; afterPick = () => { afterPick = prev; fn(); }; }
+function relicBag() { return RELICS.filter(r => P.relics.indexOf(r.id) < 0); }
+function addRelic(r, silent) {
+  if (!r || P.relics.indexOf(r.id) >= 0) return;
+  P.relics.push(r.id); r.apply(P);
+  if (!silent) { life.relicsTotal = (life.relicsTotal || 0) + 1; saveLife(); toast(F('Relikt: {0}', r.name), r.desc, 'gold'); arp([523, 784, 1047, 1319], 70, 'triangle', .07); }
+  renderMutHud();
+}
+function removeCurse() { const id = P.curses.pop(); const c = CURSES.find(x => x.id === id); if (c) toast(F('{0} entfernt', c.name), T('Der Nachteil bleibt bestehen, aber der Fluch zählt nicht mehr.'), 'event'); renderMutHud(); }
+function giveLevels(n) { let lv = P.lvl, nx = P.next, tot = 0; for (let k = 0; k < n; k++) { tot += nx; lv++; nx = Math.floor(7 + lv * 3 + lv * lv * .3); } P.xp += tot; }
+function srcName(k) {
+  if (!k || k === 'env') return T('Umgebung');
+  if (k.indexOf('b:') === 0) { const b = BOSSES.find(x => x.key === k.slice(2)); return b ? b.name : k.slice(2); }
+  return TYPES[k] ? TYPES[k].name : k;
+}
+function applyMeta(p) {
+  if (tut >= 0) { pet = null; p.hpCap = p.hp; return; }
+  if (mode !== 'daily') {
+    TALENTS.forEach(tt => { const l = tl(tt.id); if (l) tt.apply(p, l); });
+    SETS.forEach(st => { if (setDone(st)) st.apply(p); });
+    pet = petId !== 'none' && ownedPets.has(petId) ? { id: petId, x: p.x - 30, y: p.y + 20, t: 0, a: 0, cd: 1 } : null;
+    if (pet && pet.id === 'krabbi') p.magnet *= 1.4;
+    if (prestigeSel > 0 && (mode === 'normal' || mode === 'hardcore')) { p.pearlMul *= 1 + .25 * prestigeSel; p.xpMul *= 1 + .15 * prestigeSel; }
+  } else { pet = null; addRelic(RELICS.find(x => x.id === dailyCfg().relic), true); }
+  if (mode === 'hardcore') p.noHeal = true;
+  p.hpCap = p.hp;
+}
+function prestigeOn() { return prestigeSel > 0 && (mode === 'normal' || mode === 'hardcore') && tut < 0; }
+function setWorldMod(zi) {
+  worldMod = null;
+  if (tut < 0 && diving() && zi >= 1) {
+    let id = null;
+    if (mode === 'daily') id = dailyCfg().mods[zi < 12 ? zi : 1 + (zi % 11)];
+    else if (Math.random() < .6) id = MODS[Math.floor(Math.random() * MODS.length)].id;
+    worldMod = id ? MODS.find(m => m.id === id) : null;
+    if (worldMod) toast(F('Weltmodifikator: {0}', worldMod.name), worldMod.desc, 'event');
+  }
+  if (modHas('current')) { const a = Math.random() * TAU; modCur = { x: Math.cos(a) * 110, y: Math.sin(a) * 110 }; } else modCur = { x: 0, y: 0 };
+  if (!activeEv.current && !activeEv.bubblestorm) curT = { x: modCur.x, y: modCur.y };
+}
+function hzWrap(a) { a.push = function (...xs) { xs.forEach(h => { if (h && !h.src) h.src = curSrc; }); return Array.prototype.push.apply(this, xs); }; return a; }
+function spawnMini() {
+  const pool = Object.keys(TYPES).filter(k => TYPES[k].at <= Math.max(depth, 100) && !TYPES[k].only && k !== 'shrimp').sort((a, b) => TYPES[b].at - TYPES[a].at).slice(0, 4);
+  const k = pool[Math.floor(Math.random() * pool.length)], [x, y] = ringPos();
+  const e = spawnEnemy(k, x, y);
+  if (e.elite) { e.elite = false; e.r /= 1.5; e.hp /= 3; e.xp /= 4; }
+  e.mini = true; e.r *= 2.2; e.hp *= 14; e.max = e.hp; e.dmg *= 1.6; e.xp *= 12; e.spd *= .9;
+  e.name = F('Anführer: {0}', TYPES[k].name);
+  toast(T('Mini-Boss'), e.name, 'boss'); tone(90, .8, 'sawtooth', .08, 1.5);
+  return e;
+}
+function nextWave() {
+  wave++; waveT = 25; depth = wave * 110;
+  banner(F('Welle {0}', wave), wave % 10 === 0 ? T('Ein Boss erscheint!') : wave % 5 === 0 ? T('Ein Mini-Boss erscheint!') : T('Halte durch!'));
+  if (wave > 1 && wave % 5 === 1) shopPending = .4;
+  const n = Math.min(60, 8 + wave * 2);
+  for (let i = 0; i < n; i++) { const a = i / n * TAU, R = Math.hypot(W, H) / 2 + 40; spawnEnemy(pickType(), P.x + Math.cos(a) * R, P.y + Math.sin(a) * R); }
+  if (wave % 10 === 0) spawnBoss(wave / 10 - 1); else if (wave % 5 === 0) spawnMini();
+  if (wave > mbest.wave && !P.god) { mbest.wave = wave; store.set('mbest', mbest); }
+  arp([262, 330, 392], 120, 'triangle', .07);
+}
+function enterSecret() {
+  secret = { t: 22, save: { enemies, eproj, hazards, golden, items: items.filter(i => i.k !== 'portal') } };
+  enemies = []; eproj = []; hazards = hzWrap([]); golden = null; items = [];
+  for (let i = 0; i < 120; i++) { const a = Math.random() * TAU, r = rand(80, 520); orbs.push({ x: P.x + Math.cos(a) * r, y: P.y + Math.sin(a) * r, vx: 0, vy: 0, val: 1.5, col: '#ffe9a8', age: 0 }); }
+  if (tut < 0) for (let i = 0; i < 2; i++) dropPearl(P.x + rand(-260, 260), P.y + rand(-200, 200));
+  const a = Math.random() * TAU;
+  items.push({ k: 'chest', x: P.x + Math.cos(a) * 220, y: P.y + Math.sin(a) * 220, life: 99, ph: 0 });
+  items.push({ k: 'exit', x: P.x - Math.cos(a) * 320, y: P.y - Math.sin(a) * 320, life: 99, ph: 0 });
+  banner(T('Geheimer Raum'), T('Sammle so viel du kannst!'));
+  life.secrets = (life.secrets || 0) + 1; saveLife(); checkAch();
+  arp([523, 659, 784, 1047, 1319], 70, 'sine', .07);
+}
+function exitSecret() {
+  const sv = secret.save; secret = null;
+  enemies = sv.enemies; eproj = sv.eproj; hazards = hzWrap(sv.hazards); golden = sv.golden; items = sv.items;
+  orbs = orbs.filter(o => o.pearl); P.inv = Math.max(P.inv, 1.5);
+  toast(T('Zurück in der Tiefe'), T('Der geheime Raum hat sich geschlossen.'), 'event');
+}
+function updatePet(dt) {
+  pet.t += dt; pet.cd -= dt;
+  if (pet.id === 'funki') {
+    pet.a += dt * 3.2; pet.x = P.x + Math.cos(pet.a) * 95; pet.y = P.y + Math.sin(pet.a) * 95;
+    for (const e of enemies) if (!e.dead && !(e.petHit > 0) && d2(e.x, e.y, pet.x, pet.y) < (e.r + 12) ** 2) { hitEnemy(e, P.pulseDmg * .6); e.petHit = .4; burst(pet.x, pet.y, '#ff7ac8', 3, 80); }
+    return;
+  }
+  const sp = Math.hypot(P.vx, P.vy); let bx = -P.vx / (sp || 1) * 42, by = -P.vy / (sp || 1) * 42; if (sp < 20) { bx = -38; by = -24; }
+  const f = 1 - Math.exp(-dt * 5);
+  pet.x += (P.x + bx + Math.sin(pet.t * 2) * 8 - pet.x) * f; pet.y += (P.y + by + Math.cos(pet.t * 1.6) * 8 - pet.y) * f;
+  if (pet.cd > 0) return;
+  let near = null, nd = 450 * 450;
+  for (const e of enemies) { if (e.dead) continue; const dd = d2(e.x, e.y, pet.x, pet.y); if (dd < nd) { nd = dd; near = e; } }
+  const shootAt = (tg, n, col) => { const a = Math.atan2(tg.y - pet.y, tg.x - pet.x); for (let i = 0; i < n; i++) { const am = a + (i - (n - 1) / 2) * .28; spores.push({ x: pet.x, y: pet.y, vx: Math.cos(am) * 400, vy: Math.sin(am) * 400, tg: n === 1 ? tg : null, life: 1.4, col }); } };
+  if (pet.id === 'lumi') { if (near) { pet.cd = 1.1; shootAt(near, 1, '#c8fbff'); } }
+  else if (pet.id === 'puffi') { if (near) { pet.cd = 1.6; shootAt(near, 3, '#a6ff9e'); } }
+  else if (pet.id === 'krabbi') { pet.cd = .5; for (const e of enemies) if (!e.dead && d2(e.x, e.y, pet.x, pet.y) < (e.r + 60) ** 2) { hitEnemy(e, P.pulseDmg * .4); burst(e.x, e.y, '#ff9a6b', 3, 80); } }
+  else if (pet.id === 'hippo') { pet.cd = 3; if (P.hp < P.maxHp) { P.hp = Math.min(P.maxHp, P.hp + 2); burst(P.x, P.y - 10, '#ffd76a', 6, 60); } }
+  else if (pet.id === 'inky') { if (near && nd < 260 * 260) { pet.cd = 2.5; burst(pet.x, pet.y, '#5a3a8a', 18, 160); for (const e of enemies) if (!e.dead && d2(e.x, e.y, pet.x, pet.y) < 150 * 150) e.chill = Math.max(e.chill || 0, 2); } }
+}
+function drawPet(id, x, y, tt, sc) {
+  const pp = PETS.find(q => q.id === id); if (!pp) return;
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc || 1, sc || 1);
+  ctx.globalCompositeOperation = 'lighter'; glow(0, 0, 26, pp.col, .5); ctx.globalCompositeOperation = 'source-over';
+  ctx.fillStyle = pp.col; ctx.strokeStyle = pp.col; ctx.lineCap = 'round'; ctx.globalAlpha = .95;
+  if (id === 'lumi') { ctx.restore(); drawJelly(x, y, 7 * (sc || 1), '#e6fdff', tt * 3, .3 + .3 * Math.sin(tt * 4), 0, 0); return; }
+  if (id === 'puffi') { ctx.beginPath(); ctx.arc(0, 0, 7, 0, TAU); ctx.fill(); ctx.lineWidth = 1.5; for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + tt; ctx.beginPath(); ctx.moveTo(Math.cos(a) * 7, Math.sin(a) * 7); ctx.lineTo(Math.cos(a) * 11, Math.sin(a) * 11); ctx.stroke(); } }
+  else if (id === 'krabbi') { ctx.lineWidth = 2; for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo((i - 1) * 4, sd * 3); ctx.lineTo((i - 1) * 4 + Math.sin(tt * 10 + i) * 2, sd * 9); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(0, 0, 8, 6, 0, 0, TAU); ctx.fill(); for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(9, sd * 6, 3.5, 0, TAU); ctx.fill(); } }
+  else if (id === 'hippo') { ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, -8); ctx.quadraticCurveTo(7, -2, 2, 4); ctx.quadraticCurveTo(-4, 9, 1, 12 + Math.sin(tt * 3)); ctx.stroke(); ctx.beginPath(); ctx.ellipse(2, -9, 5, 3.5, .3, 0, TAU); ctx.fill(); ctx.fillRect(5, -10, 5, 2.5); }
+  else if (id === 'inky') { ctx.lineWidth = 2.2; for (let i = 0; i < 5; i++) { const bx = (i - 2) * 3.2; ctx.beginPath(); ctx.moveTo(bx, 3); ctx.quadraticCurveTo(bx + Math.sin(tt * 5 + i) * 3, 9, bx + Math.sin(tt * 5 + i + 1) * 4, 13); ctx.stroke(); } ctx.beginPath(); ctx.ellipse(0, -2, 7, 8, 0, 0, TAU); ctx.fill(); }
+  else if (id === 'funki') { ctx.rotate(tt * 2); star4(0, 0, 10); ctx.fillStyle = '#ffffff'; star4(0, 0, 4); }
+  ctx.globalAlpha = 1; ctx.fillStyle = '#04131c';
+  if (id !== 'funki') { ctx.beginPath(); ctx.arc(-2.5, -2, 1.4, 0, TAU); ctx.arc(2.5, -2, 1.4, 0, TAU); ctx.fill(); }
+  ctx.restore();
 }
 
 /* ---------- Spielzustand ---------- */
 let hazards = [], quakeT = 0, holes = [], gateCleared = -1, hearts = [], rtrail = [];
+let mode = 'normal', worldMod = null, modCur = { x: 0, y: 0 }, items = [], pboom = [], secret = null, miniDone = {}, shopPending = 0, shopBought = {}, afterPick = null, pickKind = 'mut', pet = null;
+let rushIdx = 0, rushWait = 0, rushEndT = 0, wave = 0, waveT = 0, chestT = 0, portalT = 0, flashA = 0, flashCd = 0, curSrc = 'env', runDmg = {}, dailySkinSave = null;
 let state = 'menu', P, enemies = [], eproj = [], spores = [], ices = [], orbs = [], parts = [], fx = [];
 let golden = null, boss = null, levelGold = false, curOpts = [];
 let camX = 0, camY = 0, shake = 0, depth = 0, runTime = 0, kills = 0, zoneIdx = -1, zone = getZone(0);
@@ -740,16 +1072,19 @@ function newPlayer() {
     timeDmg: 0, depthDmg: 0, cards: 3, chainInt: 1.5, slowAura: 0, revive: 0, reviveHp: 0, novaMul: 0,
     frost: false, freezeT: 0, icicle: false, icicleT: 0, bh: false, bhT: 0,
     shardCh: 0, trailDmg: 0, trailCol: null, rime: 0, cometInt: 0, cometT: 0, novaInt: 0, novaT: 0, novaDmg: 0, skipStart: 0,
+    relics: [], curses: [], fang: 0, dmgTaken: 1, timeSlow: 1, bleed: 0, pulseSpores: 0, startPicks: 0, pendingPicks: 0, hpCap: 100, pulseN: 0,
     depthMul: 1, multi: 0, siphon: false, heartT: 0, rainbow: false, spec: 0, specT: 6, trailT: 0, god: false };
 }
 function reset() {
-  P = newPlayer(); applySkin(P); renderMutHud();
-  hazards = []; quakeT = 0; holes = []; gateCleared = -1; hearts = []; rtrail = [];
+  hazards = hzWrap([]); quakeT = 0; holes = []; gateCleared = -1; hearts = []; rtrail = [];
   enemies = []; eproj = []; spores = []; ices = []; orbs = []; parts = []; fx = [];
   golden = null; boss = null; depth = 0; runTime = 0; kills = 0; zoneIdx = -1; newDisc = 0;
   eventT = 26; activeEv = {}; lastEv = ''; spawnT = 1;
   cur = { x: 0, y: 0 }; curT = { x: 0, y: 0 }; camX = 0; camY = 0;
   runBosses = 0; runPearls = 0; lastHit = 0; achT = 0; zone = getZone(0);
+  worldMod = null; modCur = { x: 0, y: 0 }; items = []; pboom = []; secret = null; miniDone = {}; shopPending = 0; afterPick = null;
+  rushIdx = 0; rushWait = 0; rushEndT = 0; wave = 0; waveT = 0; chestT = rand(60, 90); portalT = 0; flashA = 0; flashCd = 0; curSrc = 'env'; runDmg = {};
+  P = newPlayer(); applySkin(P); applyMeta(P); renderMutHud();
   $('bossbox').hidden = true;
 }
 const diff = () => 1 + depth / 350;
@@ -776,6 +1111,7 @@ function banner(title, sub) {
 }
 function show(id, on) { $(id).hidden = !on; }
 function refreshMenu() {
+  $('prestBtn').hidden = prestigeMax < 1; $('prestBtn').textContent = prestigeSel ? F('Prestige: ★{0}', prestigeSel) : T('Prestige: aus');
   $('worldBtn').hidden = startMax <= 1; $('worldBtn').textContent = F('Startwelt: {0}', startWorld);
   $('menuBest').textContent = best + ' m';
   $('menuBestKills').textContent = String(bestKills);
@@ -805,11 +1141,12 @@ function pickType() {
 }
 function spawnEnemy(key, x, y, small) {
   const T = TYPES[key];
-  const elite = !small && depth > 300 && Math.random() < Math.min(.12, depth / 8000);
-  const m = elite ? 3 : 1;
-  const e = { t: key, x, y, vx: 0, vy: 0, r: T.r * (elite ? 1.5 : 1) * (small ? .6 : 1),
-    hp: T.hp * diff() * m * (small ? .3 : 1), col: T.col, dmg: T.dmg * (1 + depth / 1200),
-    xp: T.xp * (elite ? 4 : 1) * (small ? .5 : 1), spd: T.spd * rand(.9, 1.1) * (small ? 1.4 : 1),
+  const elite = !small && depth > (modHas('elite') ? 150 : 300) && Math.random() < Math.min(.12, depth / 8000) * (modHas('elite') ? 2 : 1);
+  const m = elite ? 3 : 1, pr = prestigeOn() ? prestigeSel : 0;
+  const mHp = (modHas('giants') ? 1.5 : 1) * (modHas('swarm') ? .75 : 1) * (1 + .3 * pr), mXp = (modHas('giants') ? 1.4 : 1) * (modHas('fast') ? 1.25 : 1) * (modHas('rich') ? 1.2 : 1);
+  const e = { t: key, x, y, vx: 0, vy: 0, r: T.r * (elite ? 1.5 : 1) * (small ? .6 : 1) * (modHas('giants') ? 1.25 : 1),
+    hp: T.hp * diff() * m * (small ? .3 : 1) * mHp, col: T.col, dmg: T.dmg * (1 + depth / 1200) * (1 + .2 * pr),
+    xp: T.xp * (elite ? 4 : 1) * (small ? .5 : 1) * mXp, spd: T.spd * rand(.9, 1.1) * (small ? 1.4 : 1) * (modHas('fast') ? 1.25 : 1),
     ph: Math.random() * TAU, st: 0, tm: rand(.3, 1.5), flash: 0, orbHit: 0, elite, small: !!small, trail: [] };
   e.max = e.hp;
   enemies.push(e);
@@ -824,25 +1161,27 @@ function spawnBoss(zi) {
   const def = BOSSES[zi % BOSSES.length], cyc = Math.floor(zi / BOSSES.length);
   const [x, y] = ringPos(90);
   boss = { t: 'boss', def, zi, cyc, rate: Math.pow(.8, cyc), name: cyc ? F('{0} (erwacht)', def.name) : def.name,
-    x, y, vx: 0, vy: 0, r: def.r * (1 + cyc * .1), hp: def.hp * (1 + depth / 600) * (1 + cyc * .8), col: def.col, dmg: 25 * (1 + depth / 1200) * (1 + cyc * .3),
+    x, y, vx: 0, vy: 0, r: def.r * (1 + cyc * .1), hp: def.hp * (1 + depth / 600) * (1 + cyc * .8) * (prestigeOn() ? 1 + .3 * prestigeSel : 1), col: def.col, dmg: 25 * (1 + depth / 1200) * (1 + cyc * .3) * (prestigeOn() ? 1 + .2 * prestigeSel : 1),
     xp: 70 * (1 + cyc), spd: def.spd * (1 + cyc * .1), ph: 0, st: 0, tm: 2.5, flash: 0, orbHit: 0, trail: [], ax: 0, ay: 0 };
   boss.max = boss.hp;
   enemies.push(boss);
   $('bossName').textContent = boss.name; $('bossbox').hidden = false;
   boss.t0 = runTime;
-  toast(boss.name, T('versperrt den Weg in die nächste Welt'), 'boss');
+  toast(boss.name, mode === 'bossrush' ? F('Boss {0} von {1}', rushIdx + 1, BOSSES.length) : mode === 'survival' ? T('Halte durch!') : T('versperrt den Weg in die nächste Welt'), 'boss');
   discover('b:' + def.key, def.name);
   tone(70, 1.4, 'sawtooth', .18, .6); shake = Math.max(shake, 14);
 }
 function shoot(x, y, a, spd, col, r, dmg) {
-  eproj.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r, col, dmg, life: 6 });
+  eproj.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r, col, dmg, life: 6, src: curSrc });
 }
 function burst(x, y, col, n, spd) {
+  n = Math.max(1, Math.round(n * PF()));
   for (let i = 0; i < n; i++) {
     const a = Math.random() * TAU, s = rand(.2, 1) * (spd || 160);
     parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rand(.4, .9), max: .9, r: rand(2, 5), col });
   }
-  if (parts.length > 700) parts.splice(0, parts.length - 700);
+  const cap = Math.round(700 * PF());
+  if (parts.length > cap) parts.splice(0, parts.length - cap);
 }
 function dropXp(x, y, val, col) {
   const n = Math.min(6, Math.ceil(val / 2));
@@ -851,7 +1190,8 @@ function dropXp(x, y, val, col) {
 
 /* ---------- Ereignisse ---------- */
 function triggerEvent() {
-  const pool = EVENTS.filter(ev => depth >= ev.at && ev.id !== lastEv && !activeEv[ev.id] && !(ev.id === 'golden' && golden));
+  let pool = EVENTS.filter(ev => depth >= ev.at && ev.id !== lastEv && !activeEv[ev.id] && !(ev.id === 'golden' && golden));
+  if (modHas('storm') && Math.random() < .6) { const wp = pool.filter(ev => ev.w); if (wp.length) pool = wp; }
   if (!pool.length) return;
   const ev = pool[Math.floor(Math.random() * pool.length)];
   lastEv = ev.id;
@@ -886,6 +1226,12 @@ function triggerEvent() {
     for (let i = 0; i < 5; i++) { const a = i / 5 * TAU + rand(-.3, .3), r = rand(130, 330); hazards.push({ k: 'vent', x: P.x + Math.cos(a) * r, y: P.y + Math.sin(a) * r, r: 52, t: rand(0, 2), life: 16, fired: -1 }); }
   } else if (ev.id === 'quake') {
     quakeT = .8;
+  } else if (ev.id === 'vortex') {
+    for (let i = 0; i < 2; i++) { const a = Math.random() * TAU; hazards.push({ k: 'vortex', x: P.x + Math.cos(a) * 260, y: P.y + Math.sin(a) * 260, r: 210, t: 0, life: 12, src: 'env' }); }
+  } else if (ev.id === 'bubblestorm') {
+    curT = { x: 0, y: -150 };
+  } else if (ev.id === 'flash') {
+    flashCd = 1;
   } else if (ev.id === 'rift') {
     const deep = Object.keys(TYPES).filter(k => TYPES[k].at <= depth && !TYPES[k].only).sort((a, b) => TYPES[b].at - TYPES[a].at).slice(0, 4);
     for (let i = 0; i < 6; i++) { const [x, y] = ringPos(); makeElite(spawnEnemy(deep[i % deep.length], x, y)); }
@@ -905,47 +1251,112 @@ function checkLevel() {
   P.next = Math.floor(7 + P.lvl * 3 + P.lvl * P.lvl * .3);
   openLevelUp(false);
 }
-function openLevelUp(gold) {
-  if (P.god) { state = 'play'; return; }
-  state = 'levelup'; levelGold = gold;
-  const bag = UPG.filter(u => (P.ups[u.id] || 0) < u.max && P.lvl >= (u.minLvl || 0) && Math.max(0, zoneIdx) >= (u.minZone || 0) && !((u.id === 'vacuum' || u.id === 'mag') && P.vacuum) && !(u.needSpore && !P.spore));
-  curOpts = [];
-  while (curOpts.length < P.cards && bag.length) curOpts.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
-  if (!curOpts.length) { state = 'play'; return; }
+function showCards(title, cls) {
   const box = $('cards'); box.textContent = '';
   curOpts.forEach((u, i) => {
     const lv = P.ups[u.id] || 0, b = document.createElement('button');
-    b.type = 'button'; b.className = 'card';
-    b.innerHTML = '<kbd>' + (i + 1) + '</kbd><strong>' + u.name + '</strong><span>' + u.desc(lv) + '</span><em>' + (lv ? F('Stufe {0}', lv + 1) : T('Neu')) + (gold ? T(' · doppelt') : '') + '</em>';
+    b.type = 'button'; b.className = 'card' + (cls === 'relic' ? ' relic' : u.curse ? ' curse' : '');
+    const em = cls === 'relic' ? T('Relikt') : u.curse ? F('Belohnung: {0}', u.reward) : (lv ? F('Stufe {0}', lv + 1) : T('Neu')) + (levelGold ? T(' · doppelt') : '');
+    b.appendChild(el('kbd', '', String(i + 1))); b.appendChild(el('strong', '', u.name)); b.appendChild(el('span', '', typeof u.desc === 'function' ? u.desc(lv) : u.desc)); b.appendChild(el('em', '', em));
     b.addEventListener('click', () => choose(i));
     box.appendChild(b);
   });
-  $('luTitle').textContent = gold ? T('Goldene Mutation: wirkt doppelt') : F('Stufe {0}: wähle eine Mutation', P.lvl);
-  $('levelup').classList.toggle('gold', gold);
+  $('luTitle').textContent = title;
+  $('levelup').classList.toggle('gold', levelGold && cls !== 'relic');
+  $('levelup').classList.toggle('relic', cls === 'relic');
   box.classList.toggle('four', curOpts.length > 3);
   $('levelup').classList.toggle('four', curOpts.length > 3);
   show('levelup', true);
+}
+function pickDone() { if (afterPick) { const f = afterPick; afterPick = null; f(); return true; } return false; }
+function openLevelUp(gold) {
+  if (P.god) { state = 'play'; pickDone(); return; }
+  state = 'levelup'; levelGold = gold; pickKind = 'mut';
+  const bag = UPG.filter(u => (P.ups[u.id] || 0) < u.max && P.lvl >= (u.minLvl || 0) && Math.max(0, zoneIdx) >= (u.minZone || 0) && !((u.id === 'vacuum' || u.id === 'mag') && P.vacuum) && !(u.needSpore && !P.spore));
+  curOpts = [];
+  while (curOpts.length < P.cards && bag.length) curOpts.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+  if (!curOpts.length) { state = 'play'; if (!pickDone()) blurFocus(); return; }
+  if (!gold && tut < 0 && P.lvl >= 4 && curOpts.length > 1 && Math.random() < .18) {
+    const cb = CURSES.filter(c => P.curses.indexOf(c.id) < 0);
+    if (cb.length) curOpts[curOpts.length - 1] = cb[Math.floor(Math.random() * cb.length)];
+  }
+  showCards(gold ? T('Goldene Mutation: wirkt doppelt') : F('Stufe {0}: wähle eine Mutation', P.lvl), 'mut');
   arp(gold ? [523, 659, 784, 1047] : [523, 659, 784], 80, 'sine', .08);
+}
+function openRelicPick() {
+  const bag = relicBag();
+  if (!bag.length) { addPearls(3); if (!pickDone()) state = 'play'; return; }
+  state = 'levelup'; pickKind = 'relic'; levelGold = false; curOpts = [];
+  while (curOpts.length < 3 && bag.length) curOpts.push(bag.splice(Math.floor(Math.random() * bag.length), 1)[0]);
+  showCards(T('Relikt gefunden: wähle eins'), 'relic');
+  arp([392, 523, 659, 784, 1047], 70, 'triangle', .08);
 }
 function renderMutHud() {
   const box = $('mutHud'); if (!box) return;
   box.textContent = '';
+  mutChips().forEach(c => box.appendChild(c));
+}
+function mutChips() {
+  const out = [];
   UPG.forEach(u => {
     const lv = P.ups[u.id] || 0; if (!lv) return;
     const c = el('span', '', u.name);
     if (u.max > 1) c.appendChild(el('b', '', u.max >= 99 ? String(lv) : lv + '/' + u.max));
-    box.appendChild(c);
+    out.push(c);
   });
+  (P.relics || []).forEach(id => { const r = RELICS.find(x => x.id === id); if (r) out.push(el('span', 'relic', r.name)); });
+  (P.curses || []).forEach(id => { const c = CURSES.find(x => x.id === id); if (c) out.push(el('span', 'curse', c.name)); });
+  return out;
 }
 function choose(i) {
   if (state !== 'levelup') return;
   const u = curOpts[i]; if (!u) return;
-  const n = levelGold ? 2 : 1;
-  for (let k = 0; k < n; k++) if ((P.ups[u.id] || 0) < u.max) { u.apply(P); P.ups[u.id] = (P.ups[u.id] || 0) + 1; }
-  show('levelup', false); state = 'play'; blurFocus();
+  show('levelup', false);
+  if (pickKind === 'relic') addRelic(u);
+  else if (u.curse) {
+    P.curses.push(u.id); u.apply(P); u.give();
+    toast(u.name, F('Belohnung: {0}', u.reward), 'bad'); tone(110, .5, 'sawtooth', .07, .6);
+  } else {
+    const n = levelGold ? 2 : 1;
+    for (let k = 0; k < n; k++) if ((P.ups[u.id] || 0) < u.max) { u.apply(P); P.ups[u.id] = (P.ups[u.id] || 0) + 1; }
+    if (tut < 0) { life.mutPicks = life.mutPicks || {}; life.mutPicks[u.id] = (life.mutPicks[u.id] || 0) + 1; }
+  }
   renderMutHud();
+  state = 'play';
+  if (pickDone() && state !== 'play') return;
+  blurFocus();
   checkLevel();
 }
+
+/* ---------- Händler ---------- */
+function shopPrice(c) { return Math.max(1, Math.round((c - tl('trade')) * (P.shopMul || 1))); }
+function openShop(keep) {
+  if (!keep) shopBought = {};
+  state = 'shop'; renderShop(); show('shop', true);
+  if (!keep) arp([392, 494, 587], 110, 'triangle', .06);
+}
+function renderShop() {
+  $('shopPearls').textContent = F('{0} Perlen', pearls);
+  const g = $('shopItems'); g.textContent = '';
+  SHOP.forEach(it => {
+    const c = shopPrice(it.cost), can = !shopBought[it.id] && it.ok() && pearls >= c;
+    const b = el('button', 'card shopc'); b.type = 'button'; b.disabled = !can;
+    b.appendChild(el('strong', '', it.name)); b.appendChild(el('span', '', it.desc));
+    b.appendChild(el('em', '', shopBought[it.id] ? T('Gekauft') : !it.ok() ? T('Nicht verfügbar') : F('{0} Perlen', c)));
+    b.addEventListener('click', () => buyShop(it));
+    g.appendChild(b);
+  });
+}
+function buyShop(it) {
+  const c = shopPrice(it.cost);
+  if (shopBought[it.id] || !it.ok() || pearls < c) return;
+  pearls -= c; store.set('pearls', pearls); shopBought[it.id] = true; refreshBoxLabels();
+  life.shopBuys = (life.shopBuys || 0) + 1; saveLife();
+  tone(880, .15, 'sine', .06, 1.5);
+  if (it.pick) { show('shop', false); afterPick = () => openShop(true); it.buy(); }
+  else { it.buy(); renderShop(); }
+}
+function closeShop() { show('shop', false); state = 'play'; blurFocus(); checkAch(); }
 
 /* ---------- Kampf ---------- */
 function hitEnemy(e, dmg) {
@@ -966,6 +1377,7 @@ function hitEnemy(e, dmg) {
 }
 function killEnemy(e) {
   e.dead = true; kills++;
+  if (P.fang) P.hp = Math.min(P.maxHp, P.hp + P.fang);
   if (P.siphon) P.hp = Math.min(P.maxHp, P.hp + (P.maxHp - P.hp) * .1);
   if (tut < 0 && !P.god) { life.kills++; if (e.elite) life.elites = (life.elites || 0) + 1; } else tutData.kills = (tutData.kills || 0) + 1;
   burst(e.x, e.y, e.col, e.t === 'boss' ? 80 : 14, e.t === 'boss' ? 380 : 170);
@@ -989,23 +1401,39 @@ function killEnemy(e) {
       if (lastHit < (e.t0 || 0)) unlock('nohitboss');
     }
     if (tut < 0) dropPearl(e.x, e.y);
+    if (tut < 0 && !P.god && (mode === 'normal' || mode === 'hardcore') && e.def.key === 'Weltenfresser' && !e.cyc && prestigeSel === prestigeMax && prestigeMax < 10) {
+      prestigeMax++; store.set('prestigeMax', prestigeMax);
+      toast(F('Prestige {0} freigeschaltet!', prestigeMax), T('Wähle die Stufe im Hauptmenü: härter, aber mehr Perlen und Erfahrung.'), 'gold');
+    }
+    if (mode === 'daily' && e.zi === 2 && tut < 0) { const dd = dailyToday(); if (!dd.done) { dd.done = true; dailyState = dd; store.set('daily', dailyState); life.dailies = (life.dailies || 0) + 1; addPearls(15); toast(T('Tägliche Herausforderung geschafft!'), T('Komm morgen wieder für eine neue.'), 'gold'); } }
+    if (mode === 'bossrush') { rushIdx++; if (rushIdx >= BOSSES.length) rushEndT = 1.6; else { rushWait = 4; shopPending = 1.8; } }
+    else if (mode !== 'survival' && !P.god && tut < 0) shopPending = 1.8;
     saveLife(); checkAch();
     return;
   }
+  if (e.mini && tut < 0) {
+    items.push({ k: 'chest', x: e.x, y: e.y, life: 40, ph: 0 }); dropPearl(e.x + 20, e.y);
+    life.minis = (life.minis || 0) + 1; saveLife();
+    toast(F('{0} besiegt', e.name), T('Er hat eine Truhe fallen lassen!'), 'boss');
+  }
+  if (P.chainBoom) pboom.push({ x: e.x, y: e.y });
   dropXp(e.x, e.y, e.xp * mult, e.elite ? '#ffe9a8' : undefined);
-  if (tut < 0 && e.t !== 'shrimp' && !e.small && Math.random() < (e.elite ? .035 * P.elitePearl : .0025) * P.pearlMul) dropPearl(e.x, e.y);
+  if (tut < 0 && e.t !== 'shrimp' && !e.small && Math.random() < (e.elite ? .035 * P.elitePearl * (modHas('elite') ? 2 : 1) : .0025) * P.pearlMul * (modHas('rich') ? 2 : 1)) dropPearl(e.x, e.y);
   if (e.t === 'puffer') for (let i = 0; i < 8; i++) shoot(e.x, e.y, i / 8 * TAU, 210, '#a6ff9e', 5, e.dmg * .7);
   if (e.t === 'slime') hazards.push({ k: 'slime', x: e.x, y: e.y, r: 70, life: 7, t: 0 });
   if (e.t === 'firefish') hazards.push({ k: 'boom', x: e.x, y: e.y, r: 62, t: .35, dmg: e.dmg, col: '#ff8a3d' });
   if (P.shardCh && Math.random() < P.shardCh) for (let i = 0; i < 3; i++) { const a = Math.random() * TAU; spores.push({ x: e.x, y: e.y, vx: Math.cos(a) * 380, vy: Math.sin(a) * 380, tg: null, life: .9 }); }
   if (e.t === 'crab' && !e.small) { spawnEnemy('crab', e.x - 12, e.y, true); spawnEnemy('crab', e.x + 12, e.y, true); }
 }
-function hurtPlayer(dmg) {
+function hurtPlayer(dmg, src = curSrc) {
   if (P.god) return false;
   if (P.inv > 0 || P.dashing > 0 || state !== 'play') return false;
   if (P.shieldCd && P.shieldT <= 0) { P.shieldT = P.shieldCd * P.dashCd / 2.5; P.inv = .7; burst(P.x, P.y, '#8ff0ff', 22, 220); tone(1200, .2, 'triangle', .06, .5); return true; }
   if (P.dodge && Math.random() < P.dodge) { P.inv = .35; burst(P.x, P.y, '#ffc2f0', 10, 140); tone(1500, .1, 'sine', .04, 1.5); return false; }
-  P.hp -= dmg * P.armor; P.inv = .7; lastHit = runTime;
+  const taken = dmg * P.armor * (P.dmgTaken || 1);
+  P.hp -= taken; P.inv = .7; lastHit = runTime; P.lastSrc = src;
+  if (tut < 0) runDmg[src] = (runDmg[src] || 0) + taken;
+  if (P.noHeal) P.hpCap = Math.max(0, P.hp);
   if (tut >= 0) P.hp = Math.max(1, P.hp);
   shake = Math.max(shake, 10);
   tone(140, .25, 'triangle', .22, .5);
@@ -1014,7 +1442,7 @@ function hurtPlayer(dmg) {
   return true;
 }
 function revive() {
-  P.revive--; P.hp = P.maxHp * P.reviveHp; P.inv = 2.5;
+  P.revive--; P.hp = P.maxHp * P.reviveHp; P.hpCap = P.hp; P.inv = 2.5;
   burst(P.x, P.y, '#ff6a2a', 70, 360); burst(P.x, P.y, '#ffd76a', 40, 260);
   const nR = 320 * P.pulseR / 95;
   fx.push({ k: 'ring', x: P.x, y: P.y, r: nR, t: 0, d: .7, col: '#ff6a2a' });
@@ -1033,27 +1461,52 @@ function dash() {
   const d = Math.hypot(dx, dy);
   P.vx = dx / d * P.spd * 3.2; P.vy = dy / d * P.spd * 3.2;
   burst(P.x, P.y, '#c9a4ff', 12, 120);
+  if (P.dashWave) { fx.push({ k: 'ring', x: P.x, y: P.y, r: 130, t: 0, d: .4, col: '#c9a4ff' }); for (const e of enemies) if (!e.dead && d2(e.x, e.y, P.x, P.y) < (130 + e.r) ** 2) hitEnemy(e, P.pulseDmg); }
   tone(420, .18, 'sine', .06, 2);
 }
-function die() {
+function die(victory) {
   state = 'dead';
-  burst(P.x, P.y, '#c8fbff', 90, 320); shake = 24;
-  tone(220, 1.2, 'sine', .15, .25);
-  const d = Math.floor(depth), rec = !P.god && d > best;
+  burst(P.x, P.y, victory ? '#ffd76a' : '#c8fbff', 90, 320); shake = victory ? 8 : 24;
+  if (victory) arp([523, 659, 784, 1047, 1319, 1568], 90, 'triangle', .09); else tone(220, 1.2, 'sine', .15, .25);
+  const d = Math.floor(depth), real = mode === 'normal' || mode === 'hardcore';
+  const rec = !P.god && real && mode === 'normal' && d > best;
   if (rec) { best = d; store.set('best', best); }
-  const krec = !P.god && kills > bestKills;
+  const krec = !P.god && real && kills > bestKills;
   if (krec) { bestKills = kills; store.set('bestKills', bestKills); }
-  if (!P.god) { life.runs++; life.meters = (life.meters || 0) + d; saveLife(); checkAch(); } refreshBoxLabels();
+  let modeRec = false;
+  if (!P.god && tut < 0) {
+    if (mode === 'hardcore' && d > mbest.hard) { mbest.hard = d; modeRec = true; }
+    if (mode === 'bossrush' && victory && (!mbest.rushTime || runTime < mbest.rushTime)) { mbest.rushTime = runTime; modeRec = true; }
+    if (mode === 'bossrush' && victory) life.rushDone = (life.rushDone || 0) + 1;
+    if (mode === 'daily') { const dd = dailyToday(); if (d > dd.best) { dd.best = d; modeRec = true; } dailyState = dd; store.set('daily', dailyState); }
+    store.set('mbest', mbest);
+    if (!victory && P.hp <= 0 && P.lastSrc) { life.deathBy = life.deathBy || {}; life.deathBy[P.lastSrc] = (life.deathBy[P.lastSrc] || 0) + 1; }
+    life.playTime = (life.playTime || 0) + runTime;
+  }
+  if (!P.god) { life.runs++; life.meters = (life.meters || 0) + (real || mode === 'daily' ? d : 0); saveLife(); checkAch(); } refreshBoxLabels();
   const mm = Math.floor(runTime / 60), ss = String(Math.floor(runTime % 60)).padStart(2, '0');
-  $('deadTitle').textContent = F('Getaucht bis {0} m', d);
-  $('deadRecord').hidden = !rec;
+  const md = MODES.find(x => x.id === mode);
+  $('deadTitle').textContent = victory ? F('Boss-Rush geschafft in {0}!', mm + ':' + ss)
+    : mode === 'survival' ? F('{0} Wellen überlebt', Math.max(0, wave - 1))
+    : mode === 'bossrush' ? F('Boss-Rush: {0} von {1} Bossen', rushIdx, BOSSES.length)
+    : F('Getaucht bis {0} m', d);
+  $('deadRecord').hidden = !rec && !modeRec;
+  $('deadRecord').textContent = modeRec ? F('Neuer Rekord im Modus {0}!', md.name) : T('Neuer Rekord!');
   $('deadKillRecord').hidden = !krec;
   const st = $('deadStats'); st.textContent = '';
-  [['Zone', zone.name], ['Zeit', mm + ':' + ss], ['Stufe', P.lvl], ['Besiegt', kills], ['Perlen', runPearls], ['Neu im Logbuch', newDisc]].forEach(([l, v]) => {
-    const div = document.createElement('div'), s = document.createElement('strong');
-    s.textContent = v; div.appendChild(s); div.appendChild(document.createTextNode(T(l))); st.appendChild(div);
+  [['Modus', md.name], ['Zone', zone.name], ['Zeit', mm + ':' + ss], ['Stufe', P.lvl], ['Besiegt', kills], ['Perlen', runPearls], ['Neu im Logbuch', newDisc]].forEach(([l, v]) => {
+    if (l === 'Modus' && mode === 'normal') return;
+    const div = document.createElement('div'), s2 = document.createElement('strong');
+    s2.textContent = v; div.appendChild(s2); div.appendChild(document.createTextNode(T(l))); st.appendChild(div);
   });
+  // Zusammenfassung: Mutationen, Relikte, Flüche und wer am meisten Schaden gemacht hat
+  const sm = $('deadSummary'); sm.textContent = '';
+  const sec = (title, chips) => { if (!chips.length) return; const dv = el('div', 'sumsec'); dv.appendChild(el('b', '', title)); const c = el('div', 'chips'); chips.forEach(x => c.appendChild(x)); dv.appendChild(c); sm.appendChild(dv); };
+  sec(T('Mutationen, Relikte und Flüche'), mutChips());
+  const top = Object.keys(runDmg).sort((a, b) => runDmg[b] - runDmg[a]).slice(0, 3).map(k => { const c = el('span', 'dmg', srcName(k)); c.appendChild(el('b', '', String(Math.round(runDmg[k])))); return c; });
+  sec(T('Am meisten Schaden durch'), top);
   $('bossbox').hidden = true;
+  if (dailySkinSave) { skinId = dailySkinSave; dailySkinSave = null; }
   setTimeout(() => { if (state === 'dead') show('dead', true); }, 1100);
 }
 
@@ -1074,7 +1527,8 @@ window.addEventListener('keydown', e => {
   if (state === 'levelup' && /^Digit[1-4]$/.test(e.code)) choose(+e.code.slice(5) - 1);
   if (e.code === 'Enter' && !subOpen()) {
     if (state === 'menu' && !$('menu').hidden) askStart();
-    else if (state === 'dead' && !$('dead').hidden) start(false);
+    else if (state === 'dead' && !$('dead').hidden) start(false, mode);
+    else if (state === 'shop' && !$('shop').hidden) closeShop();
     else if (tut === TUT.length - 1) endTutorial(true);
   }
   if (act === 'up' || act === 'down' || act === 'left' || act === 'right') ptr.active = false;
@@ -1097,27 +1551,34 @@ cv.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
 
 function blurFocus() { const a = document.activeElement; if (a && a.blur) a.blur(); }
-function subOpen() { return !$('logbook').hidden || !$('keys').hidden || !$('box').hidden || !$('code').hidden; }
+const SUBS = ['logbook', 'keys', 'box', 'code', 'modes', 'talents', 'pets', 'stats', 'settings'];
+function subOpen() { return SUBS.some(id => !$(id).hidden); }
 function togglePause() {
   if (subOpen()) return;
   if (state === 'play') { state = 'pause'; disarmEnd(); show('pause', true); }
   else if (state === 'pause') { state = 'play'; show('pause', false); blurFocus(); }
 }
-function start(tutorial) {
-  initAudio(); reset();
-  ['menu', 'dead', 'pause', 'levelup', 'tutAsk', 'logbook', 'keys', 'box', 'code'].forEach(id => show(id, false));
+function start(tutorial, m) {
+  initAudio();
+  mode = tutorial ? 'normal' : (m || 'normal');
+  tut = tutorial ? 0 : -1; tutData = { dist: 0, kills: 0, stepT: 0 };
+  if (dailySkinSave) { skinId = dailySkinSave; dailySkinSave = null; }
+  if (mode === 'daily') { dailySkinSave = skinId; skinId = dailyCfg().skin; }
+  reset();
+  ['menu', 'dead', 'pause', 'levelup', 'tutAsk', 'logbook', 'keys', 'box', 'code', 'shop', 'modes', 'talents', 'pets', 'stats', 'settings'].forEach(id => show(id, false));
   $('hud').hidden = false;
   state = 'play';
-  tut = tutorial ? 0 : -1; tutData = { dist: 0, kills: 0, stepT: 0 };
   $('coach').hidden = !tutorial;
   if (tutorial) tutShow();
-  else if (startWorld > 1) {
+  else if (mode === 'survival') { waveT = 2; }
+  else if (mode === 'bossrush') { gateCleared = 999; rushWait = 2; giveLevels(8); }
+  else if (startWorld > 1 && mode !== 'daily') {
     // Direkt in einer späteren Welt starten: frühere Bosse gelten als besiegt, dafür gibt es Erfahrung für Mutationen
     const wi = startWorld - 1; depth = worldStart(wi); gateCleared = wi - 1; P.skipStart = startWorld;
-    let lv = P.lvl, nx = P.next, tot = 0;
-    for (let k = 0; k < wi * 3; k++) { tot += nx; lv++; nx = Math.floor(7 + lv * 3 + lv * lv * .3); }
-    P.xp = tot;
+    giveLevels(wi * 3);
   }
+  P.pendingPicks = tutorial ? 0 : (P.startPicks || 0);
+  if (!tutorial) { life.skinRuns = life.skinRuns || {}; life.skinRuns[skinId] = (life.skinRuns[skinId] || 0) + 1; }
   blurFocus();
 }
 function askStart() {
@@ -1145,20 +1606,26 @@ function endRun() {
   $('deadTitle').textContent = F('Tauchgang beendet bei {0} m', Math.floor(depth));
 }
 function toMenu() {
-  ['dead', 'pause', 'levelup', 'tutAsk'].forEach(id => show(id, false));
-  state = 'menu'; tut = -1; $('coach').hidden = true; $('hud').hidden = true;
+  ['dead', 'pause', 'levelup', 'tutAsk', 'shop'].forEach(id => show(id, false));
+  state = 'menu'; tut = -1; mode = 'normal'; $('coach').hidden = true; $('hud').hidden = true;
+  if (dailySkinSave) { skinId = dailySkinSave; dailySkinSave = null; }
   reset(); refreshMenu(); show('menu', true);
 }
 function openSub(id, from) {
   backTo = from; show(from, false);
   if (id === 'logbook') renderLog();
   if (id === 'keys') { capturing = null; renderBinds(); }
+  if (id === 'modes') renderModes();
+  if (id === 'talents') renderTalents();
+  if (id === 'pets') renderPets();
+  if (id === 'stats') renderStats();
+  if (id === 'settings') renderSettings();
   if (id === 'box') { spin = null; $('reveal').hidden = true; $('reel').hidden = true; $('skipBtn').hidden = true; $('orb').hidden = false; $('orb').className = 'orb'; $('orb').style.boxShadow = ''; renderBox(); }
   show(id, true);
 }
 function closeSub() {
   if (spin && !spin.done) finishSpin();
-  capturing = null; show('logbook', false); show('keys', false); show('box', false); show('code', false);
+  capturing = null; SUBS.forEach(id => show(id, false));
   if (backTo) show(backTo, true);
   refreshMenu();
 }
@@ -1188,7 +1655,7 @@ function unlock(id) {
 }
 function checkAch() {
   if (P && P.god && state !== 'menu') return;
-  if (tut < 0 && state !== 'menu') {
+  if (tut < 0 && state !== 'menu' && diving()) {
     const d = Math.floor(depth);
     [[150, 'd150'], [400, 'd400'], [800, 'd800'], [1400, 'd1400'], [2200, 'd2200'], [5000, 'd5000'], [10000, 'd10000']].forEach(([m, id]) => { if (d >= m) unlock(id); });
     if (kills >= 100) unlock('k100');
@@ -1208,6 +1675,9 @@ function checkAch() {
     if (zoneIdx >= 8 && !P.skipStart) unlock('noskip');
     if (d >= 20000) unlock('d20000');
     if (kills >= 2500) unlock('k2500r');
+    if (P.relics.length >= 5) unlock('relic5');
+    if (P.curses.length >= 3) unlock('curse3');
+    if (mode === 'hardcore' && zoneIdx >= 4 && !P.skipStart) unlock('hard5');
     if (UPG.every(u => (P.ups[u.id] || 0) >= 1)) unlock('allmut');
   }
   if (life.kills >= 1000) unlock('k1000');
@@ -1215,6 +1685,19 @@ function checkAch() {
   if (life.kills >= 50000) unlock('k50000');
   if ((life.pearlsTotal || 0) >= 500) unlock('pearl500');
   if ((life.pearlsTotal || 0) >= 1000) unlock('pearl1000');
+  if ((life.chests || 0) >= 1) unlock('relic1');
+  if ((life.shopBuys || 0) >= 10) unlock('shop10');
+  if ((life.minis || 0) >= 10) unlock('mini10');
+  if ((life.secrets || 0) >= 1) unlock('secret');
+  if ((life.dailies || 0) >= 1) unlock('daily1');
+  if ((life.dailies || 0) >= 7) unlock('daily7');
+  if ((life.rushDone || 0) >= 1) unlock('rush');
+  if (mbest.wave >= 20) unlock('surv20');
+  if (prestigeMax >= 1) unlock('prest1');
+  if (prestigeMax >= 3) unlock('prest3');
+  if (TALENTS.every(tt => tl(tt.id) >= tt.max)) unlock('talent');
+  if (PETS.every(pp => ownedPets.has(pp.id))) unlock('pets');
+  if (SETS.filter(setDone).length >= 3) unlock('sets3');
   if (['kelp', 'coralskin', 'lava', 'rime', 'comet', 'nova'].every(id => skinStar(id) >= 1)) unlock('newbox');
   if (skinStar('nova') >= 3) unlock('nova3');
   if ((life.boxes || 0) >= 50) unlock('box50');
@@ -1295,6 +1778,7 @@ function applySkin(p) {
 }
 function dropPearl(x, y) { if (P && P.god) return; orbs.push({ x, y, vx: rand(-60, 60), vy: rand(-60, 60), val: 0, col: '#ffd9ef', pearl: true, age: 0 }); }
 function gotPearl() {
+  if (mode === 'hardcore') { pearls++; runPearls++; }
   pearls++; runPearls++; store.set('pearls', pearls); life.pearlsTotal = (life.pearlsTotal || 0) + 1; saveLife(); checkAch();
   burst(P.x, P.y, '#ff9fd0', 16, 160);
   arp([784, 1047, 1319], 60, 'sine', .06);
@@ -1501,7 +1985,7 @@ function redeem() {
 }
 
 /* ---------- Logbuch ---------- */
-const LOG_TABS = [['creatures', T('Kreaturen')], ['zones', T('Zonen')], ['bosses', T('Bosse')], ['events', T('Ereignisse')], ['ach', T('Erfolge')], ['skins', T('Skins')]];
+const LOG_TABS = [['creatures', T('Kreaturen')], ['zones', T('Zonen')], ['bosses', T('Bosse')], ['events', T('Ereignisse')], ['ach', T('Erfolge')], ['skins', T('Skins')], ['sets', T('Skin-Sets')]];
 function logEntries(tab) {
   if (tab === 'creatures') return Object.keys(TYPES).map(k => ({ img: ['c', k], ok: discovered.has('e:' + k), name: TYPES[k].name, info: INFO[k], hint: F('Taucht ab {0} m auf', TYPES[k].at), col: TYPES[k].col }));
   if (tab === 'zones') return ZONES.map(z => ({ ok: discovered.has('z:' + z.key), name: z.name, info: ZONE_INFO[z.key] + F(' Ab {0} m.', z.at), hint: F('Ab {0} m', z.at), col: z.glow }))
@@ -1550,6 +2034,19 @@ function renderLog() {
     tabs.appendChild(b);
   });
   const grid = $('logGrid'); grid.textContent = '';
+  if (logTab === 'sets') {
+    const nd = SETS.filter(setDone).length;
+    $('logSummary').textContent = F('{0} von {1} Sets vollständig. Ein vollständiges Set gibt einen dauerhaften Bonus, egal welchen Skin du trägst.', nd, SETS.length);
+    SETS.forEach(st => {
+      const done = setDone(st), d = el('div', 'entry setcard' + (done ? ' done' : ''));
+      d.appendChild(el('strong', '', st.name + (done ? ' ✓' : '')));
+      const sw = el('div', 'sw'); st.skins.forEach(id => { const k = skinById(id), x = skinSwatch(k); if (skinStar(id) < 1) x.style.filter = 'grayscale(1) brightness(.45)'; sw.appendChild(x); }); d.appendChild(sw);
+      d.appendChild(el('span', '', st.skins.map(id => skinById(id).name + (skinStar(id) >= 1 ? ' ✓' : '')).join(', ')));
+      d.appendChild(el('span', 'ab' + (done ? ' on' : ''), F('Bonus: {0}', st.desc)));
+      grid.appendChild(d);
+    });
+    return;
+  }
   if (logTab === 'skins') {
     // Admin-Skin bleibt unsichtbar, bis er freigeschaltet ist
     const shown = SKINS.filter(k => k.rar !== 'admin' || skinUnlocked(k.id));
@@ -1595,6 +2092,112 @@ function renderLog() {
     d.appendChild(el('span', '', x.ok || x.always ? x.info : x.hint));
     grid.appendChild(d);
   });
+}
+
+
+/* ---------- Spielmodi, Talente, Haustiere, Statistik, Einstellungen ---------- */
+const fmtTime = sec => { sec = Math.floor(sec || 0); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = sec % 60; return h ? h + ' h ' + m + ' min' : m + ':' + String(s2).padStart(2, '0'); };
+function renderModes() {
+  const g = $('modeGrid'); g.textContent = '';
+  MODES.forEach(md => {
+    const c = el('div', 'mode'); c.appendChild(el('strong', '', md.name)); c.appendChild(el('span', '', md.desc));
+    let best = '';
+    if (md.id === 'normal') best = F('Rekord: {0} m', best0());
+    if (md.id === 'hardcore') best = F('Rekord: {0} m', mbest.hard);
+    if (md.id === 'bossrush') best = mbest.rushTime ? F('Bestzeit: {0}', fmtTime(mbest.rushTime)) : T('Noch nicht geschafft');
+    if (md.id === 'survival') best = F('Beste Welle: {0}', mbest.wave);
+    if (md.id === 'daily') {
+      const cfg = dailyCfg(), dd = dailyToday(), sk = skinById(cfg.skin), rl = RELICS.find(r => r.id === cfg.relic);
+      const mods = cfg.mods.slice(1, 4).map(id => MODS.find(m => m.id === id).name).join(', ');
+      c.appendChild(el('span', '', F('Heute: Skin {0} (★2), Start-Relikt {1}. Welt 2 bis 4: {2}.', sk.name, rl.name, mods)));
+      best = F('Heute bestes Ergebnis: {0} m', dd.best) + ' · ' + (dd.done ? T('Belohnung abgeholt') : T('Belohnung offen: 15 Perlen'));
+    }
+    if (best) c.appendChild(el('span', 'best', best));
+    const b = el('button', 'btn', T('Starten')); b.type = 'button';
+    b.addEventListener('click', () => { closeSub(); show('menu', false); if (md.id === 'normal') askStart(); else start(false, md.id); });
+    c.appendChild(b); g.appendChild(c);
+  });
+}
+function best0() { return best; }
+function renderTalents() {
+  $('talPearls').textContent = F('{0} Perlen', pearls);
+  const g = $('talGrid'); g.textContent = '';
+  TAL_BRANCH.forEach((bn, bi) => {
+    const col = el('div', 'talcol'); col.appendChild(el('h3', '', bn));
+    TALENTS.filter(tt => tt.br === bi).forEach(tt => {
+      const l = tl(tt.id), c = el('div', 'tal' + (l >= tt.max ? ' max' : ''));
+      c.appendChild(el('strong', '', tt.name));
+      const dots = el('div', 'dots'); for (let i = 0; i < tt.max; i++) dots.appendChild(el('i', i < l ? 'on' : '')); c.appendChild(dots);
+      c.appendChild(el('span', '', tt.desc));
+      const cost = l < tt.max ? tt.cost[l] : 0;
+      const b = el('button', 'btn2 sm', l >= tt.max ? T('Maximal') : F('Kaufen ({0} Perlen)', cost)); b.type = 'button';
+      b.disabled = l >= tt.max || pearls < cost;
+      b.addEventListener('click', () => { if (tl(tt.id) >= tt.max || pearls < cost) return; pearls -= cost; store.set('pearls', pearls); talents[tt.id] = l + 1; store.set('talents', talents); tone(880, .15, 'sine', .06, 1.5); checkAch(); renderTalents(); });
+      c.appendChild(b); col.appendChild(c);
+    });
+    g.appendChild(col);
+  });
+}
+function resetTalents() {
+  let back = 0;
+  TALENTS.forEach(tt => { for (let i = 0; i < tl(tt.id); i++) back += tt.cost[i]; delete talents[tt.id]; });
+  if (!back) return;
+  pearls += back; store.set('pearls', pearls); store.set('talents', talents);
+  toast(T('Talente zurückgesetzt'), F('{0} Perlen zurückerhalten', back), 'gold'); renderTalents();
+}
+function petCanvas(id) {
+  const c = document.createElement('canvas'); c.width = 220; c.height = 160; c.className = 'petcv';
+  const g = c.getContext && c.getContext('2d'); if (!g) return c;
+  const prev = ctx; ctx = g;
+  try { g.setTransform(2, 0, 0, 2, 0, 0); drawPet(id, 55, 40, 1.2, 2.2); } catch (e) { /* optional */ }
+  ctx = prev; return c;
+}
+function renderPets() {
+  $('petPearls').textContent = F('{0} Perlen', pearls);
+  const g = $('petGrid'); g.textContent = '';
+  const none = el('div', 'entry petc' + (petId === 'none' ? ' done' : '')); none.appendChild(el('strong', '', T('Ohne Haustier'))); none.appendChild(el('span', '', T('Allein tauchen.')));
+  const nb = el('button', 'btn2 sm', petId === 'none' ? T('Aktiv') : T('Auswählen')); nb.type = 'button'; nb.disabled = petId === 'none';
+  nb.addEventListener('click', () => { petId = 'none'; store.set('pet', petId); reset(); renderPets(); }); none.appendChild(nb); g.appendChild(none);
+  PETS.forEach(pp => {
+    const own = ownedPets.has(pp.id), c = el('div', 'entry petc' + (petId === pp.id ? ' done' : '') + (own ? '' : ' locked'));
+    c.appendChild(petCanvas(pp.id)); c.appendChild(el('strong', '', pp.name)); c.appendChild(el('span', '', pp.desc));
+    const b = el('button', 'btn2 sm', own ? (petId === pp.id ? T('Aktiv') : T('Auswählen')) : F('Kaufen ({0} Perlen)', pp.cost)); b.type = 'button';
+    b.disabled = own ? petId === pp.id : pearls < pp.cost;
+    b.addEventListener('click', () => {
+      if (!ownedPets.has(pp.id)) { if (pearls < pp.cost) return; pearls -= pp.cost; store.set('pearls', pearls); ownedPets.add(pp.id); store.set('pets', Array.from(ownedPets)); toast(F('Neues Haustier: {0}', pp.name), pp.desc, 'gold'); checkAch(); }
+      petId = pp.id; store.set('pet', petId); reset(); renderPets();
+    });
+    c.appendChild(b); g.appendChild(c);
+  });
+}
+function topKey(o) { let k = null, v = 0; for (const x in (o || {})) if (o[x] > v) { v = o[x]; k = x; } return k; }
+function renderStats() {
+  const g = $('statGrid'); g.textContent = '';
+  const fav = topKey(life.skinRuns), dead = topKey(life.deathBy), mut = topKey(life.mutPicks), mu = UPG.find(u => u.id === mut);
+  const dd = dailyToday();
+  [[fmtTime(life.playTime), T('Gesamtspielzeit')], [life.runs || 0, T('Tauchgänge')], [(life.kills || 0).toLocaleString(), T('Besiegte Gegner')],
+   [life.bossKills || 0, T('Besiegte Bosse')], [life.minis || 0, T('Besiegte Mini-Bosse')], [best + ' m', T('Rekordtiefe')], [bestKills, T('Kill-Rekord')],
+   [Math.round(life.meters || 0).toLocaleString() + ' m', T('Getauchte Meter insgesamt')], [life.pearlsTotal || 0, T('Gesammelte Perlen')], [life.boxes || 0, T('Geöffnete Luckyboxen')],
+   [life.relicsTotal || 0, T('Gefundene Relikte')], [life.chests || 0, T('Geöffnete Truhen')], [life.secrets || 0, T('Geheime Räume')], [life.shopBuys || 0, T('Käufe beim Händler')],
+   [fav ? skinById(fav).name : '–', T('Meistgespielter Skin')], [dead ? srcName(dead) : '–', T('Tödlichster Gegner')], [mu ? mu.name : '–', T('Lieblingsmutation')],
+   [mbest.rushTime ? fmtTime(mbest.rushTime) : '–', T('Boss-Rush Bestzeit')], [mbest.wave, T('Überleben: beste Welle')], [mbest.hard + ' m', T('Hardcore-Rekord')],
+   [life.dailies || 0, T('Geschaffte Tagesaufgaben')], [prestigeMax ? '★' + prestigeMax : '–', T('Prestige')], [achieved.size + ' / ' + ACH.length, T('Erfolge')], [discovered.size + ' / ' + LOG_TOTAL, T('Logbuch-Einträge')]
+  ].forEach(([v, l]) => { const c = el('div', 'stat'); c.appendChild(el('strong', '', String(v))); c.appendChild(el('span', '', l)); g.appendChild(c); });
+}
+const touchDev = ('ontouchstart' in window) || ((navigator.maxTouchPoints || 0) > 0);
+function touchBtnOn() { return settings.touch === 'on' || (settings.touch === 'auto' && touchDev); }
+function saveSettings() { store.set('settings', settings); if (master) master.gain.value = muted ? 0 : .5 * settings.vol / 100; }
+function renderSettings() {
+  const L = $('setList'); L.textContent = '';
+  const row = (label, node) => { const r = el('div', 'setrow'); r.appendChild(el('b', '', label)); r.appendChild(node); L.appendChild(r); };
+  const seg = (opts, cur, fn) => { const d = el('div', 'seg'); opts.forEach(([v, lab]) => { const b = el('button', 'btn2 sm' + (v === cur ? ' on' : ''), lab); b.type = 'button'; b.addEventListener('click', () => { fn(v); saveSettings(); renderSettings(); }); d.appendChild(b); }); return d; };
+  row(T('Bildschirmwackeln'), seg([[true, T('An')], [false, T('Aus')]], settings.shake, v => { settings.shake = v; }));
+  row(T('Partikel'), seg([['many', T('Viel')], ['normal', T('Normal')], ['few', T('Wenig')]], settings.parts, v => { settings.parts = v; }));
+  const vw = el('div', 'seg'), rg = document.createElement('input'), vl = el('span', 'muted', settings.vol + ' %');
+  rg.type = 'range'; rg.min = 0; rg.max = 100; rg.step = 5; rg.value = settings.vol;
+  rg.addEventListener('input', () => { settings.vol = +rg.value; vl.textContent = settings.vol + ' %'; saveSettings(); initAudio(); tone(660, .08, 'sine', .05); });
+  vw.appendChild(rg); vw.appendChild(vl); row(T('Lautstärke'), vw);
+  row(T('Sprint-Knopf (Touch)'), seg([['auto', T('Automatisch')], ['on', T('An')], ['off', T('Aus')]], settings.touch, v => { settings.touch = v; }));
 }
 
 /* ---------- Tastenbelegung ---------- */
@@ -1688,7 +2291,22 @@ $('tutYes').addEventListener('click', () => { store.set('tutSeen', true); start(
 $('tutNo').addEventListener('click', () => { store.set('tutSeen', true); start(false); });
 $('coachSkip').addEventListener('click', () => endTutorial(false));
 $('coachGo').addEventListener('click', () => endTutorial(true));
-$('againBtn').addEventListener('click', () => start(false));
+$('againBtn').addEventListener('click', () => start(false, mode));
+$('modesBtn').addEventListener('click', () => openSub('modes', 'menu'));
+$('modesBack').addEventListener('click', closeSub);
+$('talentBtn').addEventListener('click', () => openSub('talents', 'menu'));
+$('talBack').addEventListener('click', closeSub);
+$('talReset').addEventListener('click', resetTalents);
+$('petBtn').addEventListener('click', () => openSub('pets', 'menu'));
+$('petBack').addEventListener('click', closeSub);
+$('statsBtn').addEventListener('click', () => openSub('stats', 'menu'));
+$('statsBack').addEventListener('click', closeSub);
+$('setBtn').addEventListener('click', () => openSub('settings', 'menu'));
+$('pSetBtn').addEventListener('click', () => openSub('settings', 'pause'));
+$('setBack').addEventListener('click', closeSub);
+$('shopGo').addEventListener('click', closeShop);
+$('prestBtn').addEventListener('click', () => { prestigeSel = prestigeSel >= prestigeMax ? 0 : prestigeSel + 1; store.set('prestigeSel', prestigeSel); refreshMenu(); });
+$('dashBtn').addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); dash(); });
 $('dMenuBtn').addEventListener('click', toMenu);
 $('resumeBtn').addEventListener('click', togglePause);
 $('pauseBtn').addEventListener('click', togglePause);
@@ -1724,21 +2342,33 @@ function steer(e, tx, ty, spd, k, dt) {
 }
 function update(dt) {
   runTime += dt;
-  if (tut < 0) {
-    // Am Ende jeder Welt wartet ein Boss. Erst wenn er besiegt ist, geht es tiefer.
-    const zi = getZone(depth).idx, endZ = zoneBounds(depth)[1];
-    depth += dt * 2 * P.depthMul;
-    if (depth >= endZ - .01 && gateCleared < zi) { depth = endZ - .01; if (!boss) spawnBoss(zi); }
+  if (secret) { secret.t -= dt; if (secret.t <= 0) exitSecret(); }
+  if (tut < 0 && !secret) {
+    if (mode === 'survival') { waveT -= dt; if (waveT <= 0) nextWave(); }
+    else if (mode === 'bossrush') {
+      if (rushEndT > 0) { rushEndT -= dt; if (rushEndT <= 0) { die(true); return; } }
+      else if (!boss && rushIdx < BOSSES.length && shopPending <= 0) { rushWait -= dt; if (rushWait <= 0) { depth = worldStart(rushIdx) + 1; spawnBoss(rushIdx); banner(BOSSES[rushIdx].name, F('Boss {0} von {1}', rushIdx + 1, BOSSES.length)); } }
+    } else {
+      // Am Ende jeder Welt wartet ein Boss. Erst wenn er besiegt ist, geht es tiefer.
+      const zi = getZone(depth).idx, endZ = zoneBounds(depth)[1];
+      depth += dt * 2 * P.depthMul;
+      if (depth >= endZ - .01 && gateCleared < zi) { depth = endZ - .01; if (!boss) spawnBoss(zi); }
+      // Mini-Boss in der Mitte jeder Welt
+      if (zoneIdx >= 1 && !miniDone[zoneIdx] && !boss) { const zb = zoneBounds(depth); if (depth > (zb[0] + zb[1]) / 2) { miniDone[zoneIdx] = true; spawnMini(); } }
+    }
   }
+  if (P.pendingPicks > 0 && runTime > .4) { P.pendingPicks--; openLevelUp(false); return; }
 
   // Zone
   const z = getZone(depth);
   if (z.idx !== zoneIdx) {
     const first = zoneIdx < 0;
     zoneIdx = z.idx; zone = z;
-    banner(z.name, first ? T('Du tauchst ab') : F('{0} m unter der Oberfläche', Math.floor(depth)));
+    if (mode !== 'survival' && mode !== 'bossrush') banner(z.name, first ? T('Du tauchst ab') : F('{0} m unter der Oberfläche', Math.floor(depth)));
     discover('z:' + z.key, z.name);
     if (!first) arp([196, 247, 294], 160, 'triangle', .07);
+    setWorldMod(z.idx);
+    if (tut < 0 && !first && diving() && Math.random() < .25) portalT = rand(25, 70);
   }
 
   // Spieler
@@ -1774,6 +2404,8 @@ function update(dt) {
         if (e.t !== 'boss') { const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; e.vx += dx / d * 140; e.vy += dy / d * 140; }
       }
     }
+    if (P.pulseSpores) { const a0 = Math.random() * TAU; for (let i = 0; i < P.pulseSpores; i++) { const a = a0 + i / P.pulseSpores * TAU; spores.push({ x: P.x, y: P.y, vx: Math.cos(a) * 380, vy: Math.sin(a) * 380, tg: null, life: 1 }); } }
+    P.pulseN++; if (P.echo && P.pulseN % 3 === 0) P.pulseT = .18;
     tone(300, .2, 'sine', .035, .6);
   }
 
@@ -1972,8 +2604,14 @@ function update(dt) {
     if (quakeT <= 0) { quakeT = .55; hazards.push({ k: 'rock', x: P.x + P.vx * .7 + rand(-240, 240), y: P.y + P.vy * .7 + rand(-180, 180), r: 46, t: 0 }); shake = Math.max(shake, 3); }
   }
   for (const h of hazards) {
-    h.t += dt;
-    if (h.k === 'rock') {
+    h.t += dt; curSrc = h.src || 'env';
+    if (h.k === 'vortex') {
+      h.life -= dt; if (h.life <= 0) h.dead = true;
+      const vd = Math.hypot(h.x - P.x, h.y - P.y) || 1;
+      if (vd < h.r) { P.x += (h.x - P.x) / vd * 55 * dt; P.y += (h.y - P.y) / vd * 55 * dt; }
+      h.tick = (h.tick || 0) - dt; const hit = h.tick <= 0; if (hit) h.tick = .4;
+      for (const e of enemies) { if (e.dead || e.t === 'boss') continue; const ed = Math.hypot(h.x - e.x, h.y - e.y) || 1; if (ed < h.r) { e.x += (h.x - e.x) / ed * 150 * dt; e.y += (h.y - e.y) / ed * 150 * dt; if (hit && ed < 50) hitEnemy(e, P.pulseDmg * .5); } }
+    } else if (h.k === 'rock') {
       if (!h.hit && h.t >= 1) {
         h.hit = true; burst(h.x, h.y, '#c9b8a0', 22, 220); shake = Math.max(shake, 7); tone(90, .3, 'triangle', .08, .5);
         if (d2(h.x, h.y, P.x, P.y) < (h.r + P.r) ** 2) hurtPlayer(16 * (1 + depth / 1200));
@@ -2014,13 +2652,13 @@ function update(dt) {
       if (d2(h.x, h.y, P.x, P.y) < h.r * h.r) P.slimed = .25;
     }
   }
-  hazards = hazards.filter(h => !h.dead);
+  hazards = hzWrap(hazards.filter(h => !h.dead));
   P.slimed = Math.max(0, (P.slimed || 0) - dt);
 
   // Gegner spawnen
   spawnT -= dt;
-  if (spawnT <= 0 && tut < 0 && !activeEv.calm) {
-    spawnT = Math.max(.14, (runTime < 25 ? 1.5 : 1.1) / (1 + depth / 220));
+  if (spawnT <= 0 && tut < 0 && !activeEv.calm && !secret) {
+    spawnT = Math.max(.14, (runTime < 25 ? 1.5 : 1.1) / (1 + depth / 220)) / ((P.hunted ? 1.4 : 1) * (modHas('swarm') ? 1.35 : 1)) * (mode === 'bossrush' ? 3 : 1);
     if (enemies.length < 220) { const [x, y] = ringPos(), k = pickType(); spawnEnemy(k, x, y); if (k === 'shrimp') for (let i = 0; i < 3; i++) spawnEnemy('shrimp', x + rand(-30, 30), y + rand(-30, 30)); }
   }
 
@@ -2028,7 +2666,8 @@ function update(dt) {
   const sm = activeEv.frenzy ? 1.4 : 1, far = Math.hypot(W, H) * .9 + 300;
   for (const e of enemies) {
     if (e.dead) continue;
-    e.flash -= dt; e.orbHit -= dt;
+    curSrc = e.t === 'boss' ? 'b:' + e.def.key : e.t;
+    e.flash -= dt; e.orbHit -= dt; e.petHit = (e.petHit || 0) - dt;
     if (e.chill > 0) e.chill -= dt;
     if (e.frozen > 0) { e.frozen -= dt; e.vx = 0; e.vy = 0; continue; }
     e.tm -= dt;
@@ -2127,7 +2766,7 @@ function update(dt) {
       case 'boss': updateBoss(e, dt); break;
       default: steer(e, P.x, P.y, e.spd * sm, 2, dt);
     }
-    const mv = (P.slowAura && e.t !== 'boss' && d2(e.x, e.y, P.x, P.y) < P.pulseR * P.pulseR ? 1 - P.slowAura : 1) * (e.chill > 0 ? .5 : 1);
+    const mv = (P.slowAura && e.t !== 'boss' && d2(e.x, e.y, P.x, P.y) < P.pulseR * P.pulseR ? 1 - P.slowAura : 1) * (e.chill > 0 ? .5 : 1) * (P.timeSlow || 1);
     e.x += (e.vx * mv + cur.x * .6) * dt; e.y += (e.vy * mv + cur.y * .6) * dt;
 
     // Berührung
@@ -2141,9 +2780,11 @@ function update(dt) {
     if (e.t === 'boss' && d2(e.x, e.y, P.x, P.y) > (far * 1.3) ** 2) { const [x, y] = ringPos(90); e.x = x; e.y = y; }
   }
   enemies = enemies.filter(e => !e.dead);
+  curSrc = 'env';
 
   // Gegner-Geschosse
   for (const p of eproj) {
+    curSrc = p.src || 'env';
     p.life -= dt; p.x += (p.vx + cur.x * .5) * dt; p.y += (p.vy + cur.y * .5) * dt;
     const rr = p.r + P.r * .7;
     if (d2(p.x, p.y, P.x, P.y) < rr * rr) { if (hurtPlayer(p.dmg) && p.slow) P.slimed = Math.max(P.slimed || 0, p.slow); p.life = 0; }
@@ -2190,12 +2831,40 @@ function update(dt) {
     if (g.life <= 0) { golden = null; toast(T('Die Goldqualle ist entkommen'), '', 'bad'); }
   }
 
+  curSrc = 'env';
+  // Kettenreaktion
+  if (pboom.length) { const L = pboom; pboom = []; L.forEach(b => { fx.push({ k: 'ring', x: b.x, y: b.y, r: 70, t: 0, d: .3, col: '#ffb35a' }); for (const e of enemies) if (!e.dead && d2(e.x, e.y, b.x, b.y) < (70 + e.r) ** 2) hitEnemy(e, P.pulseDmg * .3); }); }
+  // Truhen, Portale und Ausgänge
+  if (tut < 0 && !secret && mode !== 'bossrush') { chestT -= dt; if (chestT <= 0) { chestT = rand(70, 110); const a = Math.random() * TAU; items.push({ k: 'chest', x: P.x + Math.cos(a) * 360, y: P.y + Math.sin(a) * 360, life: 25, ph: 0 }); toast(T('Eine Truhe ist aufgetaucht'), T('Schwimm hin, um ein Relikt zu wählen.'), 'gold'); } }
+  if (portalT > 0 && !boss && !secret) { portalT -= dt; if (portalT <= 0) { const a = Math.random() * TAU; items.push({ k: 'portal', x: P.x + Math.cos(a) * 380, y: P.y + Math.sin(a) * 380, life: 20, ph: 0 }); toast(T('Ein seltsames Portal'), T('Wohin es wohl führt?'), 'new'); } }
+  for (const it of items) {
+    it.life -= dt; it.ph += dt;
+    if (d2(it.x, it.y, P.x, P.y) < (P.r + 24) ** 2) {
+      it.dead = true;
+      if (it.k === 'chest') { burst(it.x, it.y, '#ffd76a', 30, 220); life.chests = (life.chests || 0) + 1; saveLife(); openRelicPick(); }
+      else if (it.k === 'portal') enterSecret();
+      else if (it.k === 'exit') exitSecret();
+    } else if (it.life <= 0) it.dead = true;
+  }
+  items = items.filter(i => !i.dead);
+  if (state !== 'play') return;
+  // Haustier
+  if (pet) updatePet(dt);
+  // Wetter
+  if (activeEv.bubblestorm && Math.random() < dt * 3) orbs.push({ x: P.x + rand(-300, 300), y: P.y + rand(150, 320), vx: rand(-10, 10), vy: -rand(40, 70), val: 0, col: '#bfefff', bubble: true, age: 0 });
+  if (activeEv.flash) { flashCd -= dt; if (flashCd <= 0) { flashCd = 2.5; flashA = 1; tone(1800, .25, 'square', .03, .3); for (const e of enemies) if (!e.dead && Math.abs(e.x - P.x) < W / 2 + 40 && Math.abs(e.y - P.y) < H / 2 + 40) { if (e.t !== 'boss') e.frozen = Math.max(e.frozen || 0, 1); hitEnemy(e, P.pulseDmg * .5); } } }
+  // Blutmond und Hardcore
+  if (P.bleed) P.hp = Math.max(1, P.hp - P.bleed * dt);
+  if (P.noHeal) { if (P.hp > P.hpCap) P.hp = P.hpCap; P.hpCap = Math.min(P.hpCap, P.hp); }
+  // Händler
+  if (shopPending > 0) { shopPending -= dt; if (shopPending <= 0) { openShop(); return; } }
+
   // Ereignisse
-  if (tut < 0) eventT -= dt;
-  if (eventT <= 0) { eventT = rand(30, 48); triggerEvent(); }
+  if (tut < 0 && !secret && mode !== 'bossrush') eventT -= dt;
+  if (eventT <= 0) { eventT = modHas('storm') ? rand(15, 24) : rand(30, 48); if (!secret) triggerEvent(); }
   for (const id in activeEv) {
     activeEv[id] -= dt;
-    if (activeEv[id] <= 0) { delete activeEv[id]; if (id === 'current') curT = { x: 0, y: 0 }; }
+    if (activeEv[id] <= 0) { delete activeEv[id]; if (id === 'current' || id === 'bubblestorm') curT = { x: modCur.x, y: modCur.y }; }
   }
   const cf = 1 - Math.exp(-dt * 1.5);
   cur.x += (curT.x - cur.x) * cf; cur.y += (curT.y - cur.y) * cf;
@@ -2382,7 +3051,8 @@ function ambient(dt) {
   t += dt;
   const f = 1 - Math.exp(-dt * .6);
   bgTop = mix(bgTop, zone.top, f); bgBot = mix(bgBot, zone.bot, f); raysA = lerp(raysA, zone.rays, f);
-  darkA = lerp(darkA, activeEv.dark && state !== 'menu' ? 1 : 0, 1 - Math.exp(-dt * 2));
+  darkA = lerp(darkA, (activeEv.dark || modHas('dark') || (P && P.blind)) && state !== 'menu' ? 1 : 0, 1 - Math.exp(-dt * 2));
+  flashA = Math.max(0, flashA - dt * 2.2);
   frenzyA = lerp(frenzyA, activeEv.frenzy && state !== 'menu' ? 1 : 0, 1 - Math.exp(-dt * 3));
   const drift = state === 'menu' ? 1 : 0;
   for (const m of motes) { m.y -= (6 + 16 * m.z) * dt; m.x += (cur.x * .5 * m.z + drift * 4) * dt; m.y += cur.y * .5 * m.z * dt; }
@@ -2397,7 +3067,7 @@ function ambient(dt) {
 
 /* ---------- Zeichnen ---------- */
 function render() {
-  const sk = reduceMotion ? 0 : shake;
+  const sk = reduceMotion || !settings.shake ? 0 : shake;
   const ox = W / 2 - camX + rand(-sk, sk) * .5, oy = H / 2 - camY + rand(-sk, sk) * .5;
   ctx.globalCompositeOperation = 'source-over';
 
@@ -2510,6 +3180,28 @@ function render() {
     if (!on(sx, sy, 0)) edgeArrow(sx, sy, '#ffd76a');
   }
 
+  // Truhen und Portale
+  for (const it of items) {
+    const sx = it.x + ox, sy = it.y + oy;
+    if (!on(sx, sy, 60)) { if (it.k !== 'exit' || true) edgeArrow(sx, sy, it.k === 'chest' ? '#ffd76a' : it.k === 'portal' ? '#b58cff' : '#ffe9a8'); continue; }
+    const blinkOut = it.life < 5 && Math.floor(t * 6) % 2 === 0;
+    if (it.k === 'chest') {
+      glow(sx, sy, 60, '#ffd76a', .55 + .2 * Math.sin(it.ph * 4));
+      ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = blinkOut ? .5 : 1;
+      const bob = Math.sin(it.ph * 2) * 3;
+      ctx.fillStyle = '#8a5a2a'; ctx.fillRect(sx - 16, sy - 8 + bob, 32, 20);
+      ctx.fillStyle = '#a8703a'; ctx.beginPath(); ctx.moveTo(sx - 16, sy - 8 + bob); ctx.quadraticCurveTo(sx, sy - 24 + bob, sx + 16, sy - 8 + bob); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ffd76a'; ctx.fillRect(sx - 17, sy - 2 + bob, 34, 4); ctx.fillRect(sx - 3, sy - 5 + bob, 6, 9);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'lighter';
+    } else {
+      const col = it.k === 'portal' ? '#b58cff' : '#ffe9a8';
+      glow(sx, sy, 70, col, .6);
+      ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.globalAlpha = blinkOut ? .4 : .9;
+      for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(sx, sy, 16 + k * 9, it.ph * (2 + k) + k, it.ph * (2 + k) + k + 4.2); ctx.stroke(); }
+      ctx.globalAlpha = 1;
+    }
+  }
+
   // Gegner-Geschosse
   for (const p of eproj) { const sx = p.x + ox, sy = p.y + oy; if (on(sx, sy, 20)) { glow(sx, sy, p.r * 3, p.col, .9); glow(sx, sy, p.r * 1.2, '#ffffff', .7); } }
 
@@ -2589,7 +3281,7 @@ function render() {
     ctx.restore(); ctx.globalCompositeOperation = 'lighter';
   }
   // Sporen
-  for (const s of spores) { const sx = s.x + ox, sy = s.y + oy; glow(sx, sy, 16, P.sporeCol || '#b9ff9e', .9); glow(sx, sy, 5, '#ffffff', .8); }
+  for (const s of spores) { const sx = s.x + ox, sy = s.y + oy; glow(sx, sy, 16, s.col || P.sporeCol || '#b9ff9e', .9); glow(sx, sy, 5, '#ffffff', .8); }
 
   // Spieler
   if (state !== 'dead') {
@@ -2629,6 +3321,9 @@ function render() {
     }
   }
 
+  // Haustier
+  if (pet && state !== 'dead') drawPet(pet.id, pet.x + ox, pet.y + oy, t, 1);
+
   // Partikel
   ctx.globalCompositeOperation = 'lighter';
   for (const p of parts) glow(p.x + ox, p.y + oy, p.r * 3, p.col, Math.max(0, p.life / p.max));
@@ -2647,6 +3342,9 @@ function render() {
     g.addColorStop(0, 'rgba(255,60,90,0)'); g.addColorStop(1, 'rgba(255,60,90,' + (.28 * frenzyA * (.7 + .3 * Math.sin(t * 6))) + ')');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   }
+  // Geheimer Raum und Lichtgewitter
+  if (secret) { ctx.fillStyle = 'rgba(255,215,120,' + (.07 + .03 * Math.sin(t * 3)) + ')'; ctx.fillRect(0, 0, W, H); }
+  if (flashA > .01) { ctx.fillStyle = 'rgba(235,250,255,' + (.55 * flashA) + ')'; ctx.fillRect(0, 0, W, H); }
   // Vignette
   const vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .3, W / 2, H / 2, Math.max(W, H) * .78);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,10,.5)');
@@ -3204,6 +3902,11 @@ function drawEnemy(e, sx, sy, ox, oy) {
     ctx.stroke(); ctx.globalAlpha = 1;
   }
   if (e.elite) { ctx.globalAlpha = .9; ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sx, sy, r * 1.6, 0, TAU); ctx.stroke(); }
+  if (e.mini) {
+    ctx.globalAlpha = 1; crown(sx, sy - r * 1.35, r * .45, r * .4, 3, '#ff6b8b', '#ffd76a');
+    const bw = r * 2.2; ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(sx - bw / 2, sy - r * 1.75, bw, 5);
+    ctx.fillStyle = '#ff6b8b'; ctx.fillRect(sx - bw / 2, sy - r * 1.75, bw * Math.max(0, e.hp / e.max), 5);
+  }
   ctx.globalAlpha = 1;
 }
 
@@ -3224,8 +3927,11 @@ function setText(id, v) { if (hudCache[id] !== v) { hudCache[id] = v; $(id).text
 function setWidth(id, pct) { const v = Math.max(0, Math.min(100, pct)).toFixed(1) + '%'; if (hudCache[id] !== v) { hudCache[id] = v; $(id).style.width = v; } }
 function hud() {
   if (state === 'menu') return;
-  setText('dval', String(Math.floor(depth)));
-  setText('zname', F('Welt {0} · {1}', zone.idx + 1, zone.name));
+  const mm2 = Math.floor(runTime / 60) + ':' + String(Math.floor(runTime % 60)).padStart(2, '0');
+  setText('dval', mode === 'survival' ? String(wave) : mode === 'bossrush' ? mm2 : String(Math.floor(depth)));
+  setText('dunit', mode === 'survival' ? T('Welle') : mode === 'bossrush' ? '' : 'm');
+  const mdl = mode === 'normal' ? '' : MODES.find(x => x.id === mode).name + ' · ';
+  setText('zname', mdl + (mode === 'survival' || mode === 'bossrush' ? zone.name : F('Welt {0} · {1}', zone.idx + 1, zone.name)) + (worldMod ? ' · ' + worldMod.name : '') + (prestigeOn() ? ' · ★' + prestigeSel : ''));
   setText('lvl', String(P.lvl));
   setText('kills', String(kills));
   setText('bestHud', String(Math.max(best, Math.floor(depth))));
@@ -3238,10 +3944,16 @@ function hud() {
   const spOn = !!P.rainbow;
   if (hudCache.spOn !== spOn) { hudCache.spOn = spOn; $('specRow').hidden = !spOn; }
   if (spOn) { const sp = SPECTRUM[P.spec]; setText('specTxt', F('Spektrum: {0}, {1} ({2} s)', sp[0], sp[2], Math.ceil(P.specT))); if (hudCache.spc !== sp[1]) { hudCache.spc = sp[1]; $('specDot').style.background = sp[1]; $('specDot').style.color = sp[1]; } }
+  const tb = touchBtnOn();
+  if (hudCache.tb !== tb) { hudCache.tb = tb; $('dashBtn').hidden = !tb; }
+  if (tb) { const pv = (1 - P.dashT / P.dashCd).toFixed(2); if (hudCache.dbp !== pv) { hudCache.dbp = pv; $('dashBtn').style.setProperty('--p', pv); $('dashBtn').classList.toggle('ready', ready); } }
   if (hudCache.dashReady !== ready) { hudCache.dashReady = ready; $('dashRow').classList.toggle('ready', ready); }
   const zb = zoneBounds(depth), nz = getZone(zb[1] + .01), left = Math.max(0, Math.ceil(zb[1] - depth));
   setWidth('nextb', (depth - zb[0]) / (zb[1] - zb[0]) * 100);
-  setText('nextTxt', boss && gateCleared < zoneIdx && left <= 1 ? F('Besiege {0}, um in die nächste Welt zu kommen', boss.name) : F('Noch {0} m bis {1}', left, discovered.has('z:' + nz.key) ? nz.name : '???'));
+  if (secret) setText('nextTxt', F('Geheimer Raum: noch {0} s', Math.ceil(secret.t)));
+  else if (mode === 'survival') setText('nextTxt', F('Nächste Welle in {0} s', Math.ceil(waveT)));
+  else if (mode === 'bossrush') setText('nextTxt', F('Boss {0} von {1}', Math.min(rushIdx + 1, BOSSES.length), BOSSES.length));
+  else setText('nextTxt', boss && gateCleared < zoneIdx && left <= 1 ? F('Besiege {0}, um in die nächste Welt zu kommen', boss.name) : F('Noch {0} m bis {1}', left, discovered.has('z:' + nz.key) ? nz.name : '???'));
   const soon = left <= 25;
   if (hudCache.soon !== soon) { hudCache.soon = soon; $('nextRow').classList.toggle('soon', soon); }
   setText('pearlHud', String(pearls));

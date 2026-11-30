@@ -25,6 +25,10 @@ Offline: `index.html` herunterladen und im Browser öffnen.
 - [Perlen, Luckybox und Mergen](#perlen-luckybox-und-mergen)
 - [Arctic-Skin und Codes](#arctic-skin-und-codes)
 - [Logbuch](#logbuch)
+- [Relikte, Flüche, Händler und mehr](#relikte-flüche-händler-und-mehr)
+- [Spielmodi](#spielmodi)
+- [Talente, Haustiere, Sets und Prestige](#talente-haustiere-sets-und-prestige)
+- [Statistik, Einstellungen und Komfort](#statistik-einstellungen-und-komfort)
 - [Speicherstand](#speicherstand)
 - [Technik](#technik)
 
@@ -541,10 +545,141 @@ Unentdeckte Einträge erscheinen als **???** mit einem Hinweis, wo man sie finde
 
 ---
 
+## Relikte, Flüche, Händler und mehr
+
+### Truhen und Relikte
+Etwa alle 70 bis 110 Sekunden taucht irgendwo eine **Truhe** auf (ein Pfeil am Bildschirmrand zeigt die Richtung, sie verschwindet nach 25 s). Wer sie erreicht, wählt eines von drei **Relikten**. Relikte sind starke, oft zweischneidige Effekte, die den ganzen Tauchgang gelten:
+
+| Relikt | Wirkung |
+|---|---|
+| Glaskanone | Doppelter Schaden, aber nur halbe maximale Leben |
+| Vampirzahn | Jeder besiegte Gegner heilt 2 Leben |
+| Stachelpanzer | Wer dich berührt, nimmt dreifachen Pulsschaden |
+| Uhrwerk | Sprint lädt doppelt so schnell und löst eine Schockwelle aus |
+| Gierige Perle | Doppelte Perlenchance, aber 25 % mehr erlittener Schaden |
+| Zweites Herz | Einmal wiederbeleben mit 50 % Leben |
+| Kettenreaktion | Besiegte Gegner explodieren |
+| Sturmauge | Jeder Puls verschiesst 4 Sporen in alle Richtungen |
+| Bleiglocke | +60 % maximale Leben, aber 15 % langsamer |
+| Zeitkristall | Alle Gegner 20 % langsamer |
+| Donnerglocke | +50 % Pulsreichweite, Puls 25 % seltener |
+| Goldener Kompass | +50 % Erfahrung |
+| Blutmond | +60 % Schaden, aber −1 Leben pro Sekunde |
+| Echoglocke | Jeder dritte Puls wird sofort wiederholt |
+
+### Fluch-Mutationen
+Ab Stufe 4 kann bei einem Stufenaufstieg eine rote **Fluchkarte** erscheinen. Sie hat einen Nachteil, gibt aber sofort eine Belohnung:
+
+| Fluch | Nachteil | Belohnung |
+|---|---|---|
+| Zerbrechlich | −30 maximale Leben | +4 Perlen |
+| Träge | −15 % Tempo | Ein Relikt nach Wahl |
+| Blind | Dunkelheit für den Rest des Tauchgangs | +60 % Erfahrung |
+| Gejagt | 40 % mehr Gegner | +35 % Schaden |
+| Verletzlich | 30 % mehr erlittener Schaden | Nächste Mutation wirkt doppelt |
+| Gebrandmarkt | Händler verlangt doppelte Preise | +6 Perlen |
+
+### Händler
+Nach jedem Boss erscheint der **Händler**. Bezahlt wird mit Perlen:
+
+| Angebot | Preis | Wirkung |
+|---|---|---|
+| Heiltrank | 2 | Heilt 50 % deiner Leben |
+| Mutation | 3 | Sofort eine Mutation wählen |
+| Relikt | 5 | Eines von drei Relikten wählen |
+| Lebenskristall | 3 | +20 maximale Leben |
+| Reinigung | 4 | Entfernt den neuesten Fluch, die Belohnung bleibt |
+
+Jeder Kauf in derselben Runde macht das gleiche Angebot um 1 Perle teurer.
+
+### Weltmodifikatoren
+Ab Welt 2 bekommt jede Welt mit 60 % Wahrscheinlichkeit einen Modifikator, der oben im HUD steht: **Finsternis**, **Dauerströmung**, **Elitejagd**, **Schwarmzeit**, **Riesenwuchs**, **Hektik**, **Perlenbank** oder **Unwetter** (Ereignisse und Wetter doppelt so oft).
+
+### Mini-Bosse
+In der Mitte jeder Welt taucht ein **Anführer** auf: ein riesiges, zähes Exemplar einer Kreatur der Zone mit Krone und eigener Lebensleiste. Er lässt eine Truhe und eine Perle fallen.
+
+### Geheime Räume
+Manchmal öffnet sich beim Zonenwechsel ein **seltsames Portal**. Wer hineinschwimmt, landet für 22 Sekunden in einem geheimen Raum voller Plankton, Perlen und einer Truhe, ganz ohne Gegner. Über den Ausgang oder nach Ablauf der Zeit geht es zurück.
+
+### Wetter
+Neben den Ereignissen gibt es jetzt Wetter:
+- **Strudel**: Zwei Strudel ziehen alles an, Gegner in der Mitte werden zermalmt.
+- **Blasensturm**: Strömung nach oben und viele heilende Blasen.
+- **Lichtgewitter**: Grelle Blitze lähmen alle Gegner auf dem Bildschirm.
+
+---
+
+## Spielmodi
+
+Über **Spielmodi** im Menü:
+
+| Modus | Beschreibung |
+|---|---|
+| Normal | Der klassische Tauchgang, Welt für Welt mit Boss am Ende |
+| Tägliche Herausforderung | Jeden Tag gleiche Bedingungen: fester Skin, festes Start-Relikt, feste Weltmodifikatoren. Talente, Sets, Haustiere und Prestige zählen nicht. Boss von Welt 3 besiegen = 15 Perlen (einmal pro Tag) |
+| Boss-Rush | Alle 11 Bosse hintereinander mit Zeitmessung, nach jedem Boss kommt der Händler |
+| Überleben | Keine Tiefe, nur immer härtere Wellen. Alle 5 Wellen ein Mini-Boss, alle 10 Wellen ein Boss |
+| Hardcore | Keinerlei Heilung, dafür doppelte Perlen. Eigener Rekord |
+
+Jeder Modus hat seinen eigenen Rekord (Bestzeit, beste Welle, Hardcore-Tiefe).
+
+---
+
+## Talente, Haustiere, Sets und Prestige
+
+### Talente
+Dauerhafte Verbesserungen für Perlen in drei Zweigen. Sie gelten in allen Modi ausser der täglichen Herausforderung. **Zurücksetzen** gibt alle Perlen zurück.
+
+- **Verteidigung**: Vitalität (+10 Leben/Stufe), Panzerung (−3 % Schaden/Stufe), Zweiter Atem (Sprint lädt schneller), Zweite Chance (einmal wiederbeleben)
+- **Angriff**: Kraft (+5 % Schaden/Stufe), Rhythmus (Puls häufiger), Reichweite (+4 % Pulsreichweite/Stufe), Frühstart (zusätzliche Mutationswahl beim Start)
+- **Nutzen**: Flinkheit (+4 % Tempo/Stufe), Magnetismus (+12 % Anziehung/Stufe), Weisheit (+6 % Erfahrung/Stufe), Glück (+10 % Perlenchance/Stufe), Feilschen (Händler billiger)
+
+### Haustiere
+Ein Begleiter schwimmt mit und hilft im Kampf, sein Schaden wächst mit deinem Puls:
+
+| Haustier | Preis | Fähigkeit |
+|---|---|---|
+| Lumi | gratis | Schiesst Lichtblitze auf den nächsten Gegner |
+| Puffi | 10 | Feuert drei Stacheln gefächert |
+| Krabbi | 15 | Zwickt Gegner in der Nähe, +40 % Anziehung |
+| Seepferdchen | 20 | Heilt dich alle 3 Sekunden um 2 Leben |
+| Inky | 25 | Spritzt Tinte, die Gegner verlangsamt |
+| Funki | 30 | Kreist um dich und verbrennt alles, was es berührt |
+
+### Skin-Sets
+Wer alle drei Skins eines Sets besitzt, bekommt dauerhaft einen kleinen Bonus (neuer Reiter **Skin-Sets** im Logbuch):
+
+| Set | Skins | Bonus |
+|---|---|---|
+| Eiszeit | Raureif, Kristall, Glasgeist | +5 % Tempo |
+| Feuer | Glut, Magmaqualle, Phönix | +6 % Schaden |
+| Sternenhimmel | Mitternacht, Sternenstaub, Sternschnuppe | +8 % Erfahrung |
+| Meeresgrund | Perle, Seegras, Koralle | +10 % Perlenchance |
+| Natur | Minze, Giftgrün, Tiefseerose | +15 maximale Leben |
+| Kosmos | Leere, Supernova, Prisma | +6 % Pulsreichweite |
+| Goldrausch | Goldqualle, Sonnenfunke, Polarlicht | +0,5 Leben pro Sekunde |
+
+### Prestige
+Wer den letzten Boss besiegt, schaltet die nächste **Prestige-Stufe** frei (★1, ★2, …). Im Menü lässt sie sich mit dem Prestige-Knopf ein- und ausschalten. Pro Stufe haben Gegner +30 % Leben und +20 % Schaden, dafür gibt es +25 % Perlen und +15 % Erfahrung. Gilt im Normal- und Hardcore-Modus.
+
+---
+
+## Statistik, Einstellungen und Komfort
+
+- **Statistik**: Gesamtspielzeit, Tauchgänge, Gegner, Bosse, Mini-Bosse, Tiefe, Perlen, Relikte, Truhen, geheime Räume, Händlerkäufe, meistgespielter Skin, tödlichster Gegner, Lieblingsmutation, Modus-Rekorde und mehr.
+- **Run-Zusammenfassung**: Nach jedem Tauchgang zeigt der Endbildschirm Tiefe, Zeit, Kills, Relikte, Flüche, Todesursache und welche Gegner wie viel Schaden gemacht haben.
+- **Einstellungen** (Menü und Pause): Bildschirmwackeln, Partikelmenge, Lautstärke und der Sprint-Knopf für Touch.
+- **Handy-Sprint-Knopf**: Auf Touchgeräten erscheint unten rechts ein runder Sprint-Knopf.
+
+### Neue Erfolge
+Schatzsucher, Reliktsammler, Verflucht, Stammkunde, Anführerjäger, Geheimgang, Tagesaufgabe, Wochenwerk, Bossmarathon, Unermüdlich, Eiserner Wille, Neuer Stern, Sternenträger, Meister der Tiefe, Tierfreund und Set-Sammler.
+
+---
+
 ## Speicherstand
 
 Alles wird lokal im Browser gespeichert (`localStorage`):
-Rekordtiefe, Kill-Rekord, Logbuch, Erfolge, Sprache, eingelöste Codes, Perlen, Skin-Inventar (Sterne und Duplikate), gewählter Skin, Tastenbelegung, Ton-Einstellung, Lebenszeit-Statistik (Tauchgänge, besiegte Gegner, Bosse, Goldquallen) und ob das Tutorial schon angeboten wurde.
+Rekordtiefe, Kill-Rekord, Logbuch, Erfolge, Sprache, eingelöste Codes, Perlen, Skin-Inventar (Sterne und Duplikate), gewählter Skin, Tastenbelegung, Ton-Einstellung, Einstellungen, Talente, Haustiere, Prestige, Modus-Rekorde, tägliche Herausforderung, Lebenszeit-Statistik (Tauchgänge, besiegte Gegner, Bosse, Goldquallen) und ob das Tutorial schon angeboten wurde.
 
 Der Fortschritt gilt pro Browser und Gerät. Wer die Browserdaten löscht, setzt alles zurück.
 
