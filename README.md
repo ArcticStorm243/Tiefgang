@@ -433,7 +433,7 @@ Diese Skins bekommst du nur durch Spielen. Ihre Fähigkeit ist **sofort aktiv**.
 
 Während eines Tauchgangs lässt sich der Skin **nicht wechseln**, auch nicht über das Logbuch im Pausemenü.
 
-Im Logbuch steht bei allen geheimen Skins nur **„Freischalten: ?“**.
+Skins, die man nur mit einem Code bekommt, sind im Logbuch **ausgeblendet**, bis man sie freigeschaltet hat.
 
 ### Tiefenrausch (Luckybox, legendär)
 

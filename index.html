@@ -2135,8 +2135,8 @@ function renderLog() {
     return;
   }
   if (logTab === 'skins') {
-    // Admin-Skin bleibt unsichtbar, bis er freigeschaltet ist
-    const shown = SKINS.filter(k => k.rar !== 'admin' || skinUnlocked(k.id));
+    // Code-Skins bleiben unsichtbar, bis sie mit ihrem Code freigeschaltet sind
+    const shown = SKINS.filter(k => CODE_RAR.indexOf(k.rar) < 0 || skinUnlocked(k.id));
     const n = shown.filter(k => skinUnlocked(k.id)).length;
     $('logSummary').textContent = F('{0} von {1} Skins freigeschaltet. Meilenstein-Skins verdienst du durch Spielen, ihre Fähigkeit ist sofort aktiv. Ab ★2 hat ein Skin eine Spezialfähigkeit, solange du ihn trägst. Duplikate aus der Luckybox mergst du hier (3× ★1 = ★2, 3× ★2 = ★3). Perlen: {2}.', n, shown.length, pearls);
     shown.forEach(k => {
@@ -2248,7 +2248,7 @@ function renderPets() {
   let headDone = false;
   PETS.forEach(pp => {
     if (pp.boss && !headDone) { headDone = true; const n = PETS.filter(q => q.boss && petOwned(q.id)).length; const h = el('h3', 'petHead', F('Boss-Haustiere ({0} von {1})', n, PETS.filter(q => q.boss).length)); g.appendChild(h); g.appendChild(el('p', 'petHead hint', T('Jeder Boss, den du einmal besiegt hast, wird gratis zum Haustier.'))); }
-    const own = petOwned(pp.id), c = el('div', 'entry petc' + (petId === pp.id ? ' done' : '') + (own ? '' : ' locked'));
+    const own = petOwned(pp.id), c = el('div', 'entry petc' + (petId === pp.id ? ' done' : '') + (own || pearls >= pp.cost ? '' : ' locked'));
     if (pp.boss && !own) {
       const seen = discovered.has('b:' + pp.boss), bn = (BOSSES.find(b => b.key === pp.boss) || {}).name;
       if (seen) c.appendChild(petCanvas(pp.id));
