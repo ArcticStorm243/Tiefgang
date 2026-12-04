@@ -108,7 +108,7 @@ Im Tutorial sinkst du nicht, es spawnen keine Gegner von selbst, und du kannst n
 ---
 
 
-**Sprint-Bonus:** Nach jedem Sprint sinkst du 1,5 Sekunden lang viermal so schnell. Neben der Tiefe steht dann lila „m ×4“. Vor einem Boss stoppt die Tiefe trotzdem, bis er besiegt ist.
+**Sprint-Bonus:** Nach jedem Sprint sinkst du 1,5 Sekunden lang viermal so schnell. Neben der Tiefe steht dann lila „m ×4“. Der Sprint selbst bleibt kurz, du kannst danach sofort wieder steuern. Mit der Mutation **Langer Sprint** halten Sprint und Meter-Bonus pro Stufe 50 % länger. Vor einem Boss stoppt die Tiefe trotzdem, bis er besiegt ist.
 
 ## Zonen
 
@@ -229,6 +229,7 @@ Bei jedem Stufenaufstieg wählst du eine von drei zufälligen Mutationen. Unten 
 | Sporenwerfer | Zielsuchende Sporen | 6 |
 | Zitteraal | Kettenblitz zwischen Gegnern | 6 |
 | Rückstoss | Sprint 20 % schneller bereit | 5 |
+| Langer Sprint | Sprint und Meter-Bonus halten 50 % länger | 3 |
 | Magnet | Alles Plankton, alle Perlen und Blasen auf der ganzen Karte fliegen sofort zu dir. **Erst ab Welt 5** in der Auswahl | 1 |
 | Mehrfachschuss | Jede Spore (und jedes andere zielsuchende Geschoss) wird pro Stufe zu einem Geschoss mehr, gefächert. **Nur mit Sporenwerfer** | 4 |
 
