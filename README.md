@@ -648,6 +648,27 @@ Ein Begleiter schwimmt mit und hilft im Kampf, sein Schaden wächst mit deinem P
 | Seepferdchen | 20 | Heilt dich alle 3 Sekunden um 2 Leben |
 | Inky | 25 | Spritzt Tinte, die Gegner verlangsamt |
 | Funki | 30 | Kreist um dich und verbrennt alles, was es berührt |
+| Schildi | 35 | 8 % weniger Schaden, stösst alle 4 s nahe Gegner weg |
+| Zappi | 40 | Blitz springt alle 2,5 s auf bis zu 3 Gegner |
+| Sterni | 45 | Greift nicht an, +20 % Erfahrung und +15 % Perlenchance |
+| Rochi | 50 | Gleitet alle 3 s quer durch die Gegner |
+
+#### Boss-Haustiere
+Jeder Boss, den du einmal besiegt hast, wird **gratis** zu einem kleinen Haustier. Sie sehen aus wie der echte Boss, sind aber bewusst nicht stärker als die normalen Haustiere. Noch nicht entdeckte Bosse stehen als „???“ in der Liste.
+
+| Haustier | Boss | Fähigkeit |
+|---|---|---|
+| Mini-Mutterqualle | Mutterqualle | 2 zielsuchende Sporen alle 2,5 s |
+| Mini-Kalmar | Riesenkalmar | Ring aus 6 Geschossen alle 3 s |
+| Mini-Leviathan | Leviathan | Rammt alle 4 s den nächsten Gegner |
+| Mini-Schlange | Tiefseeschlange | Beisst jede Sekunde einen nahen Gegner |
+| Mini-Koloss | Kristallkoloss | Alle 8 s ein Schild, der den nächsten Treffer halbiert |
+| Mini-Auge | Abgrundauge | Laser durch Gegner alle 3 s |
+| Mini-Königin | Königin der Tiefe | Heilt alle 4 s 3 Leben |
+| Mini-Hydra | Korallenhydra | Zwei Köpfe schiessen alle 2 s auf zwei Gegner |
+| Mini-Magmawal | Magmawal | Lavapfütze alle 2,5 s |
+| Mini-Wyrm | Frostwyrm | Frostatem alle 3 s, verlangsamt Gegner |
+| Mini-Fresser | Weltenfresser | +40 % Anziehung, Spirale aus 5 Geschossen alle 3,5 s |
 
 ### Skin-Sets
 Wer alle drei Skins eines Sets besitzt, bekommt dauerhaft einen kleinen Bonus (neuer Reiter **Skin-Sets** im Logbuch):
@@ -675,7 +696,7 @@ Wer den letzten Boss besiegt, schaltet die nächste **Prestige-Stufe** frei (★
 - **Handy-Sprint-Knopf**: Auf Touchgeräten erscheint unten rechts ein runder Sprint-Knopf.
 
 ### Neue Erfolge
-Schatzsucher, Reliktsammler, Verflucht, Stammkunde, Anführerjäger, Geheimgang, Tagesaufgabe, Wochenwerk, Bossmarathon, Unermüdlich, Eiserner Wille, Neuer Stern, Sternenträger, Meister der Tiefe, Tierfreund und Set-Sammler.
+Schatzsucher, Reliktsammler, Verflucht, Stammkunde, Anführerjäger, Geheimgang, Tagesaufgabe, Wochenwerk, Bossmarathon, Unermüdlich, Eiserner Wille, Neuer Stern, Sternenträger, Meister der Tiefe, Tierfreund (alle kaufbaren Haustiere) und Set-Sammler.
 
 ---
 
