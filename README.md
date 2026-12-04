@@ -107,6 +107,9 @@ Im Tutorial sinkst du nicht, es spawnen keine Gegner von selbst, und du kannst n
 
 ---
 
+
+**Sprint-Bonus:** Nach jedem Sprint sinkst du 1,5 Sekunden lang viermal so schnell. Neben der Tiefe steht dann lila „m ×4“. Vor einem Boss stoppt die Tiefe trotzdem, bis er besiegt ist.
+
 ## Zonen
 
 | Zone | Ab | Stimmung |
